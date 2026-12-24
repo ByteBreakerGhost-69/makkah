@@ -20,6 +20,7 @@ Permukaan tanah Makkah yang benar secara skala: lembah Ibrahim, Jabal Abu Qubais
   2. Kosongkan sel di bawah masker, lalu isi dengan interpolasi dari tepi (thin plate spline atau IDW).
   3. Haluskan hanya area terisi, sigma 1 sel. Gunung tidak boleh ikut halus.
 - Kawasan Haram diratakan manual ke elevasi pelataran, dengan titik kontrol di `data/titik-elevasi.geojson`. Tandai titik ini tingkat C sampai ada sumber.
+- `MATAF_ELEVATION_M` diisi di `data/kerangka.json` (`mataf_elevasi_m`, `mataf_elevasi_status`, `mataf_elevasi_sumber`), bukan di kode ([sistem koordinat](../../docs/sistem-koordinat.md)).
 - Mesh: quadtree 6 tingkat, galat geometrik 0,5 m di tingkat terhalus dalam radius 1,5 km dari Haram dan masyair, 4 m di pinggiran. Tambahkan rok 20 m di tepi petak untuk menutup celah.
 - Detail di bawah 30 m memakai noise prosedural berbasis kemiringan (batuan di lereng, pasir di lembah), amplitudo maksimal 1,5 m, dan nol di jalan serta tapak gedung.
 

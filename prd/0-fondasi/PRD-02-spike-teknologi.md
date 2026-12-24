@@ -27,9 +27,9 @@ Membuktikan tiga asumsi paling berisiko sebelum puluhan PRD bergantung padanya. 
 
 ## Kriteria selesai
 
-- [ ] **AC-02.1** Setiap asumsi berstatus LULUS atau GAGAL disertai angka FPS, memori, dan tangkapan layar.
-- [ ] **AC-02.2** `renderer.info.memory.geometries` kembali ke nilai awal (selisih maksimal 5%) setelah semua tile dibuang.
-- [ ] **AC-02.3** PRD yang terdampak keputusan diperbarui dalam commit yang sama.
+- [x] **AC-02.1** Setiap asumsi berstatus LULUS atau GAGAL disertai angka FPS, memori, dan tangkapan layar.
+- [x] **AC-02.2** `renderer.info.memory.geometries` kembali ke nilai awal (selisih maksimal 5%) setelah semua tile dibuang.
+- [x] **AC-02.3** PRD yang terdampak keputusan diperbarui dalam commit yang sama.
 
 ## Verifikasi
 

@@ -11,6 +11,19 @@ Paket 57 PRD untuk membangun Makkah skala 1:1 di browser: Masjidil Haram, kawasa
 
 Data peta diunduh saat PRD-07 dan PRD-08, jadi jalankan Claude Code di komputer Anda sendiri dengan internet terbuka.
 
+## Menjalankan
+
+Butuh Node 24, `pnpm` (sekali saja: `corepack enable`), dan `uv` untuk pipeline Python.
+
+```bash
+pnpm install
+pnpm dev        # buka http://localhost:5173
+pnpm check      # lint, typecheck, dan tes cepat
+pnpm test:e2e   # butuh `pnpm exec playwright install chromium`
+```
+
+Di Windows, atur `PW_CHANNEL=msedge` supaya tes e2e memakai Edge tanpa unduhan browser.
+
 ## Isi paket
 
 | Berkas | Fungsi |
