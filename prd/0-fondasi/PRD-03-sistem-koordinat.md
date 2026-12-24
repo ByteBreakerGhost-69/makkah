@@ -30,9 +30,9 @@ Satu kerangka acuan tunggal sehingga semua tile, landmark, dan kamera sepakat so
 
 ## Kriteria selesai
 
-- [ ] **AC-03.1** Semua vektor uji di `data/vektor-uji-crs.json` cocok dengan toleransi 1 cm di TypeScript dan Python.
-- [ ] **AC-03.2** Konversi bolak-balik 10.000 titik acak dalam cakupan punya galat maksimum di bawah 1 mm.
-- [ ] **AC-03.3** Kubus uji 1 m di Arafah tidak bergetar lebih dari 0,5 piksel saat kamera diam 1 m darinya.
+- [x] **AC-03.1** Semua vektor uji di `data/vektor-uji-crs.json` cocok dengan toleransi 1 cm di TypeScript dan Python.
+- [x] **AC-03.2** Konversi bolak-balik 10.000 titik acak dalam cakupan punya galat maksimum di bawah 1 mm.
+- [x] **AC-03.3** Kubus uji 1 m di Arafah tidak bergetar lebih dari 0,5 piksel saat kamera diam 1 m darinya.
 
 ## Verifikasi
 

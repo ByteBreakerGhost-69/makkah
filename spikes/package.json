@@ -4,6 +4,7 @@
   "type": "module",
   "dependencies": {
     "3d-tiles-renderer": "0.5.5",
+    "@makkah/geo": "workspace:*",
     "three": "0.188.0"
   },
   "devDependencies": {

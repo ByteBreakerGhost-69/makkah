@@ -2,8 +2,10 @@
 name = "makkah-pipeline"
 version = "0.0.0"
 description = "Pipeline data dan landmark Makkah 1:1"
-requires-python = ">=3.11"
-dependencies = []
+requires-python = ">=3.12"
+dependencies = [
+    "pyproj==3.8.0",
+]
 
 [dependency-groups]
 dev = ["pytest==9.2.0", "ruff==0.17.8"]

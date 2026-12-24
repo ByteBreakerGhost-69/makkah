@@ -7,6 +7,7 @@ Di Windows, atur `PW_CHANNEL=msedge` untuk memakai Edge yang terpasang. Hasil ma
 ```bash
 node spikes/ukur.js "webgpu-tiles?renderer=webgpu&uji=fps&kedalaman=terbalik"
 node spikes/ukur.js "depth?renderer=webgpu&mode=terbalik"
+node spikes/ukur.js "presisi?renderer=webgpu"   # PRD-03, getaran di tepi cakupan
 node spikes/banding.js          # setelah uji=gambar untuk webgl dan webgpu
 blender --background --factory-startup --python spikes/bpy-arch/lengkungan.py -- spikes/bpy-arch/keluaran
 node spikes/bpy-arch/validasi.js
