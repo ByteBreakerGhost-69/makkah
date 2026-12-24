@@ -1,0 +1,26 @@
+{
+  "keterangan": "Sudut tapak Ka'bah dalam meter, relatif terhadap titik berat. Sumbu u searah Yamani ke Hajar Aswad, sumbu v searah Hajar Aswad ke Iraqi. Urutan titik berlawanan jarum jam dilihat dari atas.",
+  "asumsi": "Empat panjang sisi tidak menentukan satu bentuk. Sudut Hajar Aswad diasumsikan tepat 90 derajat; hasilnya sudut lain 88,6 sampai 92,1 derajat. Ganti bila ada ukuran diagonal.",
+  "status": "sisi bersumber, sudut asumsi",
+  "sumber": "https://saudipedia.com/en/article/1241/religion/the-grand-mosque/a-list-of-the-dimensions-of-the-four-sides-of-the-holy-kaaba",
+  "putaran_dunia": "ambil dari tapak OSM, lihat PRD-23",
+  "luas_m2": 119.04,
+  "sudut": {
+    "hajar_aswad": {
+      "u": 5.044,
+      "v": -5.902
+    },
+    "iraqi": {
+      "u": 5.044,
+      "v": 5.778
+    },
+    "syami": {
+      "u": -4.849,
+      "v": 6.135
+    },
+    "yamani": {
+      "u": -5.136,
+      "v": -5.902
+    }
+  }
+}

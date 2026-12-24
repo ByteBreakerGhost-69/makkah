@@ -1,0 +1,657 @@
+{
+  "diambil": "2026-12-24",
+  "arti_status": {
+    "bersumber": "ada sumber tertulis",
+    "konflik": "sumber saling bertentangan, nilai adalah pilihan kerja sampai PRD-05 memutuskan",
+    "perlu_verifikasi": "belum ada sumber memadai, jangan ditampilkan sebagai fakta"
+  },
+  "ukuran": [
+    {
+      "id": "kaaba.sisi_hajar_aswad_iraqi",
+      "nama": "Sisi pintu",
+      "nilai": 11.68,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://saudipedia.com/en/article/1241/religion/the-grand-mosque/a-list-of-the-dimensions-of-the-four-sides-of-the-holy-kaaba"
+      ],
+      "catatan": "Sumber menyebut sudut ini Levantine"
+    },
+    {
+      "id": "kaaba.sisi_iraqi_syami",
+      "nama": "Sisi Hijr Ismail",
+      "nilai": 9.9,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://saudipedia.com/en/article/1241/religion/the-grand-mosque/a-list-of-the-dimensions-of-the-four-sides-of-the-holy-kaaba"
+      ],
+      "catatan": "Sumber: Levantine ke Western"
+    },
+    {
+      "id": "kaaba.sisi_syami_yamani",
+      "nama": "Sisi barat daya",
+      "nilai": 12.04,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://saudipedia.com/en/article/1241/religion/the-grand-mosque/a-list-of-the-dimensions-of-the-four-sides-of-the-holy-kaaba"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "kaaba.sisi_yamani_hajar_aswad",
+      "nama": "Sisi tenggara",
+      "nilai": 10.18,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://saudipedia.com/en/article/1241/religion/the-grand-mosque/a-list-of-the-dimensions-of-the-four-sides-of-the-holy-kaaba"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "kaaba.tinggi",
+      "nama": "Tinggi Ka'bah",
+      "nilai": 13.1,
+      "satuan": "m",
+      "status": "konflik",
+      "sumber": [
+        "https://www.wikipedia.org/wiki/Kaab",
+        "https://iis.ac.uk/wp-content/uploads/2024/10/kaaba-azim-nanji2006-1233041708.pdf",
+        "https://smarthistory.org/?p=1244"
+      ],
+      "catatan": "13,1 m menurut Wikipedia; sekitar 15 m menurut IIS dan Smarthistory"
+    },
+    {
+      "id": "kaaba.syadzarwan_tinggi",
+      "nama": "Tinggi alas marmer",
+      "nilai": 0.25,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://flic.kr/photos/29630435@N04/6202581197"
+      ],
+      "catatan": "Sumber sekunder yang mengutip Wikipedia, cari sumber primer"
+    },
+    {
+      "id": "kaaba.syadzarwan_tonjolan",
+      "nama": "Tonjolan alas marmer",
+      "nilai": 0.35,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://flic.kr/photos/29630435@N04/6202581197"
+      ],
+      "catatan": "Sama seperti di atas"
+    },
+    {
+      "id": "kaaba.pintu_tinggi",
+      "nama": "Tinggi pintu",
+      "nilai": 3.1,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://www.aljazeera.com/features/2026/5/25/whats-inside-the-kaaba-and-what-covers-it-the-story-of-the-kiswah"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "kaaba.pintu_lebar",
+      "nama": "Lebar pintu",
+      "nilai": 1.9,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://www.aljazeera.com/features/2026/5/25/whats-inside-the-kaaba-and-what-covers-it-the-story-of-the-kiswah"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "kaaba.lantai_dalam_di_atas_mataf",
+      "nama": "Lantai dalam di atas Mataf",
+      "nilai": 2.2,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://soundvision.com/node/1412"
+      ],
+      "catatan": "Dipakai sebagai perkiraan tinggi ambang pintu"
+    },
+    {
+      "id": "kaaba.hajar_aswad_tinggi",
+      "nama": "Hajar Aswad dari lantai",
+      "nilai": 1.5,
+      "satuan": "m",
+      "status": "perlu_verifikasi",
+      "sumber": [],
+      "catatan": "Angka umum yang belum dicek"
+    },
+    {
+      "id": "hijr.dinding_tinggi",
+      "nama": "Tinggi dinding Hijr",
+      "nilai": 1.32,
+      "satuan": "m",
+      "status": "konflik",
+      "sumber": [
+        "https://g.co/kg/g/1hc0g3dnz",
+        "https://webarchive.library.unt.edu/web/20161119121319/https://en.wikipedia.org/wiki/Kaaba"
+      ],
+      "catatan": "1,32 m lawan 0,90 m; kemungkinan angka tinggi dan tebal tertukar di salah satu sumber"
+    },
+    {
+      "id": "hijr.dinding_tebal",
+      "nama": "Tebal dinding Hijr",
+      "nilai": 0.9,
+      "satuan": "m",
+      "status": "konflik",
+      "sumber": [
+        "https://g.co/kg/g/1hc0g3dnz",
+        "https://webarchive.library.unt.edu/web/20161119121319/https://en.wikipedia.org/wiki/Kaaba"
+      ],
+      "catatan": "0,90 m lawan 1,5 m"
+    },
+    {
+      "id": "hijr.jari_jari_dalam",
+      "nama": "Jari-jari dalam Hijr",
+      "nilai": null,
+      "satuan": "m",
+      "status": "perlu_verifikasi",
+      "sumber": [],
+      "catatan": "Ambil dari tapak OSM"
+    },
+    {
+      "id": "maqam.jarak_ke_kaaba",
+      "nama": "Maqam Ibrahim ke Ka'bah",
+      "nilai": null,
+      "satuan": "m",
+      "status": "perlu_verifikasi",
+      "sumber": [],
+      "catatan": "Ambil dari tapak OSM"
+    },
+    {
+      "id": "zamzam.jarak_ke_kaaba",
+      "nama": "Sumur Zamzam ke Ka'bah",
+      "nilai": 21,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://saudipedia.com/en/article/3725/religion/the-grand-mosque/where-is-zamzam-well-located",
+        "https://www.aljazeera.com/news/2025/6/4/the-water-of-hajj-a-simple-illustrated-guide-to-zamzam"
+      ],
+      "catatan": "Di bawah Mataf; sumber lain menyebut 18 m dari Hajar Aswad dan 20 m dari Ka'bah"
+    },
+    {
+      "id": "zamzam.kedalaman",
+      "nama": "Kedalaman sumur",
+      "nilai": 30,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://en.wikipedia.org/wiki/Zamzam_Well"
+      ],
+      "catatan": "Sumber lain 30,5 sampai 31 m"
+    },
+    {
+      "id": "masaa.panjang_lintasan",
+      "nama": "Safa ke Marwah, satu lintasan",
+      "nilai": 394.5,
+      "satuan": "m",
+      "status": "konflik",
+      "sumber": [
+        "https://pep.gov.sa/en/node/555",
+        "https://saudipedia.com/en/article/3929/religion/the-grand-mosque/what-is-the-length-of-al-masaa",
+        "https://wikiwand.com/en/Sa'i"
+      ],
+      "catatan": "2.761,5 m dibagi 7 = 394,5 m; Saudipedia 375 m; Wikipedia 450 m"
+    },
+    {
+      "id": "masaa.lebar",
+      "nama": "Lebar Mas'a",
+      "nilai": 40,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://pep.gov.sa/en/news/555",
+        "https://saudipedia.com/en/article/3929/religion/the-grand-mosque/what-is-the-length-of-al-masaa"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "masaa.lantai",
+      "nama": "Jumlah lantai Mas'a",
+      "nilai": 4,
+      "satuan": "lantai",
+      "status": "bersumber",
+      "sumber": [
+        "https://pep.gov.sa/en/news/555"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "masaa.lampu_hijau_panjang",
+      "nama": "Panjang zona lampu hijau",
+      "nilai": 55,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://islamweb.net/en/article/154839/as-safa-and-al-marwah"
+      ],
+      "catatan": "Posisi awal dan akhirnya belum bersumber"
+    },
+    {
+      "id": "haram.menara_tinggi",
+      "nama": "Tinggi menara Masjidil Haram",
+      "nilai": 139,
+      "satuan": "m",
+      "status": "konflik",
+      "sumber": [
+        "https://wikiwand.com/en/Sacred_Mosque"
+      ],
+      "catatan": "Angka 89 m lazim untuk menara lama tetapi belum bersumber di sini; kemungkinan dua generasi menara"
+    },
+    {
+      "id": "haram.menara_jumlah",
+      "nama": "Jumlah menara",
+      "nilai": null,
+      "satuan": "buah",
+      "status": "konflik",
+      "sumber": [
+        "https://wikiwand.com/en/Sacred_Mosque"
+      ],
+      "catatan": "7 berdiri dan 6 dalam pembangunan; rencana 2011 menyebut total 11. Tentukan keadaan terkini di PRD-29"
+    },
+    {
+      "id": "haram.luas",
+      "nama": "Luas Masjidil Haram",
+      "nilai": 356000,
+      "satuan": "m2",
+      "status": "konflik",
+      "sumber": [
+        "https://wikiwand.com/en/Sacred_Mosque"
+      ],
+      "catatan": "Halaman yang sama menyebut 400.000 dan 456.000 m2 untuk rencana perluasan"
+    },
+    {
+      "id": "abraj.jam",
+      "nama": "Menara jam",
+      "nilai": 601,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://awards-api.skyscrapercenter.com/complex/169",
+        "https://www.guinnessworldrecords.com/world-records/683873-tallest-clock-tower"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "abraj.zamzam",
+      "nama": "Menara Zamzam",
+      "nilai": 279,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://awards-api.skyscrapercenter.com/complex/169"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "abraj.hajar",
+      "nama": "Menara Hajar",
+      "nilai": 276,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://awards-api.skyscrapercenter.com/complex/169"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "abraj.maqam",
+      "nama": "Menara Maqam",
+      "nilai": 232,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://awards-api.skyscrapercenter.com/complex/169"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "abraj.qibla",
+      "nama": "Menara Qibla",
+      "nilai": 232,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://awards-api.skyscrapercenter.com/complex/169"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "abraj.marwah",
+      "nama": "Menara Marwah",
+      "nilai": 232,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://awards-api.skyscrapercenter.com/complex/169"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "abraj.safa",
+      "nama": "Menara Safa",
+      "nilai": 232,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://awards-api.skyscrapercenter.com/complex/169"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "abraj.lantai_tertinggi",
+      "nama": "Lantai tertinggi dihuni",
+      "nilai": 494.4,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://www.skyscrapercenter.com/building/makkah-royal-clock-tower-hotel/84"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "abraj.muka_jam",
+      "nama": "Sisi muka jam",
+      "nilai": 43,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://www.worldconstructionnetwork.com/projects/makkah-royal-clock-tower-mecca/",
+        "https://gulfnews.com/world/gulf/saudi/mecca-clock-the-worlds-largest-clock-tower-illuminating-the-skies-of-islams-holiest-city-in-saudi-arabia-1.1727534130209"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "mina.luas",
+      "nama": "Luas Mina",
+      "nilai": 16.8,
+      "satuan": "km2",
+      "status": "konflik",
+      "sumber": [
+        "https://saudipedia.com/en/article/1226/religion/hajj-and-umrah/holy-sites",
+        "https://en.wikipedia.com/wiki/Masjid_Al-Khayf"
+      ],
+      "catatan": "16,8 km2 batas syar'i; Wikipedia sekitar 20 km2"
+    },
+    {
+      "id": "mina.luas_tenda",
+      "nama": "Luas area tenda",
+      "nilai": 2500000,
+      "satuan": "m2",
+      "status": "bersumber",
+      "sumber": [
+        "https://saudipedia.com/en/article/1226/religion/hajj-and-umrah/holy-sites"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "mina.jumlah_tenda",
+      "nama": "Jumlah tenda",
+      "nilai": 160000,
+      "satuan": "buah",
+      "status": "konflik",
+      "sumber": [
+        "https://saudipedia.com/en/article/1226/religion/hajj-and-umrah/holy-sites",
+        "https://en.wikipedia.com/wiki/Masjid_Al-Khayf"
+      ],
+      "catatan": "160.000 lawan lebih dari 100.000"
+    },
+    {
+      "id": "mina.ukuran_modul_tenda",
+      "nama": "Ukuran modul tenda",
+      "nilai": [
+        48,
+        64,
+        96
+      ],
+      "satuan": "m2",
+      "status": "perlu_verifikasi",
+      "sumber": [
+        "https://saudipedia.com/en/article/1226/religion/hajj-and-umrah/holy-sites"
+      ],
+      "catatan": "Sumber menulis satuan m; diduga maksudnya m2"
+    },
+    {
+      "id": "jamarat.panjang",
+      "nama": "Panjang Jamarat",
+      "nilai": 950,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://www.arabnews.com/node/2645178/saudi-arabia",
+        "https://bernama.com/en/world/news.php?id=2562059"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "jamarat.lebar",
+      "nama": "Lebar Jamarat",
+      "nilai": 80,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://www.arabnews.com/node/2645178/saudi-arabia"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "jamarat.lantai",
+      "nama": "Jumlah lantai Jamarat",
+      "nilai": 5,
+      "satuan": "lantai",
+      "status": "bersumber",
+      "sumber": [
+        "https://www.arabnews.com/node/2645178/saudi-arabia"
+      ],
+      "catatan": "Sumber lain menghitung enam termasuk basemen"
+    },
+    {
+      "id": "jamarat.tinggi_lantai",
+      "nama": "Tinggi per lantai",
+      "nilai": 12,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://saudipedia.com/en/article/1226/religion/hajj-and-umrah/holy-sites"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "jamarat.pintu_masuk",
+      "nama": "Pintu masuk",
+      "nilai": 11,
+      "satuan": "buah",
+      "status": "bersumber",
+      "sumber": [
+        "https://saudipedia.com/en/article/1226/religion/hajj-and-umrah/holy-sites"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "jamarat.pintu_keluar",
+      "nama": "Pintu keluar",
+      "nilai": 12,
+      "satuan": "buah",
+      "status": "bersumber",
+      "sumber": [
+        "https://saudipedia.com/en/article/1226/religion/hajj-and-umrah/holy-sites"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "jamarat.jarak_antar_jamarah",
+      "nama": "Jarak antar jamarah",
+      "nilai": null,
+      "satuan": "m",
+      "status": "perlu_verifikasi",
+      "sumber": [],
+      "catatan": "Ambil dari OSM"
+    },
+    {
+      "id": "muzdalifah.luas",
+      "nama": "Luas Muzdalifah",
+      "nilai": 9.63,
+      "satuan": "km2",
+      "status": "bersumber",
+      "sumber": [
+        "https://saudipedia.com/en/article/1226/religion/hajj-and-umrah/holy-sites"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "masyaril_haram.panjang",
+      "nama": "Panjang Masjid Masy'aril Haram",
+      "nilai": 90,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://saudipedia.com/en/article/1226/religion/hajj-and-umrah/holy-sites"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "masyaril_haram.lebar",
+      "nama": "Lebar Masjid Masy'aril Haram",
+      "nilai": 56,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://saudipedia.com/en/article/1226/religion/hajj-and-umrah/holy-sites"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "masyaril_haram.menara_tinggi",
+      "nama": "Tinggi dua menara",
+      "nilai": 32,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://saudipedia.com/en/article/1226/religion/hajj-and-umrah/holy-sites"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "arafah.luas",
+      "nama": "Luas Arafah",
+      "nilai": 33,
+      "satuan": "km2",
+      "status": "bersumber",
+      "sumber": [
+        "https://saudipedia.com/en/article/1226/religion/hajj-and-umrah/holy-sites"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "namirah.luas",
+      "nama": "Luas Masjid Namirah",
+      "nilai": 110000,
+      "satuan": "m2",
+      "status": "bersumber",
+      "sumber": [
+        "https://saudipedia.com/en/article/1226/religion/hajj-and-umrah/holy-sites"
+      ],
+      "catatan": "Sumber: lebih dari 110.000"
+    },
+    {
+      "id": "namirah.menara_jumlah",
+      "nama": "Menara Namirah",
+      "nilai": 6,
+      "satuan": "buah",
+      "status": "bersumber",
+      "sumber": [
+        "https://saudipedia.com/en/article/1226/religion/hajj-and-umrah/holy-sites"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "namirah.menara_tinggi",
+      "nama": "Tinggi menara Namirah",
+      "nilai": 60,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://saudipedia.com/en/article/1226/religion/hajj-and-umrah/holy-sites"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "namirah.kubah",
+      "nama": "Kubah Namirah",
+      "nilai": 3,
+      "satuan": "buah",
+      "status": "bersumber",
+      "sumber": [
+        "https://saudipedia.com/en/article/1226/religion/hajj-and-umrah/holy-sites"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "namirah.pintu_utama",
+      "nama": "Pintu utama Namirah",
+      "nilai": 10,
+      "satuan": "buah",
+      "status": "bersumber",
+      "sumber": [
+        "https://saudipedia.com/en/article/1226/religion/hajj-and-umrah/holy-sites"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "jabal_rahmah.panjang",
+      "nama": "Panjang Jabal ar-Rahmah",
+      "nilai": 300,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://saudipedia.com/en/article/1226/religion/hajj-and-umrah/holy-sites"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "jabal_rahmah.keliling",
+      "nama": "Keliling Jabal ar-Rahmah",
+      "nilai": 640,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://saudipedia.com/en/article/1226/religion/hajj-and-umrah/holy-sites"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "jabal_rahmah.naik",
+      "nama": "Tinggi dari tanah sekitar",
+      "nilai": 65,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://saudipedia.com/en/article/1226/religion/hajj-and-umrah/holy-sites"
+      ],
+      "catatan": ""
+    },
+    {
+      "id": "jabal_rahmah.tugu",
+      "nama": "Tinggi tugu",
+      "nilai": 7,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://saudipedia.com/en/article/1226/religion/hajj-and-umrah/holy-sites"
+      ],
+      "catatan": ""
+    }
+  ]
+}

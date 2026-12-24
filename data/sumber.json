@@ -1,0 +1,69 @@
+{
+  "sumber": [
+    {
+      "id": "copdem-glo30",
+      "nama": "Copernicus DEM GLO-30",
+      "url": "https://registry.opendata.aws/copernicus-dem/",
+      "lisensi": "Licence for the use of the Copernicus WorldDEM-30",
+      "atribusi": "Salin pemberitahuan resmi lengkap dari dokumen lisensi (© DLR e.V. dan Airbus)",
+      "dipakai": true,
+      "boleh_komersial": true,
+      "share_alike": false,
+      "tanggal_ambil": null,
+      "sha256": null,
+      "catatan": "Model permukaan: gedung ikut terekam. Petak N21 E039 dan N21 E040. Bucket s3://copernicus-dem-30m, akses tanpa akun"
+    },
+    {
+      "id": "overture-buildings",
+      "nama": "Overture Maps Buildings",
+      "url": "https://docs.overturemaps.org/guides/buildings",
+      "lisensi": "ODbL 1.0",
+      "atribusi": "© OpenStreetMap contributors, Overture Maps Foundation",
+      "dipakai": true,
+      "boleh_komersial": true,
+      "share_alike": true,
+      "tanggal_ambil": null,
+      "sha256": null,
+      "catatan": "Gabungan OSM, Esri, Google Open Buildings, Microsoft. Tinggi tidak selalu ada"
+    },
+    {
+      "id": "overture-transportation",
+      "nama": "Overture Maps Transportation",
+      "url": "https://docs.overturemaps.org",
+      "lisensi": "ODbL 1.0",
+      "atribusi": "© OpenStreetMap contributors, Overture Maps Foundation",
+      "dipakai": true,
+      "boleh_komersial": true,
+      "share_alike": true,
+      "tanggal_ambil": null,
+      "sha256": null,
+      "catatan": "Rilis Oktober 2024 menambah jalan TomTom di Arab Saudi"
+    },
+    {
+      "id": "osm",
+      "nama": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "lisensi": "ODbL 1.0",
+      "atribusi": "© OpenStreetMap contributors",
+      "dipakai": true,
+      "boleh_komersial": true,
+      "share_alike": true,
+      "tanggal_ambil": null,
+      "sha256": null,
+      "catatan": "Untuk jalan, terowongan, blok Mina, gerbang, dan orientasi Ka'bah"
+    },
+    {
+      "id": "google-3d-tiles",
+      "nama": "Google Photorealistic 3D Tiles",
+      "url": "https://developers.google.com/maps/documentation/tile/policies",
+      "lisensi": "Google Maps Platform Terms",
+      "atribusi": "",
+      "dipakai": false,
+      "boleh_komersial": false,
+      "share_alike": false,
+      "tanggal_ambil": null,
+      "sha256": null,
+      "catatan": "DILARANG sebagai bahan: tidak boleh diekstrak, disimpan, dipakai luring, atau dibaca ukurannya"
+    }
+  ]
+}

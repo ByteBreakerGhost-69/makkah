@@ -1,0 +1,63 @@
+# Status
+
+Diperbarui oleh Claude Code di akhir setiap PRD. Isi kolom: `belum`, `jalan`, `selesai`, `terblokir`, atau `menunggu manusia`.
+
+| Urutan | PRD | Judul | Status | Bukti atau catatan |
+|---|---|---|---|---|
+| 1 | [PRD-00](prd/0-fondasi/PRD-00-piagam-produk.md) | Piagam produk dan batas "1:1" | belum | |
+| 2 | [PRD-01](prd/0-fondasi/PRD-01-fondasi-monorepo.md) | Fondasi monorepo, tooling, dan CI | belum | |
+| 3 | [PRD-02](prd/0-fondasi/PRD-02-spike-teknologi.md) | Spike: WebGPU, 3D Tiles, dan Blender headless | belum | |
+| 4 | [PRD-03](prd/0-fondasi/PRD-03-sistem-koordinat.md) | Sistem koordinat dan skala 1:1 | belum | |
+| 5 | [PRD-04](prd/0-fondasi/PRD-04-registri-data-lisensi.md) | Registri sumber data, lisensi, dan jejak asal | belum | |
+| 6 | [PRD-05](prd/0-fondasi/PRD-05-registri-ukuran.md) | Registri ukuran landmark | belum | |
+| 7 | [PRD-06](prd/0-fondasi/PRD-06-pedoman-adab.md) | Pedoman adab dan tinjauan konten | belum | |
+| 8 | [PRD-07](prd/1-data-kota/PRD-07-terrain-dem.md) | Terrain kota dari Copernicus DEM | belum | |
+| 9 | [PRD-08](prd/1-data-kota/PRD-08-bangunan-kota.md) | Bangunan kota dari Overture dan OSM | belum | |
+| 10 | [PRD-11](prd/1-data-kota/PRD-11-pipeline-3d-tiles.md) | Pipeline 3D Tiles dan LOD | belum | |
+| 11 | [PRD-12](prd/1-data-kota/PRD-12-qa-akurasi.md) | QA akurasi geospasial | belum | |
+| 12 | [PRD-13](prd/2-engine/PRD-13-renderer-inti.md) | Renderer inti dan tingkat kualitas | belum | |
+| 13 | [PRD-14](prd/2-engine/PRD-14-streaming-memori.md) | Streaming tile dan anggaran memori | belum | |
+| 14 | [PRD-15](prd/2-engine/PRD-15-kamera-navigasi.md) | Kamera dan navigasi | belum | |
+| 15 | [PRD-17](prd/2-engine/PRD-17-langit-matahari.md) | Langit, matahari, bulan, dan waktu Makkah | belum | |
+| 16 | [PRD-21](prd/2-engine/PRD-21-harness-visual.md) | Regresi visual dan profil performa | belum | |
+| 17 | [PRD-22](prd/3-masjidil-haram/PRD-22-kit-arsitektur.md) | Kit parametrik arsitektur Haram | belum | |
+| 18 | [PRD-23](prd/3-masjidil-haram/PRD-23-kaabah-kiswah.md) | Ka'bah dan Kiswah | belum | |
+| 19 | [PRD-24](prd/3-masjidil-haram/PRD-24-hijr-maqam-zamzam.md) | Hijr Ismail, Maqam Ibrahim, dan penanda Zamzam | belum | |
+| 20 | [PRD-25](prd/3-masjidil-haram/PRD-25-mataf.md) | Mataf dan lantai marmer | belum | |
+| 21 | [PRD-26](prd/3-masjidil-haram/PRD-26-haram-lama.md) | Masjid lama: riwaq dan Perluasan Saudi | belum | |
+| 22 | [PRD-30](prd/3-masjidil-haram/PRD-30-abraj-al-bait.md) | Abraj Al Bait dan menara jam | belum | |
+| 23 | [PRD-38](prd/5-pengalaman/PRD-38-desain-ui.md) | Shell UI dan design system | belum | |
+| 24 | [PRD-39](prd/5-pengalaman/PRD-39-muat-onboarding.md) | Layar muat dan orientasi pertama | belum | |
+| 25 | [PRD-41](prd/5-pengalaman/PRD-41-hotspot-edukasi.md) | Hotspot dan konten edukasi | belum | |
+| 26 | [PRD-52](prd/7-rilis/PRD-52-cdn-deploy.md) | CDN, deploy, dan lingkungan | belum | |
+| 27 | [PRD-09](prd/1-data-kota/PRD-09-jalan-terowongan.md) | Jalan, terowongan, jalur pejalan kaki, dan tata guna lahan | belum | |
+| 28 | [PRD-10](prd/1-data-kota/PRD-10-fasad-prosedural.md) | Generator fasad prosedural | belum | |
+| 29 | [PRD-18](prd/2-engine/PRD-18-material-malam.md) | Material fisik dan pencahayaan malam | belum | |
+| 30 | [PRD-20](prd/2-engine/PRD-20-audio-spasial.md) | Audio spasial | belum | |
+| 31 | [PRD-27](prd/3-masjidil-haram/PRD-27-perluasan-abdullah.md) | Perluasan Raja Abdullah | belum | |
+| 32 | [PRD-28](prd/3-masjidil-haram/PRD-28-masaa.md) | Mas'a, Safa, dan Marwah | belum | |
+| 33 | [PRD-16](prd/2-engine/PRD-16-tabrakan-navmesh.md) | Tabrakan dan navmesh | belum | |
+| 34 | [PRD-19](prd/2-engine/PRD-19-kerumunan-jamaah.md) | Kerumunan jamaah | belum | |
+| 35 | [PRD-29](prd/3-masjidil-haram/PRD-29-menara-gerbang.md) | Menara, gerbang, dan pelataran luar | belum | |
+| 36 | [PRD-31](prd/3-masjidil-haram/PRD-31-kawasan-sekitar.md) | Kawasan sekitar Haram | belum | |
+| 37 | [PRD-32](prd/4-masyair-kota/PRD-32-mina-tenda.md) | Mina dan kota tenda | belum | |
+| 38 | [PRD-33](prd/4-masyair-kota/PRD-33-jamarat.md) | Kompleks Jamarat | belum | |
+| 39 | [PRD-34](prd/4-masyair-kota/PRD-34-muzdalifah.md) | Muzdalifah dan Masy'aril Haram | belum | |
+| 40 | [PRD-35](prd/4-masyair-kota/PRD-35-arafah.md) | Arafah: Jabal ar-Rahmah dan Namirah | belum | |
+| 41 | [PRD-36](prd/4-masyair-kota/PRD-36-situs-sejarah.md) | Situs bersejarah kota | belum | |
+| 42 | [PRD-37](prd/4-masyair-kota/PRD-37-koridor-transportasi.md) | Koridor antar situs dan transportasi | belum | |
+| 43 | [PRD-40](prd/5-pengalaman/PRD-40-peta-pencarian.md) | Peta mini, pencarian, dan teleport | belum | |
+| 44 | [PRD-42](prd/5-pengalaman/PRD-42-tur-terpandu.md) | Tur terpandu | belum | |
+| 45 | [PRD-44](prd/5-pengalaman/PRD-44-bahasa-aksesibilitas.md) | Multibahasa dan aksesibilitas | belum | |
+| 46 | [PRD-45](prd/5-pengalaman/PRD-45-mode-foto-berbagi.md) | Mode foto dan berbagi | belum | |
+| 47 | [PRD-46](prd/6-bisnis-travel/PRD-46-api-tenant.md) | API, autentikasi, dan multi-tenant | belum | |
+| 48 | [PRD-43](prd/5-pengalaman/PRD-43-mode-pembimbing.md) | Mode pembimbing untuk manasik kelompok | belum | |
+| 49 | [PRD-47](prd/6-bisnis-travel/PRD-47-white-label.md) | Situs bermerek biro | belum | |
+| 50 | [PRD-48](prd/6-bisnis-travel/PRD-48-hotel-jarak.md) | Hotel, paket, dan jarak sebenarnya ke Haram | belum | |
+| 51 | [PRD-49](prd/6-bisnis-travel/PRD-49-prospek-whatsapp.md) | Prospek WhatsApp dan laporan biro | belum | |
+| 52 | [PRD-50](prd/6-bisnis-travel/PRD-50-harga-penagihan.md) | Paket harga dan penagihan | belum | |
+| 53 | [PRD-51](prd/7-rilis/PRD-51-pwa-luring.md) | PWA dan cache luring | belum | |
+| 54 | [PRD-53](prd/7-rilis/PRD-53-keamanan-privasi.md) | Keamanan dan privasi | belum | |
+| 55 | [PRD-54](prd/7-rilis/PRD-54-analitik-observabilitas.md) | Analitik dan observabilitas | belum | |
+| 56 | [PRD-55](prd/7-rilis/PRD-55-gate-rilis.md) | QA perangkat dan gerbang rilis | belum | |
+| 57 | [PRD-56](prd/7-rilis/PRD-56-portofolio-seo.md) | Halaman portofolio, studi kasus, dan SEO | belum | |

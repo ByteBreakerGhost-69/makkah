@@ -1,0 +1,36 @@
+{
+  "keterangan": "Posisi matahari dari Ka'bah, dihitung dengan astronomy-engine 2.1.19 tanpa koreksi refraksi. Azimut dari utara searah jarum jam. Di dekat zenit azimut berubah cepat, jadi untuk dua baris rashdul qiblah bandingkan tingginya saja.",
+  "toleransi_derajat": 0.1,
+  "uji": [
+    {
+      "id": "rashdul_qiblah_mei",
+      "waktu_makkah": "2027-05-28T12:17:56+03:00",
+      "tinggi_derajat": 89.971,
+      "azimut_derajat": 0.279
+    },
+    {
+      "id": "rashdul_qiblah_juli",
+      "waktu_makkah": "2027-07-16T12:26:46+03:00",
+      "tinggi_derajat": 89.944,
+      "azimut_derajat": 179.841
+    },
+    {
+      "id": "pagi_januari",
+      "waktu_makkah": "2027-01-15T09:00:00+03:00",
+      "tinggi_derajat": 23.381,
+      "azimut_derajat": 126.304
+    },
+    {
+      "id": "sore_maret",
+      "waktu_makkah": "2027-03-20T16:30:00+03:00",
+      "tinggi_derajat": 27.282,
+      "azimut_derajat": 258.184
+    },
+    {
+      "id": "siang_desember",
+      "waktu_makkah": "2027-12-21T12:00:00+03:00",
+      "tinggi_derajat": 44.914,
+      "azimut_derajat": 173.983
+    }
+  ]
+}

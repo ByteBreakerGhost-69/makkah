@@ -1,0 +1,41 @@
+{
+  "sifat": "target rancangan, belum hasil uji",
+  "perangkat_acuan": {
+    "hp": "Android kelas menengah, RAM 6 GB, 4G",
+    "laptop": "GPU terintegrasi, layar 1080p",
+    "desktop": "GPU diskret kelas menengah, layar 1440p"
+  },
+  "fps_p95_minimal": {
+    "hp": 30,
+    "laptop": 50,
+    "desktop": 60
+  },
+  "waktu_frame_ms": {
+    "hp": 33.3,
+    "laptop": 20,
+    "desktop": 16.7
+  },
+  "draw_call_maks": {
+    "hp": 300,
+    "laptop": 700,
+    "desktop": 1200
+  },
+  "segitiga_maks": {
+    "hp": 1000000,
+    "laptop": 2500000,
+    "desktop": 5000000
+  },
+  "cache_gpu_mb": {
+    "hp": 300,
+    "laptop": 700,
+    "desktop": 1024
+  },
+  "muat": {
+    "bundle_engine_gzip_kb": 500,
+    "poster_kb": 60,
+    "adegan_pertama_mb": 8,
+    "udara_kota_mb": 25,
+    "lcp_detik": 2.0,
+    "interaktif_detik_median": 6
+  }
+}

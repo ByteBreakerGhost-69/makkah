@@ -1,0 +1,55 @@
+{
+  "proyeksi": "+proj=tmerc +lat_0=21.4225 +lon_0=39.8262 +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +units=m +no_defs",
+  "keterangan": "x = timur, z = -utara, meter. Dihitung dengan proj4js. Titik ini menguji rumus konversi, bukan akurasi survei lokasi.",
+  "toleransi_m": 0.01,
+  "vektor": [
+    {
+      "id": "pusat_kaabah",
+      "lon": 39.8262,
+      "lat": 21.4225,
+      "x": 0,
+      "z": 0,
+      "asal": "titik asal, ditetapkan"
+    },
+    {
+      "id": "titik_dekat",
+      "lon": 39.826,
+      "lat": 21.422,
+      "x": -20.735,
+      "z": 55.361,
+      "asal": "titik uji sembarang di dekat titik asal"
+    },
+    {
+      "id": "jamarat",
+      "lon": 39.87254167,
+      "lat": 21.42115833,
+      "x": 4804.517,
+      "z": 147.843,
+      "asal": "Structurae"
+    },
+    {
+      "id": "mina",
+      "lon": 39.89333,
+      "lat": 21.41333,
+      "x": 6960.139,
+      "z": 1013.837,
+      "asal": "Wikipedia"
+    },
+    {
+      "id": "cakupan_barat_daya",
+      "lon": 39.7,
+      "lat": 21.3,
+      "x": -13094.675,
+      "z": 13558.176,
+      "asal": "batas cakupan"
+    },
+    {
+      "id": "cakupan_timur_laut",
+      "lon": 40.02,
+      "lat": 21.52,
+      "x": 20078.878,
+      "z": -10807.969,
+      "asal": "batas cakupan"
+    }
+  ]
+}
