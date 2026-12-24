@@ -19,7 +19,11 @@ function lint(berkas: string, isi: string) {
   const tujuan = join(kotak, berkas)
   mkdirSync(dirname(tujuan), { recursive: true })
   writeFileSync(tujuan, isi)
-  const hasil = spawnSync(process.execPath, [oxlint, berkas], { cwd: kotak, encoding: 'utf8' })
+  // Format dikunci: di GitHub Actions oxlint beralih ke format tanpa teks bantuan.
+  const hasil = spawnSync(process.execPath, [oxlint, '--format=default', berkas], {
+    cwd: kotak,
+    encoding: 'utf8',
+  })
   return { kode: hasil.status, keluaran: hasil.stdout + hasil.stderr }
 }
 
