@@ -12,11 +12,13 @@
     "check:lint": "oxlint --deny-warnings",
     "check:types": "pnpm -r --parallel typecheck && tsc -p tsconfig.json",
     "check:test": "vitest run",
+    "check:sumber": "node scripts/cek-sumber.ts",
     "check:docs": "node --test \"tests/docs/*.test.mjs\"",
     "test": "pnpm run \"/^check:(test|docs)$/\"",
     "test:e2e": "playwright test",
     "test:pipeline": "uv run --directory pipeline pytest",
     "size": "node scripts/cek-ukuran.ts",
+    "lisensi": "node scripts/lisensi-data.ts",
     "data": "uv run --directory pipeline python data.py"
   },
   "devDependencies": {

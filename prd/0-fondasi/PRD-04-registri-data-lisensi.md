@@ -29,9 +29,9 @@ Setiap byte yang tampil di produk bisa dilacak ke sumber dan lisensinya. Ini sya
 
 ## Kriteria selesai
 
-- [ ] **AC-04.1** CI gagal bila ada aset di `public/` atau manifest tile yang tidak merujuk `id` sumber.
-- [ ] **AC-04.2** CI gagal bila sumber dengan `boleh_komersial: false` ikut dalam build produksi.
-- [ ] **AC-04.3** Teks atribusi Copernicus dan OSM tampil di `/atribusi` dan tersedia sebagai komponen kecil untuk sudut layar.
+- [x] **AC-04.1** CI gagal bila ada aset di `public/` atau manifest tile yang tidak merujuk `id` sumber.
+- [x] **AC-04.2** CI gagal bila sumber dengan `boleh_komersial: false` ikut dalam build produksi.
+- [x] **AC-04.3** Teks atribusi Copernicus dan OSM tampil di `/atribusi` dan tersedia sebagai komponen kecil untuk sudut layar.
 
 ## Verifikasi
 

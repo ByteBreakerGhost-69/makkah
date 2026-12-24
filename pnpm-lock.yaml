@@ -218,6 +218,9 @@ importers:
       '@makkah/engine':
         specifier: workspace:*
         version: link:../../packages/engine
+      '@makkah/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -249,7 +252,11 @@ importers:
 
   packages/geo: {}
 
-  packages/shared: {}
+  packages/shared:
+    dependencies:
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
 
   spikes:
     dependencies:
@@ -1078,6 +1085,9 @@ packages:
     engines: {node: '>=20.11'}
     hasBin: true
 
+  zod@4.6.7:
+    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
+
 snapshots:
 
   3d-tiles-renderer@0.5.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.188.0):
@@ -1594,3 +1604,5 @@ snapshots:
       - msw
 
   why-is-node-running@3.2.1: {}
+
+  zod@4.6.7: {}

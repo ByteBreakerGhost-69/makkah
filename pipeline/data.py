@@ -1,23 +1,27 @@
-"""Pintu masuk `pnpm data`. PRD-04 menambah `fetch`, PRD-07 dan seterusnya menambah `build`."""
+"""Pintu masuk `pnpm data`. PRD-07 dan seterusnya menambah `build`."""
 
 import argparse
-import json
-from pathlib import Path
+import sys
 
-SUMBER = Path(__file__).resolve().parent.parent / "data" / "sumber.json"
-
-
-def daftar_sumber() -> list[dict]:
-    return json.loads(SUMBER.read_text(encoding="utf-8"))["sumber"]
+import fetch
 
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="pnpm data")
     perintah = parser.add_subparsers(dest="perintah", required=True)
     perintah.add_parser("daftar", help="tampilkan sumber data dan lisensinya")
-    parser.parse_args(argv)
+    unduh = perintah.add_parser("fetch", help="unduh satu sumber ke pipeline/raw/")
+    unduh.add_argument("id")
+    unduh.add_argument("--perbarui", action="store_true", help="unduh ulang dan catat hash baru")
+    pilihan = parser.parse_args(argv)
 
-    for sumber in daftar_sumber():
+    if pilihan.perintah == "fetch":
+        try:
+            fetch.ambil(pilihan.id, perbarui=pilihan.perbarui)
+        except (fetch.Ditolak, OSError) as galat:
+            sys.exit(f"gagal: {galat}")
+        return
+    for sumber in fetch.baca(fetch.AKAR / "data" / "sumber.json")["sumber"]:
         tanda = "dipakai" if sumber["dipakai"] else "DILARANG"
         print(f"{sumber['id']:<26}{tanda:<10}{sumber['lisensi']}")
 

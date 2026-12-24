@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Kanvas, type Keadaan } from './kanvas.tsx'
+import { Kredit } from './kredit.tsx'
 
 const PESAN: Record<Keadaan, string> = {
   memuat: 'Memuat adegan…',
@@ -10,9 +11,12 @@ const PESAN: Record<Keadaan, string> = {
 export function App() {
   const [keadaan, setKeadaan] = useState<Keadaan>('memuat')
   return (
-    <main data-keadaan={keadaan}>
+    <main className="dunia" data-keadaan={keadaan}>
       <Kanvas onKeadaan={setKeadaan} />
-      <p role="status">{PESAN[keadaan]}</p>
+      <footer>
+        <p role="status">{PESAN[keadaan]}</p>
+        <Kredit />
+      </footer>
     </main>
   )
 }
