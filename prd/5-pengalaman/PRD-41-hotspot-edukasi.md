@@ -15,6 +15,7 @@ Penjelasan singkat dan tepercaya yang muncul di tempatnya.
 ## Spesifikasi
 
 - Skema konten: `id`, `posisi`, `judul`, `ringkas` (maks 40 kata), `isi` (maks 180 kata), `istilah_arab`, `fakta[]` dengan sumber, `akurasi`, `status`, `peninjau`, `gambar[]` berlisensi.
+- `akurasi` memuat label objek dan rincian per ukuran ([keputusan 0001](../../docs/keputusan/0001-arti-satu-banding-satu.md)).
 - 40 hotspot v1: 14 Haram, 4 kawasan, 5 Mina-Jamarat, 3 Muzdalifah, 5 Arafah, 9 situs sejarah. MVP: 10 hotspot di sekitar Ka'bah dan Mataf.
 - Tampilan: titik halus di dunia yang membesar saat didekati. Maksimal 6 terlihat bersamaan, tidak pernah menutupi Ka'bah.
 - Panel: judul, istilah Arab dengan harakat, isi, angka penting, label akurasi, sumber, tombol dengar.

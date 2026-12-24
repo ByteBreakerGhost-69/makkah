@@ -15,6 +15,7 @@ Satu berkas yang menjadi sumber kebenaran semua dimensi landmark. Skrip model me
 ## Spesifikasi
 
 - `data/ukuran.json` sudah berisi angka awal hasil riset. Status tiap angka: `bersumber`, `konflik`, atau `perlu_verifikasi`.
+- Status `konflik` tetap tingkat A tetapi wajib menampilkan nilai lainnya; `perlu_verifikasi` bertingkat C dan angkanya tidak tampil ([keputusan 0001](../../docs/keputusan/0001-arti-satu-banding-satu.md)).
 - **Konflik yang sudah diketahui dan harus diputuskan di sini:**
   - Tinggi Ka'bah: 13,1 m (Wikipedia) lawan 15 m (IIS, Smarthistory). Nilai kerja 13,1 m.
   - Panjang Mas'a: 375 m (Saudipedia) lawan sekitar 394,5 m (turunan dari 2.761,5 m per tujuh lintasan, situs PEP Saudi) lawan 450 m (Wikipedia). Nilai kerja 394,5 m antar titik balik.

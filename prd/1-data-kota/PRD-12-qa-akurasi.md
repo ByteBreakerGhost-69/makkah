@@ -20,6 +20,7 @@ Bukti terukur bahwa klaim "1:1" benar, dan alarm saat ada perubahan yang merusak
   - posisi sudut 100 gedung sampel lawan tapak sumber
 - Titik acuan awal: pusat Ka'bah, Jamarat, Masjid Namirah, puncak Jabal ar-Rahmah, puncak Jabal Nur, menara jam.
 - Toleransi: A = yang lebih besar dari 1% atau 5 cm; B = 1,5 m horizontal terhadap data sumber; C = tidak diuji, tetapi wajib berlabel C.
+- Toleransi berlaku per ukuran, sedangkan jumlah objek A, B, dan C memakai label ringkasan objek ([keputusan 0001](../../docs/keputusan/0001-arti-satu-banding-satu.md)).
 - Hasil ditulis ke `docs/qa/akurasi.json` dan dirender sebagai halaman publik `/akurasi`. Halaman ini sekaligus bahan portofolio yang kuat.
 
 ## Keluaran
