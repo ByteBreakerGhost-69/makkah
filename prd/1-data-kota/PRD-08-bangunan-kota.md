@@ -17,6 +17,7 @@ Massa bangunan seluruh Makkah di posisi dan ukuran tapak yang benar.
 - Pakai `extract.py` dari PRD-07: kueri Overture Buildings dengan DuckDB langsung ke Parquet memakai kotak cakupan. Catat nomor rilis Overture di `data/sumber.json`.
 - Tema `building_part` diutamakan bila ada. Gedung yang punya bagian tidak diekstrusi dua kali.
 - **Tinggi, berurutan:** `height`; lalu `num_floors x 3,2 m`; lalu perkiraan dari kelas, luas tapak, dan median 8 tetangga terdekat. Simpan `height_source` = `data`, `lantai`, atau `taksiran`. Tinggi taksiran bertingkat akurasi C.
+- Label gedung mengambil tingkat terendah antara tapak dan tinggi, jadi gedung dengan tinggi taksiran berlabel C ([keputusan 0001](../../docs/keputusan/0001-arti-satu-banding-satu.md)).
 - Tapak dirapikan: hapus yang di bawah 12 m2, perbaiki poligon tidak sah, sederhanakan 0,3 m, luruskan sudut yang menyimpang kurang dari 8 derajat dari siku.
 - Alas bangunan memakai elevasi **terendah** di bawah tapak dikurangi 0,5 m, sedangkan atap datar dihitung dari elevasi median. Ini mencegah gedung melayang di lereng.
 - Buang bangunan yang ditangani manual lewat `data/pengganti-landmark.geojson` (Haram, Abraj, Jamarat, Namirah, dan lain-lain).

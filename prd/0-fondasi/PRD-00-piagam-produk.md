@@ -33,9 +33,9 @@ Menetapkan apa yang dibangun, untuk siapa, dan apa arti "1:1" supaya PRD lain ti
 
 ## Kriteria selesai
 
-- [ ] **AC-00.1** Ketiga tingkat akurasi punya definisi, contoh, dan aturan tampilan.
-- [ ] **AC-00.2** Glosarium memuat minimal 60 istilah, dan setiap ID kode unik.
-- [ ] **AC-00.3** Daftar "di luar lingkup" disalin ke `docs/piagam.md`.
+- [x] **AC-00.1** Ketiga tingkat akurasi punya definisi, contoh, dan aturan tampilan.
+- [x] **AC-00.2** Glosarium memuat minimal 60 istilah, dan setiap ID kode unik.
+- [x] **AC-00.3** Daftar "di luar lingkup" disalin ke `docs/piagam.md`.
 
 ## Verifikasi
 

@@ -4,7 +4,7 @@ Diperbarui oleh Claude Code di akhir setiap PRD. Isi kolom: `belum`, `jalan`, `s
 
 | Urutan | PRD | Judul | Status | Bukti atau catatan |
 |---|---|---|---|---|
-| 1 | [PRD-00](prd/0-fondasi/PRD-00-piagam-produk.md) | Piagam produk dan batas "1:1" | belum | |
+| 1 | [PRD-00](prd/0-fondasi/PRD-00-piagam-produk.md) | Piagam produk dan batas "1:1" | selesai | 6 dari 6 tes lulus: `node --test "tests/docs/*.test.mjs"`. 88 istilah, ID unik. `pnpm check` belum ada, PRD-01 perlu memasukkan tes ini ke `pnpm test`. Glosarium masih `draf`: peninjau keagamaan perlu mengecek ejaan Arab dan arti istilah sebelum tampil ke pengguna |
 | 2 | [PRD-01](prd/0-fondasi/PRD-01-fondasi-monorepo.md) | Fondasi monorepo, tooling, dan CI | belum | |
 | 3 | [PRD-02](prd/0-fondasi/PRD-02-spike-teknologi.md) | Spike: WebGPU, 3D Tiles, dan Blender headless | belum | |
 | 4 | [PRD-03](prd/0-fondasi/PRD-03-sistem-koordinat.md) | Sistem koordinat dan skala 1:1 | belum | |
