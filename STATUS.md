@@ -4,8 +4,8 @@ Diperbarui oleh Claude Code di akhir setiap PRD. Isi kolom: `belum`, `jalan`, `s
 
 | Urutan | PRD | Judul | Status | Bukti atau catatan |
 |---|---|---|---|---|
-| 1 | [PRD-00](prd/0-fondasi/PRD-00-piagam-produk.md) | Piagam produk dan batas "1:1" | selesai | 6 dari 6 tes lulus: `node --test "tests/docs/*.test.mjs"`. 88 istilah, ID unik. `pnpm check` belum ada, PRD-01 perlu memasukkan tes ini ke `pnpm test`. Glosarium masih `draf`: peninjau keagamaan perlu mengecek ejaan Arab dan arti istilah sebelum tampil ke pengguna |
-| 2 | [PRD-01](prd/0-fondasi/PRD-01-fondasi-monorepo.md) | Fondasi monorepo, tooling, dan CI | belum | |
+| 1 | [PRD-00](prd/0-fondasi/PRD-00-piagam-produk.md) | Piagam produk dan batas "1:1" | selesai | 6 dari 6 tes lulus: `node --test "tests/docs/*.test.mjs"`. 88 istilah, ID unik. Tes ikut `pnpm check` sejak PRD-01. Glosarium masih `draf`: peninjau keagamaan perlu mengecek ejaan Arab dan arti istilah sebelum tampil ke pengguna |
+| 2 | [PRD-01](prd/0-fondasi/PRD-01-fondasi-monorepo.md) | Fondasi monorepo, tooling, dan CI | selesai | Clone bersih lulus: `pnpm check` 4,8 detik (batas 60), engine 130 KB gzip (batas 500), kubus tampil di Edge desktop dan ukuran layar HP. `import React` di engine membuat lint gagal. [CI hijau dalam 24 detik](https://github.com/ByteBreakerGhost-69/makkah/actions/runs/51519249149) (batas 6 menit). Lint memakai oxlint karena typescript-eslint 8.77 belum mendukung TypeScript 7 |
 | 3 | [PRD-02](prd/0-fondasi/PRD-02-spike-teknologi.md) | Spike: WebGPU, 3D Tiles, dan Blender headless | belum | |
 | 4 | [PRD-03](prd/0-fondasi/PRD-03-sistem-koordinat.md) | Sistem koordinat dan skala 1:1 | belum | |
 | 5 | [PRD-04](prd/0-fondasi/PRD-04-registri-data-lisensi.md) | Registri sumber data, lisensi, dan jejak asal | belum | |

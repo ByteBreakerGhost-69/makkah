@@ -1,0 +1,30 @@
+{
+  "name": "makkah-1-1",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "pnpm --filter @makkah/web dev",
+    "dev:api": "pnpm --filter @makkah/api dev",
+    "build": "pnpm --filter @makkah/web build",
+    "check": "pnpm run \"/^check:/\"",
+    "check:lint": "oxlint --deny-warnings",
+    "check:types": "pnpm -r --parallel typecheck && tsc -p tsconfig.json",
+    "check:test": "vitest run",
+    "check:docs": "node --test \"tests/docs/*.test.mjs\"",
+    "test": "pnpm run \"/^check:(test|docs)$/\"",
+    "test:e2e": "playwright test",
+    "test:pipeline": "uv run --directory pipeline pytest",
+    "size": "node scripts/cek-ukuran.ts",
+    "data": "uv run --directory pipeline python data.py"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "oxlint": "1.99.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  }
+}
