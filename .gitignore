@@ -1,0 +1,17 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.log
+.env
+.env.*
+!.env.example
+
+# Data mentah tidak masuk git (PRD-04)
+pipeline/raw/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
