@@ -15,3 +15,6 @@ pipeline/raw/
 __pycache__/
 .pytest_cache/
 .ruff_cache/
+
+# Keluaran spike, dibuat ulang dengan skripnya
+spikes/**/keluaran/

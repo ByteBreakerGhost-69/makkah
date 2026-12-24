@@ -16,6 +16,10 @@ Inti engine: siklus frame, tingkat kualitas otomatis, dan kontrak dengan UI.
 
 - `createEngine({ canvas, quality, onEvent }): Engine` dengan `start`, `stop`, `dispatch(cmd)`, `dispose`. Tidak ada variabel global.
 - Loop memakai `renderer.setAnimationLoop`. Urutan tetap: input, simulasi (langkah tetap 60 Hz), streaming, culling, render, telemetri.
+- Renderer: `WebGPURenderer` dengan `reversedDepthBuffer: true`, near 0,1 m, far 30.000 m. `renderer.init()` asinkron. Perangkat tanpa WebGPU memakai jalur cadangan WebGL 2 bawaannya ([keputusan 0002](../../docs/keputusan/0002-renderer.md), [keputusan 0003](../../docs/keputusan/0003-depth.md)).
+- Semua shader dan pascaproses ditulis dengan TSL.
+- Ukur FPS di HP acuan sebelum PRD ini ditutup. Spike hanya menguji laptop, dan jalur cadangan di sana sekitar 24-25 ms per frame.
+- `WebGPURenderer` menyimpan 1 geometri dan 2 tekstur internal saat adegan kosong. Untuk AC-13.1, periksa nilainya setelah `renderer.dispose()`.
 - **Render saat perlu:** bila kamera diam, tidak ada animasi, dan tile selesai dimuat, hentikan render sampai ada perubahan. Ini menghemat baterai HP.
 - Empat tingkat kualitas:
 

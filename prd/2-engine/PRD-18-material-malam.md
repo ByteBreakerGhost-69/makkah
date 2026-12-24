@@ -16,6 +16,7 @@ Marmer, granit, emas, dan ribuan lampu terlihat meyakinkan dalam anggaran HP.
 
 - Pustaka 24 material PBR dengan tekstur ubin buatan sendiri atau CC0: marmer putih pelataran, granit abu, kiswah, emas, perunggu, kayu, kaca hotel, beton, aspal, pasir, batu gunung, karpet, dan lainnya. Setiap tekstur terdaftar di PRD-04.
 - Tekstur 1024 untuk landmark dekat dan 512 untuk lainnya, dalam KTX2. Variasi skala besar lewat noise untuk menutup pengulangan.
+- Material khusus ditulis dengan TSL, tanpa `onBeforeCompile` atau `ShaderMaterial`. KTX2 di WebGPU belum diuji di spike, jadi buktikan lebih dulu di sini ([keputusan 0002](../../docs/keputusan/0002-renderer.md)).
 - **Malam tanpa ribuan lampu dinamis:** lampu jalan dan jendela memakai emisif; Haram memakai lightmap terpanggang di Blender Cycles; maksimal 4 lampu dinamis di HP dan 16 di desktop.
 - Jendela gedung menyala menurut seed dan jam: 70% pukul 20.00, 25% pukul 02.00.
 - Pantulan: probe kubus statis di 6 titik Haram. SSR hanya di Ultra.

@@ -1,6 +1,7 @@
 packages:
   - apps/*
   - packages/*
+  - spikes
 
 # Setara save-exact=true. pnpm 12 membaca pengaturan dari berkas ini, bukan .npmrc.
 saveExact: true
