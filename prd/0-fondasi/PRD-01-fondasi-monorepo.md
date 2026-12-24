@@ -31,7 +31,7 @@ Menyiapkan repo yang bisa dibangun, diuji, dan diperiksa dengan satu perintah, s
 
 - [x] **AC-01.1** `pnpm install && pnpm check` lulus dari clone bersih.
 - [x] **AC-01.2** `import React` di `packages/engine` membuat lint gagal.
-- [ ] **AC-01.3** CI selesai di bawah 6 menit.
+- [x] **AC-01.3** CI selesai di bawah 6 menit.
 - [x] **AC-01.4** `pnpm check` lokal selesai di bawah 60 detik setelah cache terisi.
 
 ## Verifikasi
