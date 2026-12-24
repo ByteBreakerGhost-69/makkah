@@ -21,6 +21,8 @@ Mengemas seluruh kota menjadi tileset yang bisa dialirkan, sehingga HP hanya men
 - Metadata per fitur lewat `EXT_mesh_features` dan `EXT_structural_metadata`: `id`, `tipe`, `tinggi`, `height_source`, `akurasi`, `sumber`.
 - Setiap tile memakai transform lokal dengan titik pusat di tile, koordinat simpul relatif, supaya presisi terjaga (PRD-03).
 - Nama berkas memuat hash isi. `tileset.json` memuat `asset.extras.build`.
+- `tileset.json` memuat `asset.extras.sumber` (daftar id dari `data/sumber.json`). Bila ada sumber ODbL di dalamnya, tambahkan `asset.extras.lisensi: "ODbL-1.0"`. `pnpm check:sumber` menolak tileset tanpa keduanya.
+- Keluaran boolean Blender harus diurutkan ulang sebelum ekspor. Tanpa itu hash berubah tiap build dan AC-11.4 gagal ([keputusan 0004](../../docs/keputusan/0004-pipeline-landmark.md)).
 
 ## Keluaran
 

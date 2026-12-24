@@ -15,6 +15,7 @@ Elemen berulang dibuat sekali secara parametrik, lalu dipakai di semua bagian Ha
 ## Spesifikasi
 
 - Modul Python `pipeline/kit/` di atas Blender headless. Setiap elemen adalah fungsi murni: parameter masuk, mesh bersih keluar.
+- Jalankan Blender 5.2 LTS sebagai program lewat variabel `BLENDER`, urutkan mesh setelah boolean, dan kelompokkan instans di bawah satu Empty ([keputusan 0004](../../docs/keputusan/0004-pipeline-landmark.md)).
 - Elemen: lengkungan (runcing, tapal kuda, setengah lingkaran), kolom Utsmani dan kolom modern, kepala kolom, langit-langit kaset, kubah berusuk, menara bersegmen, mashrabiya, balustrade, pintu gerbang, tangga, eskalator, lampu gantung, ubin lantai, rak Al-Qur'an, galon Zamzam.
 - Setiap elemen punya LOD 0/1/2 dengan anggaran segitiga di tabel `kit/anggaran.json`. Contoh kolom: 1.200 / 300 / 40.
 - Pola geometris Islam dibuat dari konstruksi garis (bintang 8, 12, 16), dipanggang ke normal map, bukan geometri.

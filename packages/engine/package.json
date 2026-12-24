@@ -1,0 +1,12 @@
+{
+  "name": "@makkah/engine",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": { "three": "0.188.0" },
+  "devDependencies": { "@types/three": "0.188.0" }
+}

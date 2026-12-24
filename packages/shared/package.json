@@ -1,0 +1,11 @@
+{
+  "name": "@makkah/shared",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema/*": "./src/schema/*.ts"
+  },
+  "scripts": { "typecheck": "tsc -p ." },
+  "dependencies": { "zod": "4.6.7" }
+}

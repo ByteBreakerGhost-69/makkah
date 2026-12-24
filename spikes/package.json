@@ -1,0 +1,15 @@
+{
+  "name": "@makkah/spikes",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "3d-tiles-renderer": "0.5.5",
+    "@makkah/geo": "workspace:*",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "vite": "8.4.5"
+  }
+}

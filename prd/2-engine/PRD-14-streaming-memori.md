@@ -18,6 +18,7 @@ Kota terasa menerus tanpa membuat tab HP ditutup sistem karena kehabisan memori.
 - Prioritas unduhan: landmark dalam bidang pandang, terrain, kota, jalan. Batalkan permintaan tile yang keluar bidang pandang lebih dari 1 detik.
 - Batas cache: HP 300 MB, laptop 700 MB, desktop 1 GB (estimasi byte GPU). Buang dengan LRU, tetapi tile induk yang sedang tampil tidak boleh dibuang.
 - Transisi LOD dengan pudar dither 250 ms. Hormati `prefers-reduced-motion`: ganti langsung.
+- `TilesFadePlugin` bawaan memakai GLSL dan diabaikan `WebGPURenderer`. Pakai versi TSL dari `spikes/webgpu-tiles/pudar-tsl.js`. Plugin lain yang memakai GLSL (batched, image overlay, point cloud) belum diuji ([keputusan 0002](../../docs/keputusan/0002-renderer.md)).
 - Prakiraan arah: saat kamera bergerak lebih dari 20 m/s, muat tile di titik 1,5 detik ke depan.
 - Parsing meshopt dan KTX2 di worker. Unggah ke GPU dibatasi 4 ms per frame.
 - Jaringan putus: tampilkan tile tingkat kasar yang sudah ada, coba ulang dengan jeda eksponensial, beri tanda kecil di UI. Jangan pernah layar kosong.
