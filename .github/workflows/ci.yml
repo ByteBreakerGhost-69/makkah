@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, 'prd-*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    # AC-01.3: CI harus selesai di bawah 6 menit.
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: pnpm/action-setup@v6.1.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Sama dengan `pnpm check`, tanpa awalan baris supaya galat muncul sebagai anotasi.
+      - run: pnpm run --reporter-hide-prefix "/^check:/"
+      - run: pnpm build
+      - run: pnpm size
+
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --directory pipeline --locked
+      - run: uv run --directory pipeline ruff check
+      - run: uv run --directory pipeline pytest
