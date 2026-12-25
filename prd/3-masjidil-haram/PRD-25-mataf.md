@@ -23,6 +23,8 @@ Pelataran tawaf sebagai panggung utama pengalaman.
 - Pembatas, troli kebersihan, dan galon Zamzam sebagai properti instans, bisa dimatikan.
 - Titik masuk pertama pengguna (`spawn_utama`): di tepi Mataf dengan Ka'bah terlihat utuh, matahari dari samping. Cari posisi yang paling kuat komposisinya di layar potret HP.
 
+- Terrain berada tepat di y = 0 di bawah Mataf. Turunkan atau lubangi di bawah lantai supaya kedua permukaan tidak berkedip ([keputusan 0006](../../docs/keputusan/0006-terrain.md)).
+
 ## Keluaran
 
 - `pipeline/landmarks/mataf.py`, `packages/engine/src/materials/marble-floor.ts`

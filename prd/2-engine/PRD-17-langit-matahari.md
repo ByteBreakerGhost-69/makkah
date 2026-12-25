@@ -14,7 +14,7 @@ Cahaya yang benar untuk Makkah pada tanggal dan jam mana pun, dari fajar hingga 
 
 ## Spesifikasi
 
-- Posisi matahari dan bulan dari `astronomy-engine` untuk lintang 21,4225 bujur 39,8262. Zona waktu tetap UTC+3 tanpa jam musim panas.
+- Posisi matahari dan bulan dari `astronomy-engine` untuk `lat_0` dan `lon_0` di `data/kerangka.json`. Zona waktu tetap UTC+3 tanpa jam musim panas.
 - Bawaan: waktu Makkah saat ini. Pengguna bisa menggeser jam dan memilih tanggal.
 - Langit: hamburan atmosfer analitik, dengan debu sebagai parameter (0-1, bawaan 0,35) yang memengaruhi warna cakrawala dan jarak pandang 8-30 km.
 - Langit, bintang, dan eksposur ditulis dengan TSL, bukan GLSL ([keputusan 0002](../../docs/keputusan/0002-renderer.md)).

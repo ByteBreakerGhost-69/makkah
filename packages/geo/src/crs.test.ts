@@ -37,9 +37,10 @@ test('AC-03.2: bolak-balik 10.000 titik acak di bawah 1 mm', () => {
 })
 
 test('sumbu: timur = +x, atas = +y, utara = -z', () => {
-  const pusat = lonLatToWorld(degrees(39.8262), degrees(21.4225))
-  const timur = lonLatToWorld(degrees(39.8272), degrees(21.4225))
-  const utara = lonLatToWorld(degrees(39.8262), degrees(21.4235), meters(5))
+  const { lon_0, lat_0 } = kerangka
+  const pusat = lonLatToWorld(degrees(lon_0), degrees(lat_0))
+  const timur = lonLatToWorld(degrees(lon_0 + 0.001), degrees(lat_0))
+  const utara = lonLatToWorld(degrees(lon_0), degrees(lat_0 + 0.001), meters(5))
   expect(distance(pusat, worldPosition(0, 0, 0))).toBeLessThan(1e-6)
   expect(bearing(pusat, timur)).toBeCloseTo(90, 2)
   expect(bearing(pusat, utara)).toBeCloseTo(0, 6)

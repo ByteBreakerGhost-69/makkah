@@ -23,6 +23,8 @@ Massa bangunan seluruh Makkah di posisi dan ukuran tapak yang benar.
 - Buang bangunan yang ditangani manual lewat `data/pengganti-landmark.geojson` (Haram, Abraj, Jamarat, Namirah, dan lain-lain).
 - Mina: tapak tenda dibuang dan ditangani PRD-32.
 
+- Hanya 166 dari 181.613 bangunan di Overture yang punya `height` atau `num_floors`, jadi langkah taksiran menentukan hampir seluruh kota ([keputusan 0006](../../docs/keputusan/0006-terrain.md)).
+
 ## Keluaran
 
 - `pipeline/buildings/{height,clean,extrude}.py`

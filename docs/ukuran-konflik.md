@@ -57,7 +57,7 @@ Angka yang diukur dari OSM berstatus `data_terbuka` dan bertingkat B, sesuai [ke
 
 ## Temuan lain dari OSM
 
-- **Titik asal proyek bukan tepat di pusat Ka'bah.** Pusat tapak Ka'bah di OSM berada 1,84 m di barat dan 1,88 m di utara titik asal (21,4225, 39,8262), jadi bergeser 2,6 m. Ini belum diubah dan menunggu keputusan pemilik proyek, karena menyentuh PRD-03.
+- **Titik asal lama bukan tepat di pusat Ka'bah.** Pusat tapak Ka'bah di OSM berada 1,84 m di barat dan 1,88 m di utara titik asal lama (21,4225, 39,8262), jadi bergeser 2,6 m. **Selesai:** pemilik proyek memutuskan titik asal dipindah ke pusat itu, lihat [keputusan 0005](keputusan/0005-titik-asal.md).
 - **Arah Ka'bah:** sisi pintu, dari Hajar Aswad ke Iraqi, mengarah 326,3 derajat dari utara.
 - **Sudut Hajar Aswad** 90,5 derajat. Ini mendukung asumsi 90 derajat di `data/kaaba-tapak.json`.
 - **Sisi Hijr** 10,17 m di OSM, sedangkan registri 9,90 m. Registri dipertahankan karena bersumber dari pengukuran.

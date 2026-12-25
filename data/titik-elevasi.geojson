@@ -1,0 +1,305 @@
+{
+  "type": "FeatureCollection",
+  "keterangan": "Titik kontrol tinggi pelataran Haram, datum EGM2008. Semua tingkat C: dibaca dari DEM 30 m, bukan survei. Ganti elevasi_m bila ada sumber. Lihat docs/keputusan/0006-terrain.md",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "mataf-pusat",
+        "elevasi_m": 291.8,
+        "tingkat": "C",
+        "asal": "sama dengan mataf_elevasi_m"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [39.826182, 21.422517]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "mataf-1",
+        "elevasi_m": 291.8,
+        "tingkat": "C",
+        "asal": "sama dengan mataf_elevasi_m, Mataf dianggap datar"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [39.826761, 21.422517]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "mataf-2",
+        "elevasi_m": 291.8,
+        "tingkat": "C",
+        "asal": "sama dengan mataf_elevasi_m, Mataf dianggap datar"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [39.826591, 21.422134]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "mataf-3",
+        "elevasi_m": 291.8,
+        "tingkat": "C",
+        "asal": "sama dengan mataf_elevasi_m, Mataf dianggap datar"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [39.826182, 21.421975]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "mataf-4",
+        "elevasi_m": 291.8,
+        "tingkat": "C",
+        "asal": "sama dengan mataf_elevasi_m, Mataf dianggap datar"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [39.825773, 21.422134]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "mataf-5",
+        "elevasi_m": 291.8,
+        "tingkat": "C",
+        "asal": "sama dengan mataf_elevasi_m, Mataf dianggap datar"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [39.825603, 21.422517]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "mataf-6",
+        "elevasi_m": 291.8,
+        "tingkat": "C",
+        "asal": "sama dengan mataf_elevasi_m, Mataf dianggap datar"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [39.825773, 21.4229]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "mataf-7",
+        "elevasi_m": 291.8,
+        "tingkat": "C",
+        "asal": "sama dengan mataf_elevasi_m, Mataf dianggap datar"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [39.826182, 21.423059]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "mataf-8",
+        "elevasi_m": 291.8,
+        "tingkat": "C",
+        "asal": "sama dengan mataf_elevasi_m, Mataf dianggap datar"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [39.826591, 21.4229]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pelataran-selatan",
+        "elevasi_m": 292.0,
+        "tingkat": "C",
+        "asal": "persentil 10 sel GLO-30 dalam 100 m, yaitu jalan atau pelataran di antara gedung"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [39.826182, 21.420575]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pelataran-selatan-barat",
+        "elevasi_m": 293.1,
+        "tingkat": "C",
+        "asal": "persentil 10 sel GLO-30 dalam 100 m, yaitu jalan atau pelataran di antara gedung"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [39.824542, 21.420485]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pelataran-barat",
+        "elevasi_m": 292.4,
+        "tingkat": "C",
+        "asal": "persentil 10 sel GLO-30 dalam 100 m, yaitu jalan atau pelataran di antara gedung"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [39.823289, 21.421975]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pelataran-barat-jauh",
+        "elevasi_m": 291.9,
+        "tingkat": "C",
+        "asal": "persentil 10 sel GLO-30 dalam 100 m, yaitu jalan atau pelataran di antara gedung"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [39.821842, 21.422698]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pelataran-barat-laut",
+        "elevasi_m": 292.8,
+        "tingkat": "C",
+        "asal": "persentil 10 sel GLO-30 dalam 100 m, yaitu jalan atau pelataran di antara gedung"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [39.823288, 21.425949]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pelataran-utara",
+        "elevasi_m": 294.6,
+        "tingkat": "C",
+        "asal": "persentil 10 sel GLO-30 dalam 100 m, yaitu jalan atau pelataran di antara gedung"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [39.825314, 21.426491]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pelataran-utara-jauh",
+        "elevasi_m": 297.7,
+        "tingkat": "C",
+        "asal": "persentil 10 sel GLO-30 dalam 100 m, yaitu jalan atau pelataran di antara gedung"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [39.826375, 21.427575]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pelataran-timur-laut",
+        "elevasi_m": 295.9,
+        "tingkat": "C",
+        "asal": "persentil 10 sel GLO-30 dalam 100 m, yaitu jalan atau pelataran di antara gedung"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [39.82705, 21.425136]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "kaki-abu-qubais",
+        "elevasi_m": 297.5,
+        "tingkat": "C",
+        "asal": "persentil 10 sel GLO-30 dalam 100 m, yaitu jalan atau pelataran di antara gedung"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [39.827629, 21.423059]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ajyad-gerbang",
+        "elevasi_m": 298.1,
+        "tingkat": "C",
+        "asal": "persentil 10 sel GLO-30 dalam 100 m, yaitu jalan atau pelataran di antara gedung"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [39.827629, 21.420846]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "kaki-abraj-selatan",
+        "elevasi_m": 293.3,
+        "tingkat": "C",
+        "asal": "persentil 10 sel GLO-30 dalam 100 m, yaitu jalan atau pelataran di antara gedung"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [39.825796, 21.417324]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "kaki-abraj-barat",
+        "elevasi_m": 297.4,
+        "tingkat": "C",
+        "asal": "persentil 10 sel GLO-30 dalam 100 m, yaitu jalan atau pelataran di antara gedung"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [39.823289, 21.418272]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "kaki-abraj-timur",
+        "elevasi_m": 296.1,
+        "tingkat": "C",
+        "asal": "persentil 10 sel GLO-30 dalam 100 m, yaitu jalan atau pelataran di antara gedung"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [39.827436, 21.418001]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pelataran-utara-barat-jauh",
+        "elevasi_m": 295.2,
+        "tingkat": "C",
+        "asal": "persentil 10 sel GLO-30 dalam 100 m, yaitu jalan atau pelataran di antara gedung"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [39.821166, 21.424594]
+      }
+    }
+  ]
+}

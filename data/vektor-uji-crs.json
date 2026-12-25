@@ -1,54 +1,54 @@
 {
-  "proyeksi": "+proj=tmerc +lat_0=21.4225 +lon_0=39.8262 +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +units=m +no_defs",
-  "keterangan": "x = timur, z = -utara, meter. Dihitung dengan proj4js. Titik ini menguji rumus konversi, bukan akurasi survei lokasi.",
+  "proyeksi": "+proj=tmerc +lat_0=21.422517 +lon_0=39.8261822 +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +units=m +no_defs",
+  "keterangan": "x = timur, z = -utara, meter. Dihitung dengan PROJ (pyproj). Titik ini menguji rumus konversi, bukan akurasi survei lokasi.",
   "toleransi_m": 0.01,
   "vektor": [
     {
       "id": "pusat_kaabah",
-      "lon": 39.8262,
-      "lat": 21.4225,
+      "lon": 39.8261822,
+      "lat": 21.422517,
       "x": 0,
       "z": 0,
-      "asal": "titik asal, ditetapkan"
+      "asal": "titik asal, pusat tapak Ka'bah di OpenStreetMap"
     },
     {
       "id": "titik_dekat",
       "lon": 39.826,
       "lat": 21.422,
-      "x": -20.735,
-      "z": 55.361,
+      "x": -18.89,
+      "z": 57.244,
       "asal": "titik uji sembarang di dekat titik asal"
     },
     {
       "id": "jamarat",
       "lon": 39.87254167,
       "lat": 21.42115833,
-      "x": 4804.517,
-      "z": 147.843,
+      "x": 4806.363,
+      "z": 149.725,
       "asal": "Structurae"
     },
     {
       "id": "mina",
       "lon": 39.89333,
       "lat": 21.41333,
-      "x": 6960.139,
-      "z": 1013.837,
+      "x": 6961.984,
+      "z": 1015.718,
       "asal": "Wikipedia"
     },
     {
       "id": "cakupan_barat_daya",
       "lon": 39.7,
       "lat": 21.3,
-      "x": -13094.675,
-      "z": 13558.176,
+      "x": -13092.828,
+      "z": 13560.06,
       "asal": "batas cakupan"
     },
     {
       "id": "cakupan_timur_laut",
       "lon": 40.02,
       "lat": 21.52,
-      "x": 20078.878,
-      "z": -10807.969,
+      "x": 20080.722,
+      "z": -10806.089,
       "asal": "batas cakupan"
     }
   ]

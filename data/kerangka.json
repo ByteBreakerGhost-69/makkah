@@ -1,10 +1,11 @@
 {
   "keterangan": "Kerangka koordinat tunggal proyek. Dibaca packages/geo dan pipeline/geo/crs.py. Lihat docs/sistem-koordinat.md.",
-  "lat_0": 21.4225,
-  "lon_0": 39.8262,
-  "proyeksi": "+proj=tmerc +lat_0=21.4225 +lon_0=39.8262 +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +units=m +no_defs",
-  "mataf_elevasi_m": null,
+  "lat_0": 21.422517,
+  "lon_0": 39.8261822,
+  "asal_titik": "Titik berat tapak Ka'bah di OpenStreetMap, way 103914569, data 2026-12-25, dibulatkan ke 7 desimal (sekitar 1 cm). Lihat docs/keputusan/0005-titik-asal.md",
+  "proyeksi": "+proj=tmerc +lat_0=21.422517 +lon_0=39.8261822 +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +units=m +no_defs",
+  "mataf_elevasi_m": 291.8,
   "mataf_elevasi_datum": "EGM2008",
   "mataf_elevasi_status": "perlu_verifikasi",
-  "mataf_elevasi_sumber": null
+  "mataf_elevasi_sumber": "copdem-glo30: persentil 25 dari 20 sel GLO-30 berjarak 15-75 m dari pusat Ka'bah. Perkiraan, bukan survei; sel di sekitarnya berkisar 290-307 m karena gedung ikut terekam. Lihat docs/keputusan/0006-terrain.md"
 }

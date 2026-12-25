@@ -18,3 +18,6 @@ __pycache__/
 
 # Keluaran spike, dibuat ulang dengan skripnya
 spikes/**/keluaran/
+
+# Keluaran pipeline, dibuat ulang dengan `pnpm data build`
+pipeline/out/

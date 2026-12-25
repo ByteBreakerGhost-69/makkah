@@ -15,7 +15,7 @@ Mengemas seluruh kota menjadi tileset yang bisa dialirkan, sehingga HP hanya men
 ## Spesifikasi
 
 - Format 3D Tiles 1.1, isi glTF binary, kompresi `EXT_meshopt_compression`, tekstur KTX2 (ETC1S untuk umum, UASTC untuk landmark).
-- Empat tileset terpisah: `terrain`, `kota` (ODbL), `jalan`, `landmark`. Pemisahan ini juga mengikuti batas lisensi PRD-04.
+- Empat tileset terpisah: `terrain`, `kota` (ODbL), `jalan`, `landmark`. Pemisahan ini juga mengikuti batas lisensi PRD-04. `terrain` juga ditandai ODbL, karena maskernya memakai tapak Overture ([keputusan 0006](../../docs/keputusan/0006-terrain.md)).
 - Penyubdivisian quadtree adaptif. Target isi per tile: 50-300 KB terkompresi, maksimal 60 ribu segitiga.
 - LOD bangunan: L0 ekstrusi lengkap; L1 bangunan di bawah 6 m digabung per blok; L2 massa blok; L3 hanya gedung di atas 40 m.
 - Metadata per fitur lewat `EXT_mesh_features` dan `EXT_structural_metadata`: `id`, `tipe`, `tinggi`, `height_source`, `akurasi`, `sumber`.
@@ -23,6 +23,8 @@ Mengemas seluruh kota menjadi tileset yang bisa dialirkan, sehingga HP hanya men
 - Nama berkas memuat hash isi. `tileset.json` memuat `asset.extras.build`.
 - `tileset.json` memuat `asset.extras.sumber` (daftar id dari `data/sumber.json`). Bila ada sumber ODbL di dalamnya, tambahkan `asset.extras.lisensi: "ODbL-1.0"`. `pnpm check:sumber` menolak tileset tanpa keduanya.
 - Keluaran boolean Blender harus diurutkan ulang sebelum ekspor. Tanpa itu hash berubah tiap build dan AC-11.4 gagal ([keputusan 0004](../../docs/keputusan/0004-pipeline-landmark.md)).
+
+- Petak terrain dari PRD-07 sudah berupa quadtree GLB dengan `tileset.json`. Yang tersisa kompresi, hash, dan membagi petak tingkat 3 yang mencapai 67 ribu segitiga.
 
 ## Keluaran
 

@@ -1,0 +1,68 @@
+{
+  "type": "FeatureCollection",
+  "keterangan": "Dua kawasan yang tinggi tanahnya diatur khusus, digambar tangan di atas DEM. Bukan batas resmi. \"titik_kontrol\": tinggi hanya dari data/titik-elevasi.geojson. \"gedung_tinggi\": tinggi diinterpolasi dari tanah di sekelilingnya.",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "kawasan-haram",
+        "tingkat": "C",
+        "aturan": "titik_kontrol"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [39.820781, 21.425497],
+            [39.820009, 21.42342],
+            [39.820781, 21.421704],
+            [39.822999, 21.420801],
+            [39.822999, 21.418904],
+            [39.823867, 21.41764],
+            [39.825603, 21.417459],
+            [39.827243, 21.417595],
+            [39.827533, 21.418272],
+            [39.828015, 21.419537],
+            [39.828208, 21.420349],
+            [39.82869, 21.421027],
+            [39.827774, 21.421524],
+            [39.827725, 21.422517],
+            [39.827629, 21.423691],
+            [39.827484, 21.425497],
+            [39.827774, 21.427033],
+            [39.826857, 21.427936],
+            [39.825218, 21.427936],
+            [39.822999, 21.427575],
+            [39.820781, 21.425497]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "istana-abu-qubais",
+        "tingkat": "C",
+        "aturan": "gedung_tinggi"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [39.827803, 21.423827],
+            [39.827706, 21.422517],
+            [39.827774, 21.421569],
+            [39.828738, 21.421027],
+            [39.829365, 21.421027],
+            [39.83004, 21.421162],
+            [39.831198, 21.421523],
+            [39.831198, 21.422923],
+            [39.83004, 21.423059],
+            [39.829365, 21.423872],
+            [39.827803, 21.423827]
+          ]
+        ]
+      }
+    }
+  ]
+}

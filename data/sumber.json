@@ -18,8 +18,8 @@
         "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N21_00_E039_00_DEM/Copernicus_DSM_COG_10_N21_00_E039_00_DEM.tif",
         "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N21_00_E040_00_DEM/Copernicus_DSM_COG_10_N21_00_E040_00_DEM.tif"
       ],
-      "tanggal_ambil": null,
-      "sha256": null,
+      "tanggal_ambil": "2026-12-25",
+      "sha256": "909880fc46ca9391df501db1ad849bf912f14ff16b817140a06d1858dda7b435",
       "catatan": "Model permukaan: gedung ikut terekam. Petak N21 E039 dan N21 E040, sekitar 82 MB. Atribusi disalin dari Pasal 6(b) dan 6(c) lisensi. Lisensi tidak menyebut larangan komersial; cek ahli hukum sebelum kontrak."
     },
     {
@@ -39,9 +39,9 @@
       "boleh_komersial": true,
       "share_alike": true,
       "unduhan": [],
-      "tanggal_ambil": null,
-      "sha256": null,
-      "catatan": "Tinggi tidak selalu ada. Diambil dengan kueri DuckDB di PRD-07 dan PRD-08. Atribusi dari docs.overturemaps.org/attribution; PRD-08 mencocokkannya dengan sumber yang benar-benar ada di cakupan."
+      "tanggal_ambil": "2026-12-25",
+      "sha256": "9aa220b2a512756b316d5426597e654dd988a5d4ddf2ce376b2431f69f6c340d",
+      "catatan": "Rilis 2026-12-16.0, dipotong ke wilayah terrain dengan `python -m buildings.extract`. 181.613 tapak: 167.702 dari Microsoft, 13.911 dari OpenStreetMap. Hanya 166 yang punya tinggi atau jumlah lantai. Overture menghapus rilis lama setelah sekitar dua bulan, jadi simpan berkas di pipeline/raw/overture/."
     },
     {
       "id": "overture-transportation",
@@ -58,9 +58,9 @@
       "boleh_komersial": true,
       "share_alike": true,
       "unduhan": [],
-      "tanggal_ambil": null,
-      "sha256": null,
-      "catatan": "Rilis Oktober 2024 menambah jalan TomTom di Arab Saudi. Diambil di PRD-09."
+      "tanggal_ambil": "2026-12-25",
+      "sha256": "544f6b8c9277099ced3bb21660126ce2b9d4a2ad5557005d3b6428691cec2f0d",
+      "catatan": "Rilis 2026-12-16.0. 72.188 ruas di wilayah terrain: 61.148 dari OpenStreetMap, 11.040 dari TomTom. Dipakai PRD-07 untuk mematikan noise di jalan, dan PRD-09 untuk jalannya."
     },
     {
       "id": "osm",
@@ -78,7 +78,7 @@
       "unduhan": [],
       "tanggal_ambil": null,
       "sha256": null,
-      "catatan": "Untuk jalan, terowongan, blok Mina, gerbang, dan orientasi Ka'bah. Diambil dengan kueri mulai PRD-09."
+      "catatan": "Untuk jalan, terowongan, blok Mina, gerbang, dan orientasi Ka'bah. Diambil dengan kueri mulai PRD-09. Sudah dipakai: titik asal dunia (keputusan 0005), empat ukuran di PRD-05, dan kawasan fokus terrain di data/kawasan-fokus.geojson."
     },
     {
       "id": "google-3d-tiles",

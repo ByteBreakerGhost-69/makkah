@@ -22,6 +22,8 @@ pnpm check      # lint, typecheck, dan tes cepat
 pnpm test:e2e   # butuh `pnpm exec playwright install chromium`
 ```
 
+Terrain dibangun ulang dengan `pnpm data build terrain`, sekitar 2 menit. Unduhan pertama sekitar 105 MB. Hasilnya di `pipeline/out/`, dan perbandingannya di `docs/qa/terrain.html`.
+
 Di Windows, atur `PW_CHANNEL=msedge` supaya tes e2e memakai Edge tanpa unduhan browser.
 
 ## Isi paket
@@ -34,6 +36,7 @@ Di Windows, atur `PW_CHANNEL=msedge` supaya tes e2e memakai Edge tanpa unduhan b
 | [STATUS.md](STATUS.md) | Papan kemajuan |
 | `prd/` | 57 PRD dalam 8 fase |
 | `data/ukuran.json` | Dimensi landmark beserta sumber dan konflik antar sumber |
+| `data/titik-elevasi.geojson`, `data/masker-haram.geojson` | Tinggi pelataran Haram, semuanya perkiraan tingkat C |
 | `data/kaaba-tapak.json` | Koordinat empat sudut Ka'bah, bukan persegi |
 | `data/sumber.json` | Sumber data dan lisensi, termasuk yang dilarang |
 | `data/vektor-uji-crs.json`, `data/uji-matahari.json` | Nilai acuan untuk tes otomatis |

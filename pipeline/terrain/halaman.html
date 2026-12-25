@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA terrain: sebelum dan sesudah koreksi</title>
+<style>
+body { margin: 0 auto; max-width: 1100px; padding: 32px 20px 64px; font: 16px/1.5 system-ui, sans-serif; color: #2b2723; background: #f4f1ec; }
+h1 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; }
+h2 { font-size: 20px; margin: 40px 0 12px; }
+small, figcaption, footer { color: #665e55; font-size: 14px; font-weight: 400; }
+.dua { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+figure { margin: 0; }
+img { display: block; width: 100%; }
+.banding { position: relative; }
+.banding .atas { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--p)) 0 0); }
+.banding::after { content: ""; position: absolute; inset: 0 auto 0 var(--p); width: 2px; background: #fff; pointer-events: none; }
+.banding input { position: absolute; inset: auto 12px 12px; width: calc(100% - 24px); margin: 0; accent-color: #2b2723; }
+.gulir { overflow-x: auto; }
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 16px 6px 0; text-align: right; border-bottom: 1px solid #d9d2c7; }
+th:first-child, td:first-child { text-align: left; }
+footer { margin-top: 48px; }
+</style>
+<h1>Terrain Makkah sebelum dan sesudah koreksi</h1>
+<p>GLO-30 merekam atap, bukan tanah. Halaman ini membandingkan DEM asli dengan perkiraan tinggi tanahnya. Dibuat oleh <code>python -m terrain.build</code>.</p>
+<div class="gulir"><table>
+<tr><th>Pemeriksaan</th><th>Hasil</th><th>Batas</th></tr>
+<tr><td>Selisih terhadap DEM asli di luar masker (RMSE)</td><td>[[RMSE]] m</td><td>0,5 m</td></tr>
+<tr><td>Tonjolan terbesar di [[DIPERIKSA]] tapak gedung dalam 400 m dari Ka'bah, sebelum</td><td>[[SEBELUM]] m</td><td></td></tr>
+<tr><td>Tonjolan yang sama, sesudah</td><td>[[SESUDAH]] m</td><td>3 m</td></tr>
+<tr><td>Bagian wilayah yang tingginya diperkirakan</td><td>[[TERISI]] %</td><td></td></tr>
+</table></div>
+[[BAGIAN]]
+<section>
+<h2>Petak per tingkat</h2>
+<div class="gulir"><table>
+<tr><th>Tingkat</th><th>Petak</th><th>Segitiga</th><th>Terbanyak per petak</th><th>MB</th><th>Galat terbesar (m)</th></tr>
+[[TINGKAT]]
+</table></div>
+</section>
+<footer>[[ATRIBUSI]]</footer>
+<script>
+for (const el of document.querySelectorAll('.banding')) {
+  el.querySelector('input').addEventListener('input', (e) => el.style.setProperty('--p', `${e.target.value}%`))
+}
+</script>
+</html>

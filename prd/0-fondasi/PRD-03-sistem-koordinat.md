@@ -14,7 +14,7 @@ Satu kerangka acuan tunggal sehingga semua tile, landmark, dan kamera sepakat so
 
 ## Spesifikasi
 
-- **Proyeksi:** Transverse Mercator lokal berpusat di Ka'bah: `+proj=tmerc +lat_0=21.4225 +lon_0=39.8262 +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +units=m`.
+- **Proyeksi:** Transverse Mercator lokal berpusat di Ka'bah: `+proj=tmerc +lat_0=21.422517 +lon_0=39.8261822 +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +units=m`.
 - **Mengapa bukan UTM 37N:** faktor skalanya di Makkah sekitar 0,99969, jadi 1 km nyata hanya 999,69 m di grid dan meleset sekitar 6 m pada jarak Arafah. Dengan proyeksi lokal, penyimpangan pada jarak 20 km sekitar 5 ppm (10 cm).
 - **Sumbu three.js:** x = timur, y = atas, z = selatan (utara = -z). `y = 0` adalah lantai Mataf.
 - **Ketinggian** memakai datum EGM2008 dari DEM, lalu dikurangi tinggi lantai Mataf. Simpan konstanta `MATAF_ELEVATION_M` di satu tempat; nilainya diisi PRD-07.

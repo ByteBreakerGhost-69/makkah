@@ -6,7 +6,7 @@ Satu kerangka untuk semua tile, landmark, dan kamera. Sumbernya [PRD-03](../prd/
 
 | | |
 |---|---|
-| Proyeksi | Transverse Mercator lokal, berpusat di Ka'bah (21,4225 LU, 39,8262 BT), WGS84, skala 1 |
+| Proyeksi | Transverse Mercator lokal, berpusat di Ka'bah (21,422517 LU, 39,8261822 BT, [keputusan 0005](keputusan/0005-titik-asal.md)), WGS84, skala 1 |
 | Sumbu | x = timur, y = atas, z = selatan. Utara = -z |
 | Satuan | 1 unit = 1 meter |
 | Titik asal | pusat Ka'bah, y = 0 di lantai Mataf |
@@ -35,7 +35,7 @@ x, y, z = lon_lat_to_world(39.87254167, 21.42115833)
 
 `h` pada `lonLatToWorld` adalah tinggi di atas lantai Mataf. Elevasi DEM (datum EGM2008) diubah dulu dengan `elevationToWorldY`.
 
-Elevasi lantai Mataf **belum diketahui**: `mataf_elevasi_m` bernilai `null` dan fungsi itu menolak bekerja sampai PRD-07 mengisinya beserta sumbernya.
+Elevasi lantai Mataf adalah **291,8 m** (EGM2008), dibaca dari GLO-30. Ini perkiraan tingkat C, bukan survei: lihat [keputusan 0006](keputusan/0006-terrain.md).
 
 ## Origin mengambang
 
