@@ -32,10 +32,10 @@ Satu berkas yang menjadi sumber kebenaran semua dimensi landmark. Skrip model me
 
 ## Kriteria selesai
 
-- [ ] **AC-05.1** Tidak ada angka `bersumber` tanpa URL.
-- [ ] **AC-05.2** Semua konflik di atas punya nilai kerja dan alasan.
-- [ ] **AC-05.3** Segi empat Ka'bah dari empat sisi menutup dengan galat di bawah 1 cm, dan semua sudutnya antara 88 dan 93 derajat.
-- [ ] **AC-05.4** Mengubah satu nilai di JSON mengubah hasil pembaca TypeScript dan Python tanpa menyunting kode.
+- [x] **AC-05.1** Tidak ada angka `bersumber` tanpa URL.
+- [x] **AC-05.2** Semua konflik di atas punya nilai kerja dan alasan.
+- [x] **AC-05.3** Segi empat Ka'bah dari empat sisi menutup dengan galat di bawah 1 cm, dan semua sudutnya antara 88 dan 93 derajat.
+- [x] **AC-05.4** Mengubah satu nilai di JSON mengubah hasil pembaca TypeScript dan Python tanpa menyunting kode.
 
 ## Verifikasi
 

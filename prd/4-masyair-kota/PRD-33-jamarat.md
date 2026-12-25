@@ -15,7 +15,7 @@ Bangunan lontar jumrah bertingkat, yang tata alurnya sering membingungkan jamaah
 ## Spesifikasi
 
 - Panjang 950 m, lebar 80 m, lima lantai setinggi 12 m per lantai.
-- Tiga jamarah: Ula, Wustha, Aqabah, berurutan dari arah Mina ke arah Makkah. Dindingnya berpenampang lonjong menembus semua lantai. Jarak antar jamarah belum bersumber, ambil dari OSM dan tandai B.
+- Tiga jamarah: Ula, Wustha, Aqabah, berurutan dari arah Mina ke arah Makkah. Dindingnya berpenampang lonjong menembus semua lantai. Jarak Ula-Wustha 153,1 m dan Wustha-Aqabah 235,8 m dari OSM, tingkat B ([alasan](../../docs/ukuran-konflik.md)).
 - Ramp masuk dan keluar terpisah per lantai: 11 pintu masuk dan 12 pintu keluar menurut Saudipedia. Arus satu arah ditampilkan dengan panah lantai.
 - Enam gedung layanan, atap tenda peneduh di lantai teratas, dan menara helipad sebagai massa sederhana.
 - **Tidak menampilkan peristiwa kecelakaan** masa lalu dalam bentuk apa pun.

@@ -25,6 +25,7 @@
 |---|---|---|
 | `ukuran.json`, status `bersumber` | A | Angka dan sumber |
 | `ukuran.json`, status `konflik` | A | Nilai kerja, nilai lain, dan sumber keduanya |
+| `ukuran.json`, status `data_terbuka` | B | Angka dengan kata "sekitar", nama data, dan nilai lain bila ada |
 | Tapak OSM/Overture, elevasi Copernicus DEM | B | Angka dengan kata "sekitar" dan nama data |
 | Tinggi gedung dari `height` atau jumlah lantai | B | Sama seperti di atas |
 | Tinggi gedung hasil taksiran | C | Tanpa angka |

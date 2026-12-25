@@ -14,7 +14,7 @@ Lorong sa'i dengan panjang yang benar, supaya jamaah merasakan jarak sebenarnya.
 
 ## Spesifikasi
 
-- Lebar 40 m, empat lantai. Jarak antar titik balik memakai nilai kerja PRD-05 (394,5 m), sedangkan panjang bangunan 375 m menurut Saudipedia dicatat sebagai konflik.
+- Lebar 40 m, empat lantai. Jarak antar titik balik memakai nilai kerja PRD-05 (394,5 m), sedangkan jarak antar bukit 375 m ada di `masaa.jarak_bukit` ([alasan](../../docs/ukuran-konflik.md)).
 - Safa di ujung selatan dan Marwah di ujung utara. Batu bukit yang tersisa ditampilkan di balik pembatas kaca pada kedua ujung.
 - **Penanda lampu hijau** sepanjang sekitar 55 m, tempat jamaah pria berlari kecil. Posisinya `perlu_verifikasi`.
 - Dua arah terpisah oleh jalur tengah untuk kursi roda dan skuter listrik.

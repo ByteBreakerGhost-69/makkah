@@ -15,7 +15,7 @@ Siluet Masjidil Haram yang langsung dikenali dari kejauhan, dan pintu masuk yang
 ## Spesifikasi
 
 - Jumlah menara diperiksa ulang: sumber awal menyebut 7 berdiri dan 6 dalam pembangunan. Tentukan keadaan terbaru, beri tanggal, dan buat sesuai itu.
-- Menara dari kit: dasar persegi, badan bersegmen, dua balkon, puncak dengan bulan sabit. Tinggi per menara dari registri; konflik 139 m lawan 89 m diselesaikan di PRD-05.
+- Menara dari kit: dasar persegi, badan bersegmen, dua balkon, puncak dengan bulan sabit. Tinggi per menara dari registri; 13 menara dalam tiga kelompok: 6 setinggi 137 m, 3 setinggi 98 m, dan 4 setinggi 135 m ([alasan](../../docs/ukuran-konflik.md)).
 - Gerbang utama bernama dengan nomor: Raja Abdul Aziz, Raja Fahd, Umrah, Salam, Raja Abdullah. Daftar lengkap menjadi data `gerbang.json` dengan nama Arab, Latin, nomor, posisi, dan lantai tujuan.
 - Pelataran luar: marmer, payung peneduh, tiang lampu, tempat wudu, papan arah. Properti instans.
 - Papan nomor gerbang dibuat terbaca pada jarak 25 m, karena inilah informasi praktis paling berguna bagi jamaah.

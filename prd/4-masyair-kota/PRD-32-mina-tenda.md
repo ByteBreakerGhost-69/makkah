@@ -15,7 +15,7 @@ Lembah Mina dengan puluhan ribu tenda putih, dalam skala dan sebaran yang benar.
 ## Spesifikasi
 
 - Luas kawasan sekitar 16,8 km2, tenda menempati sekitar 2,5 juta m2. Saudipedia menyebut 160.000 tenda, Wikipedia lebih dari 100.000. Jangan menampilkan angka tunggal tanpa menyebut sumber.
-- Tenda dibuat instans: modul atap kerucut ganda dari kain putih. Sumber mencantumkan ukuran "48, 64, dan 96 m" yang tampaknya berarti luas m2; perlakukan sebagai `perlu_verifikasi`.
+- Tenda dibuat instans: modul atap kerucut ganda dari kain putih. Modulnya 6 x 8, 8 x 8 (baku), dan 12 x 8 m. Jumlah tenda yang beredar tidak cocok dengan luasnya, jadi ikuti luas dan modul ([alasan](../../docs/ukuran-konflik.md)).
 - Penempatan: poligon blok dari OSM bila ada, diisi grid mengikuti arah blok dan lorong 3 m. Bila tidak ada, blok digambar manual di `data/mina-blok.geojson` dan ditandai tingkat C.
 - LOD: 400 segitiga, lalu 40, lalu satu kartu blok bertekstur. Tenda tidak pernah menjadi draw call sendiri-sendiri.
 - Masjid Al-Khayf sebagai landmark sedang dari kit.

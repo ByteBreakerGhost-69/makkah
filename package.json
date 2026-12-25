@@ -14,6 +14,7 @@
     "check:types": "pnpm -r --parallel typecheck && tsc -p tsconfig.json",
     "check:test": "vitest run",
     "check:sumber": "node scripts/cek-sumber.ts",
+    "check:ukuran": "node scripts/cek-ukuran-landmark.ts",
     "check:adab": "node scripts/cek-adab.ts",
     "check:docs": "node --test \"tests/docs/*.test.mjs\"",
     "test": "pnpm run \"/^check:(test|docs)$/\"",

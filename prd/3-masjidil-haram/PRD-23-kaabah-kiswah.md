@@ -15,11 +15,11 @@ Objek terpenting di seluruh dunia ini. Harus tepat, bersih, dan hormat dari jara
 ## Spesifikasi
 
 - **Tapak bukan persegi.** Sisi: Hajar Aswad ke Iraqi 11,68 m (sisi pintu); Iraqi ke Syami 9,90 m (sisi Hijr); Syami ke Yamani 12,04 m; Yamani ke Hajar Aswad 10,18 m. Koordinat sudut siap pakai ada di `data/kaaba-tapak.json`.
-- Tinggi kerja 13,1 m. Arah putar diambil dari tapak OSM; sudut-sudutnya mendekati arah mata angin, Hajar Aswad di sisi timur.
+- Tinggi kerja 13,1 m. Arah putar diambil dari tapak OSM; sudut-sudutnya mendekati arah mata angin, Hajar Aswad di sisi timur. Di OSM, sisi pintu mengarah 326,3 derajat dan pusat tapak bergeser 2,6 m dari titik asal ([alasan](../../docs/ukuran-konflik.md)).
 - Syadzarwan (alas marmer): tinggi 25 cm, menonjol 35 cm.
 - Pintu di sisi Hajar Aswad-Iraqi: 3,1 x 1,9 m, ambang sekitar 2,2 m di atas lantai Mataf.
 - Mizab (talang emas) di tengah atas sisi Hijr.
-- Hajar Aswad di sudut timur dalam bingkai perak, tinggi sekitar 1,5 m (`perlu_verifikasi`).
+- Hajar Aswad di sudut timur dalam bingkai perak, tinggi sekitar 1,5 m (konflik dengan 1,10 m, cocokkan dengan foto berlisensi).
 - **Kiswah:** kain hitam dengan pola tenun halus (normal map), lipatan lembut, hizam berhuruf emas melingkar di sekitar sepertiga atas, dan sitarah di pintu. Cincin pengikat di syadzarwan. Gerak kain sangat halus di shader, amplitudo maksimal 2 cm.
 - **Kaligrafi:** jangan menghasilkan teks Arab palsu. Pakai teks ayat dari sumber terverifikasi (PRD-06) yang disusun dengan font Tsuluts berlisensi. Bila belum ada, pakai motif emas tanpa huruf.
 - Kiswah berganti tampilan saat musim haji (bagian bawah diangkat, kain putih): simpan sebagai varian v2, jangan sekarang.

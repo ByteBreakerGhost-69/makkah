@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node ../../scripts/cek-sumber.ts --produksi && vite build",
+    "build": "node ../../scripts/cek-sumber.ts --produksi && node ../../scripts/cek-ukuran-landmark.ts && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -p ."
   },
