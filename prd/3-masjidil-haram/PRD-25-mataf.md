@@ -15,6 +15,7 @@ Pelataran tawaf sebagai panggung utama pengalaman.
 ## Spesifikasi
 
 - Batas luar mengikuti tepi riwaq dari tapak OSM. Permukaan nyaris datar dengan kemiringan drainase 0,5% yang hanya visual.
+- Setelah batas ini ada, ganti silinder `mataf-udara` di `data/zona-terlarang.json` dengan bentuk nyata, atau buktikan radius 150 m mencakup seluruh Mataf ([pedoman adab](../../docs/adab.md)).
 - Lantai marmer putih: pola radial melingkari Ka'bah di dekatnya, beralih ke grid searah kiblat di luar. Ubin dibuat di shader dari koordinat polar, sehingga nat selalu tajam dan bebas pengulangan.
 - Marmer memantul halus: kekasaran 0,25 saat kering, 0,08 untuk varian `basah` (setelah dibersihkan).
 - Garis saf sebagai lingkaran tipis konsentris.

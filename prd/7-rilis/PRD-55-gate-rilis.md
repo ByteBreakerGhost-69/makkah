@@ -19,6 +19,7 @@ Satu daftar periksa yang memutuskan "boleh rilis" berdasarkan bukti, bukan peras
 - Skenario: 10 menit jelajah, satu tur penuh, putar layar, pindah aplikasi lalu kembali, telepon masuk, jaringan putus, baterai hemat, memori rendah.
 - Panas: 15 menit di HP menengah tanpa penurunan FPS lebih dari 30%.
 - `pnpm gate` mengumpulkan: check, tes, e2e, visual, perf, akurasi, tiles validator, lisensi, adab, konten, axe, dan header. Keluarannya satu tabel lulus atau gagal.
+- Build yang dirilis memakai `pnpm build:produksi`, yang menolak konten draf dan rilis tanpa peninjau ([pedoman adab](../../docs/adab.md)).
 - Uji pengguna: 8 orang (3 calon jamaah lansia, 3 umum, 2 staf biro). Catat di mana mereka berhenti, jangan membantu.
 - Temuan diberi tingkat: S1 memblokir rilis, S2 maksimal 3 terbuka dengan jalan memutar, S3 masuk daftar tunda.
 

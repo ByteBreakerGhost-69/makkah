@@ -1,0 +1,41 @@
+{
+  "keterangan": "Volume yang tidak boleh dimasuki kamera. Angkanya batas pengaman, bukan ukuran bangunan. Meter dunia, y = 0 di lantai Mataf. Ditegakkan pengendali kamera di PRD-15.",
+  "zona": [
+    {
+      "id": "kaaba-dalam",
+      "bentuk": "silinder",
+      "x": 0,
+      "z": 0,
+      "jari_jari_m": 4.8,
+      "y_min_m": 0,
+      "y_maks_m": 2.5,
+      "berlaku": ["jalan", "terbang"],
+      "alasan": "Interior Ka'bah tidak dibuat dan tidak dimasuki. Jari-jarinya muat di dalam tapak untuk semua arah putar, jadi pengguna tetap bisa mendekati dinding.",
+      "sementara": true
+    },
+    {
+      "id": "kaaba-atas",
+      "bentuk": "silinder",
+      "x": 0,
+      "z": 0,
+      "jari_jari_m": 9,
+      "y_min_m": 2.5,
+      "y_maks_m": 30,
+      "berlaku": ["jalan", "terbang"],
+      "alasan": "Kamera tidak berdiri atau mendarat di atas Ka'bah. Jari-jarinya mencakup sudut terjauh tapak dan syadzarwan untuk semua arah putar.",
+      "sementara": true
+    },
+    {
+      "id": "mataf-udara",
+      "bentuk": "silinder",
+      "x": 0,
+      "z": 0,
+      "jari_jari_m": 150,
+      "y_min_m": 0,
+      "y_maks_m": 30,
+      "berlaku": ["terbang"],
+      "alasan": "Mode terbang menjaga jarak minimal 30 m di atas Mataf. Jari-jari sengaja dilebihkan karena batas Mataf dari OSM baru ada di PRD-25.",
+      "sementara": true
+    }
+  ]
+}

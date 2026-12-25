@@ -8,16 +8,19 @@
     "dev": "pnpm --filter @makkah/web dev",
     "dev:api": "pnpm --filter @makkah/api dev",
     "build": "pnpm --filter @makkah/web build",
+    "build:produksi": "node scripts/cek-adab.ts --produksi && pnpm build",
     "check": "pnpm run \"/^check:/\"",
     "check:lint": "oxlint --deny-warnings",
     "check:types": "pnpm -r --parallel typecheck && tsc -p tsconfig.json",
     "check:test": "vitest run",
     "check:sumber": "node scripts/cek-sumber.ts",
+    "check:adab": "node scripts/cek-adab.ts",
     "check:docs": "node --test \"tests/docs/*.test.mjs\"",
     "test": "pnpm run \"/^check:(test|docs)$/\"",
     "test:e2e": "playwright test",
     "test:pipeline": "uv run --directory pipeline pytest",
     "size": "node scripts/cek-ukuran.ts",
+    "tinjau": "node scripts/tinjau.ts",
     "lisensi": "node scripts/lisensi-data.ts",
     "data": "uv run --directory pipeline python data.py"
   },
@@ -27,6 +30,7 @@
     "oxlint": "1.99.0",
     "typescript": "7.1.2",
     "vite": "8.4.5",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "zod": "4.6.7"
   }
 }

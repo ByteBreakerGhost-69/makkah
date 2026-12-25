@@ -19,6 +19,7 @@ Tiga cara bergerak yang langsung dimengerti orang tua yang belum pernah main gam
 - **Orbit:** memutari objek terpilih, jarak 1,2-6 kali radius objek.
 - Perpindahan mode dan teleport memakai lintasan mulus 0,8-2,5 detik. Dengan `prefers-reduced-motion`, ganti dengan pudar hitam 200 ms.
 - Volume terlarang dari PRD-06 diperiksa di pengendali kamera, bukan di UI, sehingga tur dan tautan langsung pun patuh.
+- Volumenya ada di `data/zona-terlarang.json`, dibedakan untuk mode `jalan` dan `terbang` ([pedoman adab](../../docs/adab.md)).
 - FOV 60 derajat vertikal, menyesuaikan layar potret supaya FOV horizontal tidak kurang dari 50.
 - Keadaan kamera bisa ditulis ke URL: `#@lon,lat,tinggi,arah,sudut,mode`. Ini dasar tautan bagikan.
 - Tombol "Kembali ke Ka'bah" selalu tersedia.

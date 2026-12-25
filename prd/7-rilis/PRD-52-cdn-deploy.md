@@ -14,6 +14,7 @@ Rilis satu perintah, tile murah untuk dialirkan, dan bisa mundur dalam satu meni
 
 ## Spesifikasi
 
+- Lingkungan publik dibangun dengan `pnpm build:produksi`. `pnpm build` menerima konten draf, jadi hanya untuk pratinjau tertutup ([pedoman adab](../../docs/adab.md)).
 - Aplikasi web statis di CDN; tile di penyimpanan objek tanpa biaya egress (misalnya Cloudflare R2) di balik domain CDN; API di platform edge atau serverless.
 - Tiga lingkungan: `pratinjau` (tiap PR), `staging`, `produksi`.
 - Tile: nama berhash, `Cache-Control: public, max-age=31536000, immutable`. `tileset.json` dirujuk lewat berkas `rilis.json` kecil dengan cache 60 detik. Rilis atau mundur berarti mengganti satu penunjuk.

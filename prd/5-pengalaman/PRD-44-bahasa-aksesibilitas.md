@@ -16,6 +16,7 @@ Bisa dipakai jamaah lansia, pengguna pembaca layar, dan penutur Indonesia, Inggr
 
 - Bahasa: Indonesia (sumber), Inggris, Arab. Arab memakai RTL penuh, bukan hanya teks rata kanan. Kunci hilang jatuh ke Indonesia dan tercatat.
 - Terjemahan konten keagamaan mengikuti alur tinjauan PRD-06. Terjemahan mesin tidak boleh terbit langsung.
+- `pnpm check:adab` hanya mencari kata terlarang di `packages/content/i18n/`. Status tinjauan terjemahan keagamaan ditambahkan di PRD ini ([pedoman adab](../../docs/adab.md)).
 - **Mode mudah** (bisa diaktifkan dari menu utama): tombol besar dengan label, teks 20 px, hanya tur dan lompat lokasi, tanpa gerak bebas.
 - Anti mabuk gerak: kurangi gerak, vinyet saat bergerak, putar bertahap 30 derajat, kunci cakrawala.
 - Pembaca layar: kanvas punya deskripsi lokasi yang diperbarui saat berpindah tempat ("Anda berada di Mataf, menghadap Ka'bah, sekitar 40 meter"). Semua hotspot tersedia sebagai daftar HTML.

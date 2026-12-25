@@ -32,9 +32,9 @@ Aturan yang bisa diperiksa supaya tempat suci ditampilkan dengan hormat dan isi 
 
 ## Kriteria selesai
 
-- [ ] **AC-06.1** Build produksi menolak konten berstatus `draf`.
-- [ ] **AC-06.2** Hash ayat yang berbeda dari sumber membuat CI gagal.
-- [ ] **AC-06.3** Volume terlarang untuk kamera tersedia sebagai data tervalidasi. PRD-15 menegakkan dan mengujinya.
+- [x] **AC-06.1** Build produksi menolak konten berstatus `draf`.
+- [x] **AC-06.2** Hash ayat yang berbeda dari sumber membuat CI gagal.
+- [x] **AC-06.3** Volume terlarang untuk kamera tersedia sebagai data tervalidasi. PRD-15 menegakkan dan mengujinya.
 - [ ] **AC-06.4** Minimal satu pembimbing ibadah atau ustaz tercatat sebagai peninjau sebelum rilis publik.
 
 ## Verifikasi
