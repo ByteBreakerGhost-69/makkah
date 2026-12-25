@@ -1,24 +1,6 @@
-import { Box3, Vector3 } from 'three'
 import { expect, test, vi } from 'vitest'
 import { Bus } from './bus.ts'
-import { buatKubusUji } from './kubus-uji.ts'
-
-test('kubus uji berukuran 1 meter dan berdiri di y = 0', () => {
-  const kubus = buatKubusUji()
-  kubus.mesh.updateMatrixWorld()
-  const kotak = new Box3().setFromObject(kubus.mesh)
-  expect(kotak.getSize(new Vector3()).toArray()).toEqual([1, 1, 1])
-  expect(kotak.min.y).toBe(0)
-})
-
-test('dispose kubus uji membuang geometri dan material', () => {
-  const kubus = buatKubusUji()
-  const dibuang = vi.fn<() => void>()
-  kubus.mesh.geometry.addEventListener('dispose', dibuang)
-  kubus.mesh.material.addEventListener('dispose', dibuang)
-  kubus.dispose()
-  expect(dibuang).toHaveBeenCalledTimes(2)
-})
+import { PenjagaFrame } from './kualitas.ts'
 
 test('bus berhenti mengirim setelah pendengar dilepas', () => {
   const bus = new Bus<number>()
@@ -28,4 +10,22 @@ test('bus berhenti mengirim setelah pendengar dilepas', () => {
   lepas()
   bus.kirim(2)
   expect(pendengar.mock.calls).toEqual([[1]])
+})
+
+test('kualitas turun hanya bila p95 melewati anggaran selama tiga detik', () => {
+  const jalankan = (selang: (i: number) => number) => {
+    const p = new PenjagaFrame(38)
+    let t = 0
+    for (let i = 0; i < 400; i++) {
+      t += selang(i)
+      if (p.catat(selang(i), t)) return t
+    }
+    return undefined
+  }
+  expect(jalankan(() => 16)).toBeUndefined()
+  // Satu frame berat per detik bukan alasan menurunkan kualitas.
+  expect(jalankan((i) => (i % 60 === 0 ? 120 : 16))).toBeUndefined()
+  expect(jalankan(() => 50)).toBeGreaterThanOrEqual(3000)
+  // Tab yang disembunyikan membuat jeda panjang, bukan perangkat lambat.
+  expect(jalankan(() => 1000)).toBeUndefined()
 })

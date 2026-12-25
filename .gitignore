@@ -21,3 +21,6 @@ spikes/**/keluaran/
 
 # Keluaran pipeline, dibuat ulang dengan `pnpm data build`
 pipeline/out/
+
+# Petak terkompresi, dibuat ulang dengan `node scripts/kemas.ts`
+apps/web/public/dunia/

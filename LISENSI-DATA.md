@@ -55,10 +55,21 @@ Berkas ini mencatat lisensi data pihak ketiga. Ini bukan nasihat hukum. Tafsir O
 - Situs: <https://www.openstreetmap.org/copyright>
 - Lisensi: [ODbL 1.0](https://www.openstreetmap.org/copyright)
 - Boleh komersial: ya. Turunan wajib berlisensi sama: ya.
-- Diambil: belum
-- Catatan: Untuk jalan, terowongan, blok Mina, gerbang, dan orientasi Ka'bah. Diambil dengan kueri mulai PRD-09. Sudah dipakai: titik asal dunia (keputusan 0005), empat ukuran di PRD-05, dan kawasan fokus terrain di data/kawasan-fokus.geojson.
+- Diambil: 2026-12-26, sha256 `216d2c9ffc92fe32fccdb7452c60cfa39dca436362b870d54400b42a5eacb3e7`
+- Catatan: Untuk jalan, terowongan, blok Mina, gerbang, dan orientasi Ka'bah. data/osm-haram.json memuat model bertingkat Masjidil Haram dan Abraj Al Bait, diambil dengan `python -m osm.haram`; sha256 di atas milik berkas itu. OSM juga dipakai untuk titik asal dunia (keputusan 0005), empat ukuran di PRD-05, dan kawasan fokus terrain.
 
 > © OpenStreetMap contributors. Available under the Open Database License.
+
+### Copernicus Sentinel-2 L2A
+
+- ID: `sentinel-2`
+- Situs: <https://registry.opendata.aws/sentinel-2-l2a-cogs/>
+- Lisensi: [Legal notice on the use of Copernicus Sentinel Data and Service Information](https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice)
+- Boleh komersial: ya. Turunan wajib berlisensi sama: tidak.
+- Diambil: 2026-12-26, sha256 `9589830446d5a802d45a257102845ca2f7adf85fe9da5dbba6a90c5827e41078`
+- Catatan: Kanal merah, hijau, dan biru resolusi 10 m, adegan S2B 20 Mei 2026 di petak 37QED dan 37QFD. Diambil dengan `python -m imagery.build`. Dipakai sebagai warna tanah dan atap, dan untuk membuang tapak hasil deteksi mesin yang bangunannya sudah diratakan.
+
+> Contains modified Copernicus Sentinel data 2026
 
 ## Dilarang sebagai bahan
 

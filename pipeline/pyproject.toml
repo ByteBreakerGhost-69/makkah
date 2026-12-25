@@ -5,6 +5,7 @@ description = "Pipeline data dan landmark Makkah 1:1"
 requires-python = ">=3.12"
 dependencies = [
     "duckdb==2.0.1",
+    "mapbox-earcut==2.1.0",
     "numpy==2.5.5",
     "pyproj==3.8.0",
     "rasterio==1.5.2",

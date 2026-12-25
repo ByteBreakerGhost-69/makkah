@@ -1,0 +1,13 @@
+{
+  "keterangan": "Tapak OSM yang modelnya dibuat tersendiri. Bangunan kota di dalamnya dibuang (PRD-08). Geometrinya dibaca dari data/osm-haram.json.",
+  "landmark": [
+    {
+      "id": "masjidil-haram",
+      "osm": ["relation/1472531", "relation/12795517", "relation/12790673", "relation/13020659"]
+    },
+    {
+      "id": "abraj-al-bait",
+      "osm": ["relation/12896421"]
+    }
+  ]
+}
