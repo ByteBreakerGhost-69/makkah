@@ -6,7 +6,13 @@ const RINGKAS = [...new Set(sumberDipakai.map((s) => s.atribusi_singkat))].join(
 export function Kredit() {
   return (
     <a className="kredit" href="/atribusi">
-      Data: <span lang="en">{RINGKAS}</span>
+      Data:{' '}
+      <span className="panjang" lang="en">
+        {RINGKAS}
+      </span>
+      <span className="pendek" lang="en">
+        © OpenStreetMap, Overture, Copernicus
+      </span>
     </a>
   )
 }

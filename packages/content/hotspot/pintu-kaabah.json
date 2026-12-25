@@ -1,0 +1,34 @@
+{
+  "id": "pintu-kaabah",
+  "status": "draf",
+  "tinjauan": null,
+  "kutipan": [],
+  "judul": "Pintu Ka'bah",
+  "istilah_arab": "باب الكعبة",
+  "posisi": [
+    6.35,
+    5.75,
+    -0.25
+  ],
+  "tampak_dari_m": 70,
+  "ringkas": "Pintu berlapis emas di sisi timur laut, jauh di atas kepala orang yang berdiri.",
+  "isi": "Ambang pintunya lebih tinggi dari kepala orang dewasa, jadi untuk masuk diperlukan tangga khusus. Dinding antara pintu dan Hajar Aswad dikenal dengan nama Multazam.\n\nTirai di sekeliling pintu disebut sitarah. Di sini hiasannya berupa sulur tanpa huruf, karena teks ayat hanya boleh tampil setelah diperiksa peninjau.",
+  "fakta": [
+    {
+      "label": "Tinggi pintu",
+      "ukuran": "kaaba.pintu_tinggi"
+    },
+    {
+      "label": "Lebar pintu",
+      "ukuran": "kaaba.pintu_lebar"
+    },
+    {
+      "label": "Ambang di atas lantai",
+      "ukuran": "kaaba.lantai_dalam_di_atas_mataf"
+    }
+  ],
+  "akurasi": {
+    "tingkat": "A",
+    "catatan": "Ukuran pintu mengikuti sumber. Panel dan hiasannya perkiraan."
+  }
+}

@@ -24,7 +24,7 @@ const io = new NodeIO()
 
 export async function kompres(isi: Uint8Array, bitPosisi: number): Promise<Uint8Array> {
   const dokumen = await io.readBinary(isi)
-  dokumen.setLogger({ debug() {}, info() {}, warn: console.warn, error: console.error })
+  dokumen.setLogger({ debug() {}, info() {}, warn: (p) => p.includes('Skipping TEXCOORD') || console.warn(p), error: console.error })
   await dokumen.transform(
     meshopt({ encoder: MeshoptEncoder, level: 'medium', quantizePosition: bitPosisi, quantizeTexcoord: 16, quantizeNormal: 8 }),
   )

@@ -1,0 +1,30 @@
+{
+  "id": "menara-jam",
+  "status": "draf",
+  "tinjauan": null,
+  "kutipan": [],
+  "judul": "Menara jam",
+  "istilah_arab": "أبراج البيت",
+  "posisi": [
+    -66.5,
+    610,
+    486.4
+  ],
+  "tampak_dari_m": 6000,
+  "ringkas": "Menara tertinggi di Makkah, bagian dari kompleks Abraj Al Bait di selatan masjid.",
+  "isi": "Karena terlihat dari hampir seluruh kota, menara ini menjadi patokan arah yang paling mudah. Jamnya di sini berjalan sesuai waktu Makkah.",
+  "fakta": [
+    {
+      "label": "Tinggi sampai puncak",
+      "ukuran": "abraj.jam"
+    },
+    {
+      "label": "Sisi muka jam",
+      "ukuran": "abraj.muka_jam"
+    }
+  ],
+  "akurasi": {
+    "tingkat": "B",
+    "catatan": "Tinggi dan ukuran muka jam mengikuti sumber. Denah dari OpenStreetMap, dan hiasannya perkiraan."
+  }
+}

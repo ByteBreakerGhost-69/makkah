@@ -1,0 +1,42 @@
+{
+  "id": "kaabah",
+  "status": "draf",
+  "tinjauan": null,
+  "kutipan": [],
+  "judul": "Ka'bah",
+  "istilah_arab": "الكعبة",
+  "posisi": [
+    0,
+    14.6,
+    0
+  ],
+  "tampak_dari_m": 260,
+  "ringkas": "Bangunan di pusat Masjidil Haram, arah kiblat salat umat Islam di seluruh dunia.",
+  "isi": "Tapak Ka'bah bukan persegi. Keempat sisinya berbeda panjang, dan sudut-sudutnya kira-kira menghadap empat mata angin. Di dunia ini setiap sisinya dibuat sesuai ukuran yang tercatat, sampai sentimeter.\n\nBagian dalam Ka'bah sengaja tidak dibuat, dan kamera tidak bisa masuk atau berdiri di atasnya.",
+  "fakta": [
+    {
+      "label": "Sisi pintu",
+      "ukuran": "kaaba.sisi_hajar_aswad_iraqi"
+    },
+    {
+      "label": "Sisi Hijr",
+      "ukuran": "kaaba.sisi_iraqi_syami"
+    },
+    {
+      "label": "Sisi barat daya",
+      "ukuran": "kaaba.sisi_syami_yamani"
+    },
+    {
+      "label": "Sisi tenggara",
+      "ukuran": "kaaba.sisi_yamani_hajar_aswad"
+    },
+    {
+      "label": "Tinggi",
+      "ukuran": "kaaba.tinggi"
+    }
+  ],
+  "akurasi": {
+    "tingkat": "A",
+    "catatan": "Panjang keempat sisi dan tinggi mengikuti sumber. Sumber lain menyebut tinggi sampai 15 m."
+  }
+}

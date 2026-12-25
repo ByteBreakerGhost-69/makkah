@@ -13,10 +13,11 @@ import {
   Vector3,
 } from 'three'
 import { WebGPURenderer } from 'three/webgpu'
-import { FloatingOrigin, worldPosition } from '@makkah/geo'
+import { FloatingOrigin, jamMakkah, worldPosition } from '@makkah/geo'
 import type { EngineBridge, EventEngine, PerintahEngine, Statistik } from './bridge.ts'
 import { Bus } from './bus.ts'
 import { Pencahayaan } from './cahaya/pencahayaan.ts'
+import { BahanLandmark } from './dunia/bahan-landmark.ts'
 import { buatBahanKota } from './dunia/bahan-kota.ts'
 import { buatBahanTanah, SeragamDunia } from './dunia/bahan-tanah.ts'
 import { buatDerau } from './dunia/noise.ts'
@@ -41,7 +42,7 @@ export interface OpsiEngine {
 interface Rilis {
   terrain: string
   kota: string
-  landmark?: string
+  landmark: string
   citra2k: string
   citra4k: string
   lampu?: string
@@ -104,10 +105,12 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
   const lampuKota = rilis.lampu ? await muatTekstur(opsi.dunia + rilis.lampu) : null
   const bahanTanah = buatBahanTanah(seragam, citra, lampuKota, derau, cahaya.lampu)
   const bahanKota = buatBahanKota(seragam, derau, cahaya.lampu)
+  const bahanLandmark = new BahanLandmark(seragam, cahaya.langit, derau, cahaya.lampu)
   const petak = new Petak(
     [
       { nama: 'terrain', url: opsi.dunia + rilis.terrain, bahan: bahanTanah, membayangi: true, longgar: 0.7 },
       { nama: 'kota', url: opsi.dunia + rilis.kota, bahan: bahanKota, membayangi: true, longgar: 1 },
+      { nama: 'landmark', url: opsi.dunia + rilis.landmark, bahan: (nama) => bahanLandmark.ambil(nama), membayangi: true, longgar: 1 },
     ],
     kamera,
     kualitas,
@@ -122,6 +125,10 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
       sinar.set(titikA.set(lokal.x, lokal.y, lokal.z), turun)
       sinar.near = 0
       sinar.far = 6000
+      if (Math.hypot(x, z) < 700) {
+        const [marmer] = petak.sinar('landmark', sinar)
+        if (marmer && marmer.point.y + asal.origin.y < dari + 0.6) return marmer.point.y + asal.origin.y
+      }
       let [kena] = petak.sinar('terrain', sinar)
       if (!kena) {
         // Kaki sudah di bawah tanah, misalnya saat petak yang lebih halus baru datang.
@@ -194,7 +201,7 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
     cahaya.setKualitas(kualitas)
     petak.setKualitas(kualitas)
     // Lampu berganti simpul bayangan, jadi shader yang memakainya harus dibangun ulang.
-    for (const b of [bahanTanah, bahanKota]) b.needsUpdate = true
+    for (const b of [bahanTanah, bahanKota, ...bahanLandmark.semua]) b.needsUpdate = true
     terapkanUkuran()
     bus.kirim({ jenis: 'kualitas', tingkat, otomatis })
   }
@@ -231,10 +238,12 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
   function perbaruiWaktu(sekarang: number) {
     if (waktuHidup) waktuDunia += sekarang - jamLalu
     jamLalu = sekarang
-    // Matahari bergerak 0,25 derajat per menit; langit dihitung ulang tiap 20 detik dunia.
-    if (Math.abs(waktuDunia - langitLalu) < 20_000) return
+    // Matahari bergerak 0,25 derajat per menit; langit dihitung ulang tiap 15 detik dunia.
+    if (Math.abs(waktuDunia - langitLalu) < 15_000) return
     langitLalu = waktuDunia
-    cahaya.setWaktu(new Date(waktuDunia))
+    const waktu = new Date(waktuDunia)
+    cahaya.setWaktu(waktu)
+    bahanLandmark.jam.value = jamMakkah(waktu) / 24
     renderer.toneMappingExposure = cahaya.eksposur
     bus.kirim({ jenis: 'waktu', waktu: waktuDunia })
     minta()
@@ -374,6 +383,7 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
       cahaya.dispose()
       bahanTanah.dispose()
       bahanKota.dispose()
+      bahanLandmark.dispose()
       ;(citra.image as ImageBitmap).close()
       citra.dispose()
       lampuKota?.dispose()

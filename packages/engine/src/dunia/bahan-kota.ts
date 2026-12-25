@@ -73,7 +73,7 @@ export function buatBahanKota(s: SeragamDunia, derau: Texture, lampu: Node<'floa
     const atap = float(1).sub(dinding)
     const nodaAtap = texture(derau, s.xz.mod(1024).div(23)).g
     dasar.mulAssign(mix(1, mix(0.78, 1.06, nodaAtap), atap))
-    return mix(dasar, vec3(0.045, 0.055, 0.065), kaca)
+    return mix(dasar, vec3(0.08, 0.092, 0.1), kaca)
   })()
   bahan.roughnessNode = mix(0.93, 0.22, kaca.mul(float(1).sub(jauh)))
 

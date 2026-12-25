@@ -1,0 +1,34 @@
+{
+  "id": "safa",
+  "status": "draf",
+  "tinjauan": null,
+  "kutipan": [],
+  "judul": "Safa",
+  "istilah_arab": "الصفا",
+  "posisi": [
+    137.5,
+    2.6,
+    76
+  ],
+  "tampak_dari_m": 160,
+  "ringkas": "Bukit kecil tempat sai dimulai, sekarang berada di dalam bangunan Mas'a.",
+  "isi": "Sai adalah berjalan tujuh kali di antara Safa dan Marwah. Berangkat dari Safa ke Marwah dihitung satu, dan kembali ke Safa dihitung dua, sehingga sai berakhir di Marwah.",
+  "fakta": [
+    {
+      "label": "Panjang lintasan",
+      "ukuran": "masaa.panjang_lintasan"
+    },
+    {
+      "label": "Jarak kedua bukit",
+      "ukuran": "masaa.jarak_bukit"
+    },
+    {
+      "label": "Lebar Mas'a",
+      "ukuran": "masaa.lebar"
+    }
+  ],
+  "akurasi": {
+    "tingkat": "C",
+    "catatan": "Letaknya dari OpenStreetMap. Bagian dalam Mas'a belum dibuat."
+  }
+}

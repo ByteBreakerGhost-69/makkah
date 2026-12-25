@@ -1,0 +1,38 @@
+{
+  "id": "hijr-ismail",
+  "status": "draf",
+  "tinjauan": null,
+  "kutipan": [],
+  "judul": "Hijr Ismail",
+  "istilah_arab": "حجر إسماعيل",
+  "posisi": [
+    -6.1,
+    2.9,
+    -9.2
+  ],
+  "tampak_dari_m": 80,
+  "ringkas": "Area setengah lingkaran di sisi barat laut Ka'bah, dibatasi dinding marmer rendah.",
+  "isi": "Dindingnya tidak menyambung ke Ka'bah. Ada celah di kedua ujungnya, dan lewat celah itulah orang masuk.\n\nSaat tawaf, jamaah berjalan di luar dinding ini, bukan memotong lewat celahnya. Tanyakan alasannya kepada pembimbing Anda.",
+  "fakta": [
+    {
+      "label": "Tinggi dinding",
+      "ukuran": "hijr.dinding_tinggi"
+    },
+    {
+      "label": "Tebal dinding",
+      "ukuran": "hijr.dinding_tebal"
+    },
+    {
+      "label": "Celah timur",
+      "ukuran": "hijr.celah_timur"
+    },
+    {
+      "label": "Celah barat",
+      "ukuran": "hijr.celah_barat"
+    }
+  ],
+  "akurasi": {
+    "tingkat": "B",
+    "catatan": "Lebar celah mengikuti sumber. Lengkungnya diukur dari OpenStreetMap."
+  }
+}

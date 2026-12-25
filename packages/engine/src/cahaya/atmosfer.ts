@@ -13,7 +13,7 @@ const HM = 1200
 /** Koefisien hamburan per meter di permukaan laut untuk merah, hijau, dan biru. */
 const BR: Warna = [5.802e-6, 13.558e-6, 33.1e-6]
 const BO: Warna = [0.65e-6, 1.881e-6, 0.085e-6]
-const G = 0.76
+const G = 0.7
 export const LEBAR = 48
 export const TINGGI = 64
 const LANGKAH = 16

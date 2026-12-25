@@ -1,0 +1,21 @@
+{
+  "id": "mataf",
+  "status": "draf",
+  "tinjauan": null,
+  "kutipan": [],
+  "judul": "Mataf",
+  "istilah_arab": "المطاف",
+  "posisi": [
+    -16.5,
+    0.6,
+    20.5
+  ],
+  "tampak_dari_m": 90,
+  "ringkas": "Pelataran marmer di sekeliling Ka'bah, tempat jamaah bertawaf.",
+  "isi": "Semakin jauh dari Ka'bah, semakin panjang satu putarannya. Berjalan di radius 15 m menempuh sekitar 94 m per putaran, sedangkan di radius 40 m sekitar 250 m.\n\nCoba berjalan satu putaran di sini untuk merasakan jaraknya. Ini latihan mengenal tempat, bukan ibadah tawaf.",
+  "fakta": [],
+  "akurasi": {
+    "tingkat": "B",
+    "catatan": "Batas Mataf dari OpenStreetMap. Pola ubinnya perkiraan."
+  }
+}

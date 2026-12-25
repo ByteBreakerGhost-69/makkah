@@ -1,6 +1,6 @@
 // Membuka dunia di browser sungguhan dan menyimpan tangkapan layar.
 //   node scripts/lihat.ts <folder keluaran> nama='x,y,z,arah,sudut,mode[;waktu]' ...
-//   Pilihan lingkungan: PW_CHANNEL, KUALITAS, UKURAN=390x844, WEBGL=1
+//   Pilihan lingkungan: PW_CHANNEL, KUALITAS, UKURAN=390x844, WEBGL=1, UI=1 supaya antarmuka ikut terpotret
 import { mkdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { chromium } from '@playwright/test'
@@ -9,7 +9,7 @@ import { keUrl, type Pose } from '../packages/engine/src/kamera/pose.ts'
 import type { EngineBridge } from '../packages/engine/src/bridge.ts'
 
 const WAKTU_BAWAAN = '2026-12-20T16:10:00+03:00'
-const [folder = 'test-results/lihat', ...pose] = process.argv.slice(2)
+const [folder = 'test-results/lihat', ...argumen] = process.argv.slice(2)
 mkdirSync(folder, { recursive: true })
 const server = await createServer({ root: resolve(import.meta.dirname, '../apps/web'), logLevel: 'error', server: { port: 0 } })
 await server.listen()
@@ -24,7 +24,7 @@ try {
   const pesan = new Set<string>()
   page.on('console', (m) => ['error', 'warning'].includes(m.type()) && pesan.add(m.text().slice(0, 400)))
   page.on('pageerror', (e) => pesan.add(`${e.message}`.slice(0, 600)))
-  const daftar = pose.map((p) => {
+  const daftar = argumen.map((p) => {
     const [nama, isi] = p.split('=') as [string, string]
     const [angka, waktu = WAKTU_BAWAAN] = isi.split(';') as [string, string?]
     const [x, y, z, arah, sudut, mode] = angka.split(',')
@@ -33,6 +33,7 @@ try {
   const q = new URLSearchParams({ harness: '1', kualitas: process.env.KUALITAS ?? 'tinggi', waktu: daftar[0]!.waktu })
   if (process.env.WEBGL) q.set('webgl', '1')
   await page.goto(`${alamat}?${q}#${keUrl(daftar[0]!.pose)}`)
+  if (!process.env.UI) await page.addStyleTag({ content: 'main, .muat, .kredit { display: none !important }' })
   for (const d of daftar) {
     const mulai = Date.now()
     const hasil = await page

@@ -23,6 +23,26 @@ export const skemaKonten = z
     error: 'konten draf tidak punya tinjauan, konten ditinjau atau terbit wajib punya',
   })
 
+const kataMaks = (maks: number) =>
+  teks.refine((s) => s.split(/\s+/u).length <= maks, { error: `paling banyak ${maks} kata` })
+
+/** packages/content/hotspot/*.json (PRD-41). Angka tidak ditulis di sini, hanya id di data/ukuran.json. */
+export const skemaHotspot = z.intersection(
+  skemaKonten,
+  z.looseObject({
+    judul: teks,
+    istilah_arab: teks,
+    /** Meter dunia: x timur, y atas, z selatan. */
+    posisi: z.tuple([z.number(), z.number(), z.number()]),
+    /** Titik di dunia hanya tampil dalam jarak ini. */
+    tampak_dari_m: z.number().positive(),
+    ringkas: kataMaks(40),
+    isi: kataMaks(180),
+    fakta: z.array(z.strictObject({ label: teks, ukuran: teks })),
+    akurasi: z.strictObject({ tingkat: z.enum(['A', 'B', 'C']), catatan: teks }),
+  }),
+)
+
 /** data/peninjau.json. Repo ini publik, jadi nama hanya dicatat dengan persetujuan orangnya. */
 export const skemaBerkasPeninjau = z.strictObject({
   peninjau: z.array(
@@ -79,6 +99,7 @@ export const skemaZonaTerlarang = z
 export const skemaBerkasZona = z.strictObject({ keterangan: teks, zona: z.array(skemaZonaTerlarang).min(1) })
 
 export type Konten = z.infer<typeof skemaKonten>
+export type Hotspot = z.infer<typeof skemaHotspot>
 export type Tinjauan = z.infer<typeof skemaTinjauan>
 export type Peninjau = z.infer<typeof skemaBerkasPeninjau>['peninjau'][number]
 export type TeksSuci = z.infer<typeof skemaBerkasTeksSuci>['teks'][number]

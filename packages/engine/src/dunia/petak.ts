@@ -7,7 +7,8 @@ import type { Kualitas } from '../kualitas.ts'
 export interface SumberPetak {
   readonly nama: string
   readonly url: string
-  readonly bahan: Material
+  /** Satu bahan untuk semua, atau pencari bahan menurut nama di berkas GLB. */
+  readonly bahan: Material | ((nama: string) => Material)
   readonly membayangi: boolean
   /** Pengali galat layar: lebih dari 1 berarti petak halus diminta lebih lambat. */
   readonly longgar: number
@@ -67,8 +68,9 @@ export class Petak {
   #siapkan(scene: Object3D, s: SumberPetak) {
     scene.traverse((o) => {
       if (!(o instanceof Mesh)) return
-      for (const b of Array.isArray(o.material) ? o.material : [o.material]) (b as Material).dispose()
-      o.material = s.bahan
+      const lama = o.material as Material
+      o.material = typeof s.bahan === 'function' ? s.bahan(lama.name) : s.bahan
+      lama.dispose()
       o.castShadow = s.membayangi
       o.receiveShadow = true
     })

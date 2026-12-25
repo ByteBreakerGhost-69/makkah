@@ -1,0 +1,26 @@
+{
+  "id": "hajar-aswad",
+  "status": "draf",
+  "tinjauan": null,
+  "kutipan": [],
+  "judul": "Hajar Aswad",
+  "istilah_arab": "الحجر الأسود",
+  "posisi": [
+    7.9,
+    2.25,
+    2.24
+  ],
+  "tampak_dari_m": 70,
+  "ringkas": "Batu di sudut timur Ka'bah. Putaran tawaf dimulai dan diakhiri sejajar dengannya.",
+  "isi": "Hajar Aswad terpasang di sudut timur dalam bingkai perak berbentuk lonjong. Saat ramai, jamaah yang tidak bisa mendekat cukup memberi isyarat dari jauh. Untuk tata caranya, ikuti pembimbing Anda.\n\nBatunya sendiri tidak ditiru rinciannya di sini. Yang tampak hanya bingkainya.",
+  "fakta": [
+    {
+      "label": "Tinggi dari lantai Mataf",
+      "ukuran": "kaaba.hajar_aswad_tinggi"
+    }
+  ],
+  "akurasi": {
+    "tingkat": "C",
+    "catatan": "Tingginya masih berbeda antar sumber: 1,5 m dan 1,1 m. Bentuk bingkai adalah perkiraan."
+  }
+}

@@ -17,7 +17,6 @@ from scipy.ndimage import map_coordinates
 import tiles_glb
 from buildings import clean, extrude, height
 from fetch import AKAR
-from geo.crs import elevation_to_world_y
 from osm.bagian import wilayah_landmark
 from terrain import mask
 from terrain.fetch import KELUARAN, baca
@@ -129,7 +128,8 @@ def susun() -> tuple[extrude.Gedung, dict]:
         tenda | np.isin([k or "" for k in kelas], ["roof", "hangar", "industrial"]) | (luas > 9000)
     )
 
-    y = elevation_to_world_y(tanah.di_kisi())
+    # Kisi akhir terrain, termasuk pelataran masjid yang diratakan.
+    y = np.load(KELUARAN / "kisi.npy")
     titik, milik = shapely.get_coordinates(tapak, return_index=True)
     y_titik = cuplik(y, titik[:, 0], titik[:, 1])
     urut = np.argsort(milik, kind="stable")

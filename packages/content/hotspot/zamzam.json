@@ -1,0 +1,30 @@
+{
+  "id": "zamzam",
+  "status": "draf",
+  "tinjauan": null,
+  "kutipan": [],
+  "judul": "Sumur Zamzam",
+  "istilah_arab": "بئر زمزم",
+  "posisi": [
+    20.6,
+    0.5,
+    3.2
+  ],
+  "tampak_dari_m": 60,
+  "ringkas": "Sumur ini berada di bawah lantai Mataf. Tidak ada bangunannya di permukaan.",
+  "isi": "Mulut sumur sudah dipindahkan ke bawah tanah agar Mataf lebih lapang. Air Zamzam sekarang bisa diambil dari keran dan tempat minum di seluruh masjid.\n\nTitik ini hanya menunjukkan perkiraan letak sumurnya.",
+  "fakta": [
+    {
+      "label": "Jarak dari Ka'bah",
+      "ukuran": "zamzam.jarak_ke_kaaba"
+    },
+    {
+      "label": "Kedalaman",
+      "ukuran": "zamzam.kedalaman"
+    }
+  ],
+  "akurasi": {
+    "tingkat": "C",
+    "catatan": "Arah dan jaraknya mengikuti sumber, tetapi titik persisnya tidak diketahui."
+  }
+}

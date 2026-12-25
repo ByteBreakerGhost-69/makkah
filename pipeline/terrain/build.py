@@ -5,11 +5,37 @@ import json
 import time
 
 import numpy as np
+import shapely
 
 from geo.crs import elevation_to_world_y
 from terrain import detail, mask, mesh, qa
 from terrain.fetch import KELUARAN, Dem, dem_asli
 from terrain.koreksi import koreksi
+from terrain.wilayah import SPASI_M, X0, Z0
+
+
+BAWAH_LANTAI_M = 0.45
+"""Terrain diturunkan sekian di bawah marmer supaya kedua permukaan tidak berkedip."""
+PERALIHAN_M = 90
+
+
+def ratakan(y: np.ndarray) -> np.ndarray:
+    """Kawasan masjid dan pelatarannya dibuat datar di y = 0, lalu menyatu dengan tanah di luarnya."""
+    from landmarks.denah import kawasan_datar
+
+    datar = kawasan_datar()
+    x0, z0, x1, z1 = datar.buffer(PERALIHAN_M + 20).bounds
+    k0, k1 = int((x0 - X0) / SPASI_M), int((x1 - X0) / SPASI_M) + 1
+    b0, b1 = int((z0 - Z0) / SPASI_M), int((z1 - Z0) / SPASI_M) + 1
+    xx, zz = np.meshgrid(X0 + np.arange(k0, k1) * SPASI_M, Z0 + np.arange(b0, b1) * SPASI_M)
+    jarak = shapely.distance(datar, shapely.points(xx.ravel(), zz.ravel())).reshape(xx.shape)
+    # Satu sel penuh di luar tepi ikut diturunkan, karena mesh menarik garis lurus antar titik.
+    t = np.clip((jarak - SPASI_M) / PERALIHAN_M, 0, 1)
+    t = t * t * (3 - 2 * t)
+    hasil = y.copy()
+    potong = hasil[b0:b1, k0:k1]
+    potong[:] = -BAWAH_LANTAI_M * (1 - t) + potong * t
+    return hasil
 
 
 def main() -> None:
@@ -31,6 +57,8 @@ def main() -> None:
 
     y = elevation_to_world_y(k.tanah.di_kisi()).astype(np.float32)
     y += detail.noise(y, mask.jalan_dan_gedung(tapak))
+    y = ratakan(y)
+    np.save(KELUARAN / "kisi.npy", y)
     lapor("kisi 8,5 m dan detail selesai")
     laporan = mesh.bangun(y, KELUARAN / "terrain")
     lapor(f"{sum(t['petak'] for t in laporan['tingkat'])} petak ditulis")

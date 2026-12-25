@@ -1,0 +1,26 @@
+{
+  "id": "maqam-ibrahim",
+  "status": "draf",
+  "tinjauan": null,
+  "kutipan": [],
+  "judul": "Maqam Ibrahim",
+  "istilah_arab": "مقام إبراهيم",
+  "posisi": [
+    12.78,
+    3.4,
+    -6.85
+  ],
+  "tampak_dari_m": 80,
+  "ringkas": "Rumah kaca berbingkai keemasan di seberang pintu Ka'bah.",
+  "isi": "Di dalamnya tersimpan batu yang dihubungkan dengan pembangunan Ka'bah oleh Nabi Ibrahim. Setelah tawaf, banyak jamaah salat dua rakaat di belakangnya bila memungkinkan. Saat ramai, salat itu bisa dikerjakan di bagian lain masjid.",
+  "fakta": [
+    {
+      "label": "Jarak ke dinding Ka'bah",
+      "ukuran": "maqam.jarak_ke_kaaba"
+    }
+  ],
+  "akurasi": {
+    "tingkat": "B",
+    "catatan": "Letaknya dari OpenStreetMap. Sumber tertulis menyebut 10,5 sampai 13,25 m. Bentuk bangunannya perkiraan."
+  }
+}

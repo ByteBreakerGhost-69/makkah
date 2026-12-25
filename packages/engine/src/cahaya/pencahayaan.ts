@@ -114,7 +114,7 @@ export class Pencahayaan {
     const datar = lum(langit) + lum(langsung) * Math.max(0.12, this.#arah.y) * siang
     const terang = datar * KUAT + 0.55 * this.lampu.value + 0.004
     // Mata menyesuaikan diri, tetapi tidak sepenuhnya: senja tetap terasa lebih gelap dari siang.
-    return jepit(1.9 / terang ** 0.86, 0.22, 4.2)
+    return jepit(1.85 / terang ** 0.88, 0.2, 3.4)
   }
 
   /** Mengembalikan true bila peta bayangan perlu digambar di frame ini. */

@@ -1,0 +1,26 @@
+{
+  "id": "rukun-yamani",
+  "status": "draf",
+  "tinjauan": null,
+  "kutipan": [],
+  "judul": "Rukun Yamani",
+  "istilah_arab": "الركن اليماني",
+  "posisi": [
+    -1.1,
+    2.6,
+    8.5
+  ],
+  "tampak_dari_m": 60,
+  "ringkas": "Sudut selatan Ka'bah, satu sudut sebelum Hajar Aswad dalam arah tawaf.",
+  "isi": "Tawaf berputar berlawanan arah jarum jam, jadi Anda melewati sudut ini tepat sebelum kembali ke Hajar Aswad. Kenali sudut ini untuk menandai bahwa satu putaran hampir selesai.",
+  "fakta": [
+    {
+      "label": "Jarak ke Hajar Aswad",
+      "ukuran": "kaaba.sisi_yamani_hajar_aswad"
+    }
+  ],
+  "akurasi": {
+    "tingkat": "A",
+    "catatan": "Letak sudut mengikuti ukuran sisi Ka'bah."
+  }
+}
