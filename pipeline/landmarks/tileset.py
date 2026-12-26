@@ -5,9 +5,18 @@ import json
 from terrain.fetch import KELUARAN
 
 FOLDER = KELUARAN / "landmark"
-RINCI = ["kaaba", "lantai", "riwaq", "gedung-mataf", "masaa", "perluasan", "menara", "abraj"]
+HARAM = ["kaaba", "lantai", "riwaq", "gedung-mataf", "masaa", "perluasan", "menara", "abraj"]
 GALAT_KASAR_M = 34.0
 """Bagian rinci diminta saat selisih bentuknya terlihat, kira-kira 2 sampai 3 km."""
+SENDIRI = {
+    "jamarat": 90.0,
+    "namirah": 60.0,
+    "masyaril": 22.0,
+    "rahmah": 30.0,
+    "rel": 60.0,
+    "hira": 8.0,
+}
+"""Landmark di luar Haram dan galat saat belum tampil. Makin besar, makin jauh ia sudah dimuat."""
 
 
 def kotak(k: list[float]) -> list[float]:
@@ -16,32 +25,50 @@ def kotak(k: list[float]) -> list[float]:
     return [(x0 + x1) / 2, -(z0 + z1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, 0, 0, 0, (z1 - z0) / 2, 0, 0, 0, (y1 - y0) / 2]  # fmt: skip
 
 
+def gabung(semua: list[list[float]]) -> list[float]:
+    return [min(k[i] for k in semua) for i in range(3)] + [max(k[i] for k in semua) for i in range(3, 6)]  # fmt: skip
+
+
 def main() -> None:
     catatan = json.loads((FOLDER / "catatan.json").read_text(encoding="utf-8"))
-    semua = [catatan["massa"]["kotak"], *(catatan[n]["kotak"] for n in RINCI)]
-    batas = [min(k[i] for k in semua) for i in range(3)] + [
-        max(k[i] for k in semua) for i in range(3, 6)
+    batas = lambda *nama: {"box": kotak(gabung([catatan[n]["kotak"] for n in nama]))}
+    haram = {
+        "refine": "REPLACE",
+        "boundingVolume": batas("massa", *HARAM),
+        "geometricError": GALAT_KASAR_M,
+        "content": {"uri": "massa.glb"},
+        "children": [
+            {"boundingVolume": batas(n), "geometricError": 0, "content": {"uri": f"{n}.glb"}}
+            for n in HARAM
+        ],
+    }
+    lain = [
+        # Simpul kosong di atas isinya, supaya isi baru diminta setelah cukup dekat.
+        {
+            "refine": "ADD",
+            "boundingVolume": batas(n),
+            "geometricError": galat,
+            "children": [
+                {"boundingVolume": batas(n), "geometricError": 0, "content": {"uri": f"{n}.glb"}}
+            ],
+        }
+        for n, galat in SENDIRI.items()
     ]
     tileset = {
-        "asset": {"version": "1.1", "extras": {"sumber": ["osm"], "lisensi": "ODbL-1.0"}},
-        "geometricError": 400,
+        "asset": {
+            "version": "1.1",
+            "extras": {"sumber": ["osm", "copdem-glo30"], "lisensi": "ODbL-1.0"},
+        },
+        "geometricError": 4000,
         "root": {
-            "refine": "REPLACE",
-            "boundingVolume": {"box": kotak(batas)},
-            "geometricError": GALAT_KASAR_M,
-            "content": {"uri": "massa.glb"},
-            "children": [
-                {
-                    "boundingVolume": {"box": kotak(catatan[n]["kotak"])},
-                    "geometricError": 0,
-                    "content": {"uri": f"{n}.glb"},
-                }
-                for n in RINCI
-            ],
+            "refine": "ADD",
+            "boundingVolume": batas("massa", *HARAM, *SENDIRI),
+            "geometricError": 4000,
+            "children": [haram, *lain],
         },
     }
     (FOLDER / "tileset.json").write_text(json.dumps(tileset), encoding="utf-8")
-    print({n: catatan[n]["segitiga"] for n in ["massa", *RINCI]})
+    print({n: catatan[n]["segitiga"] for n in ["massa", *HARAM, *SENDIRI]})
 
 
 if __name__ == "__main__":

@@ -139,12 +139,60 @@ def main() -> None:
     peta = rasterize(
         [*masjid, *kota, *padat], (n, n), transform=transform, all_touched=True, dtype="uint8"
     )
-    kepala = struct.pack("<IIfff", 0x474C4148, n, SEL_M, -SETENGAH_M, -SETENGAH_M)
-    biner = kepala + np.packbits(peta.ravel(), bitorder="little").tobytes()
-    tujuan = KELUARAN / "aset" / "halangan.bin"
-    tujuan.write_bytes(gzip.compress(biner, 9, mtime=0))
+    byte = tulis("halangan", peta, SEL_M, -SETENGAH_M, -SETENGAH_M)
     np.save(KELUARAN / "halangan.npy", peta)
-    print(len(masjid), "ruas masjid,", len(kota), "gedung,", tujuan.stat().st_size, "byte")
+    print(len(masjid), "ruas masjid,", len(kota), "gedung,", byte, "byte")
+    masyair()
+
+
+def tulis(nama: str, peta: np.ndarray, sel: float, x0: float, z0: float) -> int:
+    kepala = struct.pack("<IIfff", 0x474C4148, len(peta), sel, x0, z0)
+    biner = kepala + np.packbits(peta.ravel(), bitorder="little").tobytes()
+    tujuan = KELUARAN / "aset" / f"{nama}.bin"
+    tujuan.write_bytes(gzip.compress(biner, 9, mtime=0))
+    return tujuan.stat().st_size
+
+
+KAWASAN = {
+    "jamarat": (4740, 160, 700),
+    "mina": (6900, 900, 900),
+    "masyaril": (8950, 4017, 450),
+    "namirah": (14540, 7690, 450),
+    "rahmah": (16380, 7490, 900),
+}
+"""Kawasan manasik yang bisa dijelajahi berjalan kaki: pusat x, z, dan setengah sisi dalam meter."""
+SEL_KAWASAN_M = 0.5
+
+
+def masyair() -> None:
+    from buildings.build import susun
+    from landmarks import denah_masyair as d
+    from osm import masyair as M
+
+    for lama in (KELUARAN / "aset").glob("pejal_*.bin"):
+        lama.unlink()
+    denah = json.loads((KELUARAN / "denah-masyair.json").read_text(encoding="utf-8"))
+    titik = lambda daftar, r: [shapely.Point(p[0], -p[1]).buffer(r, 4) for p in daftar]
+    j = denah["jamarat"]
+    pejal = [
+        *titik(j["kolom"], 1.15),
+        *(shapely.Polygon(d.elips(w, 4.4)) for w in j["dinding"]),
+        *(d.P(i) for i in M.ESKALATOR),
+        d.P(M.NAMIRAH),
+        d.masyaril(),
+        *titik([denah["rahmah"]["puncak"]], 1.7),
+        *titik([p for p in denah["rel"]["garis"][::2]], 1.05),
+    ]
+    kota = np.concatenate([np.array(pejal, dtype=object), susun()[0].tapak])
+    pohon = shapely.STRtree(kota)
+    for nama, (x, z, s) in KAWASAN.items():
+        n = int(2 * s / SEL_KAWASAN_M)
+        isi = kota[pohon.query(shapely.box(x - s, z - s, x + s, z + s), "intersects")]
+        t = Affine(SEL_KAWASAN_M, 0, x - s, 0, SEL_KAWASAN_M, z - s)
+        peta = rasterize(list(isi), (n, n), transform=t, dtype="uint8")
+        # Letak kawasan ada di nama berkasnya, jadi mesin tahu kapan harus mengunduhnya.
+        byte = tulis(f"pejal_{x}_{z}_{s}", peta, SEL_KAWASAN_M, x - s, z - s)
+        print(nama, len(isi), "tapak,", byte, "byte")
 
 
 def _dekat(tapak: np.ndarray) -> np.ndarray:

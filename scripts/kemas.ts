@@ -15,7 +15,7 @@ const SUMBER = join(akar, 'pipeline/out')
 const TUJUAN = join(akar, 'apps/web/public/dunia')
 
 /** Bit posisi per tileset. 14 bit di petak 1,1 km berarti 7 cm; landmark kecil butuh lebih teliti. */
-const BIT_POSISI: Record<string, number> = { terrain: 14, kota: 14, landmark: 16 }
+const BIT_POSISI: Record<string, number> = { terrain: 14, kota: 14, landmark: 16, jalan: 16 }
 
 await Promise.all([MeshoptEncoder.ready, MeshoptDecoder.ready])
 const io = new NodeIO()
@@ -85,7 +85,7 @@ if (import.meta.main) {
   const berkasRilis = join(TUJUAN, 'rilis.json')
   mkdirSync(join(TUJUAN, 'aset'), { recursive: true })
   const rilis: Record<string, string> = existsSync(berkasRilis) ? JSON.parse(readFileSync(berkasRilis, 'utf8')) : {}
-  for (const nama of ['terrain', 'kota', 'landmark']) {
+  for (const nama of ['terrain', 'kota', 'landmark', 'jalan']) {
     if (pilihan.length > 0 && !pilihan.includes(nama)) continue
     if (existsSync(join(SUMBER, nama, 'tileset.json'))) rilis[nama] = await kemasTileset(nama)
   }

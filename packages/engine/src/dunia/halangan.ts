@@ -1,3 +1,57 @@
+/** Kawasan jauh yang peta halangannya baru diunduh saat didekati. */
+interface Kawasan {
+  readonly x: number
+  readonly z: number
+  readonly setengah: number
+  readonly url: string
+  isi?: Halangan | 'diminta'
+}
+
+const DEKAT_M = 250
+
+/** Peta utama di sekitar Haram ditambah kawasan manasik. Nama berkas kawasan: pejal_<x>_<z>_<setengah>. */
+export class Rintangan {
+  readonly #utama: Halangan
+  readonly #kawasan: Kawasan[]
+
+  constructor(utama: Halangan, rilis: Readonly<Record<string, string>>, dasar: string) {
+    this.#utama = utama
+    this.#kawasan = Object.entries(rilis).flatMap(([nama, url]) => {
+      const m = /^pejal_(-?\d+)_(-?\d+)_(\d+)$/.exec(nama)
+      return m ? [{ x: Number(m[1]), z: Number(m[2]), setengah: Number(m[3]), url: dasar + url }] : []
+    })
+  }
+
+  /** Dipanggil saat kamera bergerak. Kegagalan unduh dicoba lagi pada panggilan berikutnya. */
+  dekati(x: number, z: number) {
+    for (const k of this.#kawasan) {
+      if (k.isi || Math.max(Math.abs(x - k.x), Math.abs(z - k.z)) > k.setengah + DEKAT_M) continue
+      k.isi = 'diminta'
+      Halangan.muat(k.url).then(
+        (h) => {
+          k.isi = h
+        },
+        () => setTimeout(() => delete k.isi, 5000),
+      )
+    }
+  }
+
+  #di(x: number, z: number): Halangan {
+    for (const k of this.#kawasan) {
+      if (k.isi instanceof Halangan && Math.max(Math.abs(x - k.x), Math.abs(z - k.z)) < k.setengah) return k.isi
+    }
+    return this.#utama
+  }
+
+  terisi(x: number, z: number) {
+    return this.#di(x, z).terisi(x, z)
+  }
+
+  geser(ax: number, az: number, bx: number, bz: number, r: number) {
+    return this.#di(ax, az).geser(ax, az, bx, bz, r)
+  }
+}
+
 /** Peta satu bit: sel yang terisi dinding, tiang, atau pagar setinggi badan. Dibuat pipeline/landmarks/halangan.py. */
 export class Halangan {
   readonly #bit: Uint8Array

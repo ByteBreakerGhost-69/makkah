@@ -55,6 +55,14 @@ Angka yang diukur dari OSM berstatus `data_terbuka` dan bertingkat B, sesuai [ke
 - `jamarat.jarak_ula_wustha`: 153,1 m. WikiShia menulis 156 m, Wikipedia 135 m untuk sebelum 2004.
 - `jamarat.jarak_wustha_aqabah`: 235,8 m. Wikipedia menulis 225 m untuk sebelum 2004. Angka 116 m di WikiShia kurang dari setengah jarak di OSM.
 
+## Arafah
+
+**Naiknya Jabal ar-Rahmah, `jabal_rahmah.naik`: 25 m.** Saudipedia menulis 65 m dan Wikipedia 70 m. Keduanya tidak cocok dengan Copernicus GLO-30: puncaknya 336 m di atas permukaan laut dan tanah di sekelilingnya 311 m. Halaman Wikipedia yang sama menyebut puncak 454 m, lebih dari 100 m di atas hasil radar. Radar bersel 30 m bisa memotong puncak sempit beberapa meter, tetapi tidak 40 m pada bukit selebar 180 m. **Keyakinan: tinggi untuk "jauh di bawah 65 m", sedang untuk angka persisnya.** Status B.
+
+**Panjang `jabal_rahmah.panjang` 300 m dan keliling `jabal_rahmah.keliling` 640 m** berasal dari Saudipedia. Batu yang tampak di OSM bersisi terpanjang 186 m dan berkeliling 703 m. Model memakai tapak OSM, karena letak dan bentuknya bisa diperiksa di citra.
+
+**Luas Namirah, `namirah.luas`: lebih dari 110.000 m2** menurut Saudipedia. Tapak bangunannya di OSM 89.881 m2. Selisihnya kemungkinan halaman luar, jadi model memakai tapak OSM.
+
 ## Temuan lain dari OSM
 
 - **Titik asal lama bukan tepat di pusat Ka'bah.** Pusat tapak Ka'bah di OSM berada 1,84 m di barat dan 1,88 m di utara titik asal lama (21,4225, 39,8262), jadi bergeser 2,6 m. **Selesai:** pemilik proyek memutuskan titik asal dipindah ke pusat itu, lihat [keputusan 0005](keputusan/0005-titik-asal.md).

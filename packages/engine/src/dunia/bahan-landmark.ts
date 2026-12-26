@@ -17,6 +17,7 @@ import {
   mix,
   mod,
   normalize,
+  normalFlat,
   normalView,
   normalWorld,
   normalWorldGeometry,
@@ -67,14 +68,14 @@ export class BahanLandmark {
      * lebih terang di sekitar Mataf, dan meredup ke puncak menara.
      */
     const jauh = length(s.xz)
-    const sorot = mix(0.34, 1, exp(jauh.div(-150)))
-      .mul(mix(0.62, 1, clamp(normalWorldGeometry.y.mul(0.5).add(0.5), 0, 1)))
+    const tegakLurus = mix(0.62, 1, clamp(normalWorldGeometry.y.mul(0.5).add(0.5), 0, 1))
+    const sorotHaram = mix(0.34, 1, exp(jauh.div(-150)))
       .mul(mix(1, 0.45, smoothstep(15, 130, positionWorld.y)))
       // Atap tidak disorot; yang sampai ke sana hanya pantulan.
       .mul(mix(1, 0.3, smoothstep(5, 14, positionWorld.y).mul(smoothstep(0.5, 0.95, normalWorldGeometry.y))))
       .mul(smoothstep(900, 420, jauh))
-      .mul(lampu)
-      .mul(0.36)
+    // Landmark manasik jauh dari Haram dan punya tiang lampunya sendiri, lebih redup.
+    const sorot = max(sorotHaram, smoothstep(2500, 3200, jauh).mul(0.3)).mul(tegakLurus).mul(lampu).mul(0.36)
     // Siang hari lantai marmer memantulkan matahari ke dinding, langit-langit, dan sisi yang teduh.
     const balik = clamp(float(0.62).sub(normalWorldGeometry.y.mul(0.5)), 0, 1).mul(smoothstep(520, 140, jauh)).mul(smoothstep(70, 4, positionWorld.y))
     const terangi = (albedo: Node<'vec3'>) => albedo.mul(vec3(1, 0.965, 0.9).mul(sorot).add(pantulLantai.mul(balik)))
@@ -123,6 +124,9 @@ export class BahanLandmark {
     batu('plester', [0.755, 0.73, 0.685], [0.755, 0.73, 0.685], { kasar: 0.85, urat: 0.05, noda: 0.07 })
     batu('gelap', [0.028, 0.026, 0.024], [0.028, 0.026, 0.024], { kasar: 0.95 })
     batu('batu-hitam', [0.016, 0.0155, 0.0155], [0.016, 0.0155, 0.0155])
+    batu('beton', [0.66, 0.635, 0.595], [0.66, 0.635, 0.595], { kasar: 0.85, urat: 0.07, noda: 0.1 })
+    batu('kain', [0.83, 0.82, 0.8], [0.83, 0.82, 0.8], { kasar: 0.9, urat: 0.03, noda: 0.03 })
+    batu('lantai-beton', [0.47, 0.45, 0.42], [0.47, 0.45, 0.42], { kasar: 0.88, urat: 0.1, noda: 0.16 })
     batu('karpet', [0.26, 0.034, 0.039], [0.26, 0.034, 0.039], { kasar: 1 })
 
     // Logam, kaca, dan lampu juga berbagi satu shader.
@@ -143,6 +147,19 @@ export class BahanLandmark {
     kilap('kaca', [0.02, 0.035, 0.036], { kasar: 0.12, kaca: 1, malam: 0.12 })
     kilap('lampu', [0.9, 0.85, 0.75], { kasar: 0.6, pijar: [1, 0.86, 0.62] })
     kilap('lampu-hijau', [0.3, 0.8, 0.45], { kasar: 0.6, pijar: [0.12, 1, 0.38] })
+
+    // Bongkah granit: muka yang patah-patah, celah gelap, dan lapisan cokelat tua di sisi tegaknya.
+    const datar = smoothstep(0.3, 0.92, normalWorldGeometry.y)
+    const menonjol = smoothstep(0.15, 0.6, uv().x)
+    const serat = derauBidang(5.3)
+    const noda = smoothstep(0.35, 0.75, bercak.r)
+    const granit = mix(vec3(0.15, 0.11, 0.08), vec3(0.31, 0.24, 0.175), datar)
+      .mul(mix(0.25, 1.1, menonjol))
+      .mul(mix(1.12, 0.66, noda))
+      .mul(mix(0.86, 1.14, serat.r))
+    const batuan = buat('lantai-granit', granit, 0.94)
+    const pecah = vec3(serat.g.sub(0.5), serat.b.sub(0.5), urat.g.sub(0.5)).mul(0.95)
+    batuan.normalNode = normalize(normalFlat.mul(0.35).add(normalView.mul(0.65)).add(pecah.mul(smoothstep(220, 12, length(positionWorld.sub(cameraPosition))))))
 
     this.#kerawang(buat, lampu)
     this.#pintu(buat, lingkungan)

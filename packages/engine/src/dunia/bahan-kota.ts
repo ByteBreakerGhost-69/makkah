@@ -8,6 +8,9 @@ import {
   fwidth,
   mix,
   mod,
+  normalFlat,
+  normalize,
+  normalView,
   normalWorldGeometry,
   smoothstep,
   step,
@@ -18,7 +21,7 @@ import {
   dot,
 } from 'three/tsl'
 import { MeshStandardNodeMaterial, type Node } from 'three/webgpu'
-import type { SeragamDunia } from './bahan-tanah.ts'
+import { type SeragamDunia, uvKota } from './bahan-tanah.ts'
 
 /** Sama dengan FASAD_MAKS_M di pipeline/buildings/extrude.py. */
 const FASAD = 256
@@ -38,7 +41,7 @@ const kotak = Fn(([x, a, b, w]: [Node<'float'>, Node<'float'>, Node<'float'>, No
  * Satu bahan untuk seluruh kota. Jendela dihitung dari koordinat fasad dalam meter, jadi tiap gedung
  * punya irama jendela sendiri tanpa tekstur. Di kejauhan polanya melebur ke warna rata-rata.
  */
-export function buatBahanKota(s: SeragamDunia, derau: Texture, lampu: Node<'float'>) {
+export function buatBahanKota(s: SeragamDunia, lampuKota: Texture | null, derau: Texture, lampu: Node<'float'>) {
   const bahan = new MeshStandardNodeMaterial({ roughness: 0.92, metalness: 0 })
   bahan.name = 'kota'
   const warna = attribute<'vec4'>('color', 'vec4')
@@ -73,8 +76,15 @@ export function buatBahanKota(s: SeragamDunia, derau: Texture, lampu: Node<'floa
     const atap = float(1).sub(dinding)
     const nodaAtap = texture(derau, s.xz.mod(1024).div(23)).g
     dasar.mulAssign(mix(1, mix(0.78, 1.06, nodaAtap), atap))
+    // Dinding kain tenda: jahitan tegak tiap 2 m dan lipatan kecil di antaranya.
+    const x = m.x.div(2)
+    const jahit = smoothstep(fwidth(x).add(0.02), 0, fract(x).sub(0.5).abs().sub(0.485).abs())
+    const lipat = fract(m.x.mul(1.7)).sub(0.5).abs().mul(smoothstep(0.5, 0.1, fwidth(m.x)))
+    dasar.mulAssign(mix(1, float(1).sub(jahit.mul(0.28)).sub(lipat.mul(0.14)), polos.mul(dinding)))
     return mix(dasar, vec3(0.08, 0.092, 0.1), kaca)
   })()
+  // Atap tenda berbentuk limas; mukanya dibuat datar di sini supaya simpulnya bisa dipakai bersama.
+  bahan.normalNode = normalize(mix(normalView, normalFlat, polos.mul(float(1).sub(dinding))))
   bahan.roughnessNode = mix(0.93, 0.22, kaca.mul(float(1).sub(jauh)))
 
   bahan.emissiveNode = Fn(() => {
@@ -84,7 +94,11 @@ export function buatBahanKota(s: SeragamDunia, derau: Texture, lampu: Node<'floa
     const hangat = mix(vec3(1, 0.62, 0.3), vec3(0.86, 0.92, 1), step(0.86, fract(a.mul(57.3))))
     const terang = mix(0.35, 1, fract(a.mul(133.7)))
     // Di kejauhan jendela individual digantikan rata-ratanya.
-    return hangat.mul(mix(menyala.mul(terang), float(0.27), jauh)).mul(kaca).mul(0.62).mul(lampu)
+    const jendelaMenyala = hangat.mul(mix(menyala.mul(terang), float(0.27), jauh)).mul(kaca).mul(0.62)
+    if (!lampuKota) return jendelaMenyala.mul(lampu)
+    // Lampu jalan memantul ke dinding yang menghadapnya, dan sedikit ke atap.
+    const pendar = texture(lampuKota, uvKota(s)).r
+    return jendelaMenyala.add(linearkan(warna.rgb).mul(vec3(1, 0.7, 0.42)).mul(pendar).mul(mix(0.012, 0.06, dinding)).mul(float(1).sub(kaca))).mul(lampu)
   })()
   return bahan
 }

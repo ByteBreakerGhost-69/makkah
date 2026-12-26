@@ -3,7 +3,7 @@
   "arti_status": {
     "bersumber": "tingkat A: ada sumber tertulis",
     "konflik": "tingkat A: sumber bertentangan; nilai adalah pilihan kerja, dan nilai_lain wajib ikut ditampilkan",
-    "data_terbuka": "tingkat B: diukur dari OpenStreetMap",
+    "data_terbuka": "tingkat B: diukur dari data terbuka seperti OpenStreetMap dan Copernicus DEM",
     "perlu_verifikasi": "tingkat C: belum ada sumber memadai, jangan ditampilkan sebagai fakta"
   },
   "ukuran": [
@@ -779,6 +779,18 @@
       "catatan": ""
     },
     {
+      "id": "jamarat.dinding_panjang",
+      "nama": "Panjang dinding jamrah",
+      "nilai": 26,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://en.wikipedia.org/wiki/Stoning_of_the_Devil"
+      ],
+      "nilai_lain": [],
+      "catatan": "Dibangun setelah 2004 menggantikan tiang. Tebalnya belum bersumber"
+    },
+    {
       "id": "jamarat.jarak_ula_wustha",
       "nama": "Jamrah Ula ke Wustha",
       "nilai": 153.1,
@@ -895,7 +907,13 @@
       "sumber": [
         "https://saudipedia.com/en/article/1226/religion/hajj-and-umrah/holy-sites"
       ],
-      "nilai_lain": [],
+      "nilai_lain": [
+        {
+          "nilai": 89881,
+          "sumber": "https://www.openstreetmap.org/way/112317307",
+          "catatan": "Tapak bangunan tanpa halaman luar"
+        }
+      ],
       "catatan": "Sumber: lebih dari 110.000"
     },
     {
@@ -955,7 +973,13 @@
       "sumber": [
         "https://saudipedia.com/en/article/1226/religion/hajj-and-umrah/holy-sites"
       ],
-      "nilai_lain": [],
+      "nilai_lain": [
+        {
+          "nilai": 186,
+          "sumber": "https://www.openstreetmap.org/way/503202191",
+          "catatan": "Sisi terpanjang batu yang tampak di OSM"
+        }
+      ],
       "catatan": ""
     },
     {
@@ -967,20 +991,37 @@
       "sumber": [
         "https://saudipedia.com/en/article/1226/religion/hajj-and-umrah/holy-sites"
       ],
-      "nilai_lain": [],
+      "nilai_lain": [
+        {
+          "nilai": 703,
+          "sumber": "https://www.openstreetmap.org/way/503202191",
+          "catatan": "Tepi batu di OSM setelah lekuk di bawah 6 m dihaluskan"
+        }
+      ],
       "catatan": ""
     },
     {
       "id": "jabal_rahmah.naik",
       "nama": "Tinggi dari tanah sekitar",
-      "nilai": 65,
+      "nilai": 25,
       "satuan": "m",
-      "status": "bersumber",
+      "status": "data_terbuka",
       "sumber": [
-        "https://saudipedia.com/en/article/1226/religion/hajj-and-umrah/holy-sites"
+        "https://registry.opendata.aws/copernicus-dem/"
       ],
-      "nilai_lain": [],
-      "catatan": ""
+      "nilai_lain": [
+        {
+          "nilai": 65,
+          "sumber": "https://saudipedia.com/en/article/1226/religion/hajj-and-umrah/holy-sites",
+          "catatan": "Tidak cocok dengan DEM: puncak 44 m, tanah sekitarnya 19,5 m di atas lantai Mataf"
+        },
+        {
+          "nilai": 70,
+          "sumber": "https://en.wikipedia.org/wiki/Mount_Arafat",
+          "catatan": "Halaman yang sama menyebut puncak 454 m dpl, sedangkan DEM 336 m"
+        }
+      ],
+      "catatan": "Beda puncak dan tanah di sekeliling bukit di Copernicus GLO-30"
     },
     {
       "id": "jabal_rahmah.tugu",
@@ -993,6 +1034,30 @@
       ],
       "nilai_lain": [],
       "catatan": ""
+    },
+    {
+      "id": "kereta.tinggi_rel",
+      "nama": "Tinggi rel layang Kereta Masyair",
+      "nilai": 9,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://en.wikipedia.org/wiki/Al_Mashaaer_Al_Mugaddassah_Metro_line"
+      ],
+      "nilai_lain": [],
+      "catatan": "Sumber: antara 8 dan 10 m"
+    },
+    {
+      "id": "kereta.panjang_rangkaian",
+      "nama": "Panjang rangkaian Kereta Masyair",
+      "nilai": 268,
+      "satuan": "m",
+      "status": "bersumber",
+      "sumber": [
+        "https://en.wikipedia.org/wiki/Al_Mashaaer_Al_Mugaddassah_Metro_line"
+      ],
+      "nilai_lain": [],
+      "catatan": "12 gerbong sepanjang 22,3 m. Dipakai sebagai panjang peron terkecil"
     }
   ]
 }

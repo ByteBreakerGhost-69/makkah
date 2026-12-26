@@ -19,6 +19,7 @@ BAGIAN = {
     "menara": "landmarks.menara",
     "abraj": "landmarks.abraj",
     "massa": "landmarks.massa",
+    "masyair": "landmarks.masyair",
     "pemanas": "landmarks.pemanas",
 }
 

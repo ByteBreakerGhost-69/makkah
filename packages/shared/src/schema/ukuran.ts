@@ -3,6 +3,9 @@ import { z } from 'zod'
 const https = z.url({ protocol: /^https$/ })
 const nilai = z.union([z.number().positive(), z.array(z.number().positive()).min(1)])
 
+/** Sumber yang bisa diukur ulang siapa saja. Lisensinya tercatat di data/sumber.json. */
+const DATA_TERBUKA = ['https://www.openstreetmap.org/', 'https://registry.opendata.aws/copernicus-dem/']
+
 export const skemaUkuran = z
   .strictObject({
     /** `<id glosarium>.<ukuran>`, lihat docs/glosarium.md. */
@@ -23,8 +26,8 @@ export const skemaUkuran = z
     if (u.sumber.length === 0) tolak(`status ${u.status} wajib punya sumber`)
     if (u.status === 'konflik' && u.nilai_lain.length === 0) tolak('konflik wajib menyebut nilai_lain')
     if (u.status === 'konflik' && !u.catatan) tolak('konflik wajib punya alasan di catatan')
-    if (u.status === 'data_terbuka' && !u.sumber.some((s) => s.startsWith('https://www.openstreetmap.org/'))) {
-      tolak('data_terbuka wajib menunjuk objek OpenStreetMap')
+    if (u.status === 'data_terbuka' && !u.sumber.some((s) => DATA_TERBUKA.some((d) => s.startsWith(d)))) {
+      tolak('data_terbuka wajib menunjuk objek OpenStreetMap atau Copernicus DEM')
     }
   })
 

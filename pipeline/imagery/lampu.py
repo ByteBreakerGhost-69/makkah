@@ -7,7 +7,7 @@ from rasterio import Affine
 from rasterio.features import rasterize
 from scipy.ndimage import gaussian_filter
 
-from osm.bagian import wilayah_landmark
+from osm.bagian import wilayah_haram
 from terrain import mask
 from terrain.fetch import KELUARAN
 from terrain.wilayah import SEL, SPASI_M, X0, Z0
@@ -41,7 +41,7 @@ def main() -> None:
     # Inti jalan yang tajam ditambah pendar lembut di sekelilingnya.
     pendar = np.clip(peta * 0.75 + gaussian_filter(peta, 1.6) * 0.55, 0, 1)
     # Kawasan masjid diterangi lampunya sendiri.
-    masjid = rasterize([wilayah_landmark()], (n, n), transform=transform, dtype="uint8") > 0
+    masjid = rasterize([wilayah_haram()], (n, n), transform=transform, dtype="uint8") > 0
     pendar[masjid] = 0
     abu = np.rint(pendar * 255).astype(np.uint8)
     with rasterio.open(

@@ -17,10 +17,11 @@ import { Bus } from './bus.ts'
 import { terhalangKaabah } from './dunia/kaabah.ts'
 import { Pencahayaan } from './cahaya/pencahayaan.ts'
 import { BahanLandmark } from './dunia/bahan-landmark.ts'
+import { buatBahanJalan } from './dunia/bahan-jalan.ts'
 import { buatBahanKota } from './dunia/bahan-kota.ts'
 import { buatBahanTanah, SeragamDunia } from './dunia/bahan-tanah.ts'
 import { buatDerau } from './dunia/noise.ts'
-import { Halangan } from './dunia/halangan.ts'
+import { Halangan, Rintangan } from './dunia/halangan.ts'
 import { panaskan } from './dunia/pemanas.ts'
 import { Petak, type SumberPetak } from './dunia/petak.ts'
 import { Tanah } from './dunia/tanah.ts'
@@ -45,6 +46,7 @@ interface Rilis {
   terrain: string
   kota: string
   landmark: string
+  jalan?: string
   citra2k: string
   citra4k: string
   lampu?: string
@@ -58,6 +60,10 @@ const DEKAT = 0.1
 const JAUH = 60_000
 const ANGGARAN_MS = 38
 const rad = Math.PI / 180
+/** Atap masjid dan bangunannya berada di dalam jari-jari ini. */
+const HARAM_M = 1200
+/** Turunan mendadak yang tidak dilangkahi pejalan. */
+const TURUN_M = 1
 /** Jari-jari badan pejalan. */
 const BADAN = 0.28
 
@@ -134,7 +140,8 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
   const lampuKota = rilis.lampu ? teksturKosong() : null
   const janjiLampu = lampuKota && rilis.lampu ? isiTekstur(lampuKota, opsi.dunia + rilis.lampu) : undefined
   const bahanTanah = buatBahanTanah(seragam, citra, lampuKota, derau, cahaya.lampu)
-  const bahanKota = buatBahanKota(seragam, derau, cahaya.lampu)
+  const bahanKota = buatBahanKota(seragam, lampuKota, derau, cahaya.lampu)
+  const bahanJalan = buatBahanJalan(seragam, lampuKota, derau, cahaya.lampu)
   const bahanLandmark = new BahanLandmark(seragam, cahaya.langit, derau, cahaya.lampu, cahaya.pantulLantai)
   const janjiHalangan = Halangan.muat(opsi.dunia + rilis.halangan)
   const sumber: SumberPetak[] = [
@@ -142,6 +149,7 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
     { nama: 'kota', url: opsi.dunia + rilis.kota, bahan: bahanKota, membayangi: true, berlubang: false, longgar: 1 },
     { nama: 'landmark', url: opsi.dunia + rilis.landmark, bahan: (nama) => bahanLandmark.ambil(nama), membayangi: true, berlubang: false, longgar: 1 },
   ]
+  if (rilis.jalan) sumber.push({ nama: 'jalan', url: opsi.dunia + rilis.jalan, bahan: bahanJalan, membayangi: false, berlubang: false, longgar: 1 })
   const pemanasan = panaskan(renderer, scene, kamera, sumber).catch((galat: unknown) => console.warn('pemanasan shader', galat))
 
   const petak = new Petak(sumber, kamera, kualitas)
@@ -149,6 +157,7 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
   const [halangan] = await Promise.all([janjiHalangan, pemanasan, janjiCitra, janjiLampu])
   performance.mark('makkah:hangat')
 
+  const rintangan = new Rintangan(halangan, rilis as unknown as Record<string, string>, opsi.dunia)
   const tanah = new Tanah(() => asal.origin)
   /** Marmer pelataran, Mataf, dan aula. Terrain di bawahnya sengaja lebih rendah. */
   const marmer = new Tanah(() => asal.origin, (mesh) => (mesh.material as { name: string }).name.startsWith('lantai'))
@@ -157,9 +166,21 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
     else if (nama === 'landmark') marmer.atur(isi, tampak)
   }
   const medan: Medan = {
-    // Atap masjid juga berubin, jadi saat berjalan hanya lantai setinggi kaki yang dihitung.
-    lantai: (x, z, dari) => marmer.tinggi(x, z, Math.min(dari + 0.6, 2)) ?? tanah.tinggi(x, z),
-    geser: (ax, az, bx, bz) => halangan.geser(ax, az, bx, bz, BADAN),
+    lantai(x, z, dari) {
+      // Atap masjid juga berubin, jadi di sekitar Haram hanya lantai setinggi pelataran yang dihitung.
+      const batas = Math.hypot(x, z) < HARAM_M ? Math.min(dari + 0.6, 2) : dari + 0.6
+      const [ubin, bumi] = [marmer.tinggi(x, z, batas), tanah.tinggi(x, z)]
+      return ubin !== undefined && bumi !== undefined ? Math.max(ubin, bumi) : (ubin ?? bumi)
+    },
+    geser(ax, az, bx, bz, kaki) {
+      const p = rintangan.geser(ax, az, bx, bz, BADAN)
+      const curam = (x: number, z: number) => kaki - (medan.lantai(x, z, kaki) ?? kaki) > TURUN_M
+      if (!curam(p.x, p.z)) return p
+      // Tepi dek atau tebing: menyusuri sisinya, tidak jatuh.
+      if (!curam(p.x, az)) return { x: p.x, z: az }
+      if (!curam(ax, p.z)) return { x: ax, z: p.z }
+      return { x: ax, z: az }
+    },
   }
   const kendali = new Kendali(medan, opsi.pose)
   kendali.kurangiGerak = opsi.kurangiGerak ?? false
@@ -226,7 +247,7 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
     cahaya.setKualitas(kualitas)
     petak.setKualitas(kualitas)
     // Lampu berganti simpul bayangan, jadi shader yang memakainya harus dibangun ulang.
-    for (const b of [bahanTanah, bahanKota, ...bahanLandmark.semua]) b.needsUpdate = true
+    for (const b of [bahanTanah, bahanKota, bahanJalan, ...bahanLandmark.semua]) b.needsUpdate = true
     terapkanUkuran()
     bus.kirim({ jenis: 'kualitas', tingkat, otomatis })
   }
@@ -253,6 +274,7 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
     kameraLalu = sekarang
     kameraKotor = false
     const p = kendali.pose
+    if (p.mode === 'jalan') rintangan.dekati(p.x, p.z)
     const keKaabah = putar((Math.atan2(-p.x, p.z) * 180) / Math.PI)
     bus.kirim({
       jenis: 'kamera',
@@ -326,7 +348,7 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
     for (let j = 0.8; j < 160; j += j < 12 ? 0.2 : 0.5) {
       const [tx, ty, tz] = [p.x + titikA.x * j, p.y + titikA.y * j, p.z + titikA.z * j]
       const lantai = medan.lantai(tx, tz, kaki)
-      const terhalang = halangan.terisi(tx, tz) && ty < kaki + 2.4
+      const terhalang = rintangan.terisi(tx, tz) && ty < kaki + 2.4
       if (!terhalang && (lantai === undefined || ty > lantai)) continue
       const k = Math.max(0, j - (terhalang ? 0.6 : 0))
       kendali.jalanKe(p.x + titikA.x * k, p.z + titikA.z * k)
@@ -424,6 +446,7 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
       cahaya.dispose()
       bahanTanah.dispose()
       bahanKota.dispose()
+      bahanJalan.dispose()
       bahanLandmark.dispose()
       ;(citra.image as ImageBitmap).close()
       citra.dispose()

@@ -6,6 +6,7 @@ Hasilnya data/osm-haram.json, ikut git karena OSM berubah setiap hari. Pakai: py
 import json
 import urllib.parse
 import urllib.request
+from pathlib import Path
 
 from fetch import AKAR
 
@@ -28,7 +29,7 @@ SERVER = (
 TAG = (
     "name", "name:en", "building", "building:part", "height", "min_height", "building:colour",
     "building:material", "building:levels", "roof:shape", "roof:height", "roof:colour",
-    "roof:orientation", "level", "layer", "highway", "indoor", "entrance", "ref",
+    "roof:orientation", "level", "layer", "bridge", "natural", "railway", "landuse", "highway", "indoor", "entrance", "ref",
 )  # fmt: skip
 
 
@@ -54,21 +55,24 @@ def cincin(anggota: list[list]) -> list[list]:
     return hasil
 
 
-def main() -> None:
+def ambil(kueri: str) -> dict:
+    """Menjalankan kueri Overpass di server pertama yang menjawab."""
     for alamat in SERVER:
         try:
             permintaan = urllib.request.Request(
                 alamat,
-                urllib.parse.urlencode({"data": KUERI}).encode(),
+                urllib.parse.urlencode({"data": kueri}).encode(),
                 {"User-Agent": "makkah-pipeline"},
             )
-            with urllib.request.urlopen(permintaan, timeout=90) as f:
-                data = json.load(f)
-            break
+            with urllib.request.urlopen(permintaan, timeout=100) as f:
+                return json.load(f)
         except OSError as galat:
             print(alamat, galat)
-    else:
-        raise SystemExit("semua server Overpass gagal")
+    raise SystemExit("semua server Overpass gagal")
+
+
+def simpan(data: dict, tujuan: Path, garis: tuple[str, ...] = ("highway",)) -> None:
+    """Menulis unsur dengan satu baris per unsur. Way bertag di `garis` tidak dianggap luasan."""
 
     def titik(g):
         return [[round(p["lon"], 7), round(p["lat"], 7)] for p in g if p]
@@ -80,9 +84,10 @@ def main() -> None:
         if e["type"] == "node":
             butir["titik"] = titik([e])[0]
         elif e["type"] == "way":
-            butir["garis" if "highway" in tag else "luar"] = (
-                titik(e["geometry"]) if "highway" in tag else [titik(e["geometry"])]
-            )
+            if any(g in tag for g in garis):
+                butir["garis"] = titik(e["geometry"])
+            else:
+                butir["luar"] = [titik(e["geometry"])]
         else:
             for peran, kunci in (("outer", "luar"), ("inner", "dalam")):
                 butir[kunci] = cincin(
@@ -101,9 +106,9 @@ def main() -> None:
     }
     teks = json.dumps(kepala)[:-1] + ',\n"unsur": [\n' + baris + "\n]}\n"
     json.loads(teks)
-    TUJUAN.write_text(teks, encoding="utf-8", newline="\n")
-    print(len(hasil), "unsur,", TUJUAN.stat().st_size, "byte")
+    tujuan.write_text(teks, encoding="utf-8", newline="\n")
+    print(len(hasil), "unsur,", tujuan.stat().st_size, "byte")
 
 
 if __name__ == "__main__":
-    main()
+    simpan(ambil(KUERI), TUJUAN)

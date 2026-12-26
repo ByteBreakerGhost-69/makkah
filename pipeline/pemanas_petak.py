@@ -25,6 +25,17 @@ def main() -> None:
         {"name": "kota"},
     )
     (KELUARAN / "kota" / "pemanas.glb").write_bytes(data)
+    data = tiles_glb.tulis(
+        {
+            "POSITION": posisi,
+            "TEXCOORD_0": np.array([[0, 0], [900, 0], [0, 900]], "<u2"),
+            "COLOR_0": np.array([[60, 0, 90, 255]] * 3, np.uint8),
+        },
+        np.array([[0, 1, 2]]),
+        [0, 0, 0],
+        {"name": "jalan"},
+    )
+    (KELUARAN / "jalan" / "pemanas.glb").write_bytes(data)
 
 
 if __name__ == "__main__":

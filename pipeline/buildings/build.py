@@ -16,6 +16,7 @@ from scipy.ndimage import map_coordinates
 
 import tiles_glb
 from buildings import clean, extrude, height
+from buildings import tenda as perkemahan
 from fetch import AKAR
 from osm.bagian import wilayah_landmark
 from terrain import mask
@@ -36,6 +37,8 @@ KREM = np.array(
     np.float64,
 )  # fmt: skip
 TINGKAT_MIN = 2
+DINDING_TENDA_M = 3.0
+"""Tinggi tepi atap tenda. Tidak bersumber: tingkat C."""
 
 
 def benih_dari_id(id_: list[str]) -> np.ndarray:
@@ -110,6 +113,18 @@ def susun() -> tuple[extrude.Gedung, dict]:
     tapak, x, z = tapak[pilih], x[pilih], z[pilih]
     baris = [b for b, p in zip(baris, pilih, strict=True) if p]
 
+    gedung = shapely.STRtree(tapak)
+    arafah = perkemahan.deret(warna, landmark, cuplik)
+    arafah = [t for t in arafah if len(gedung.query(t, "intersects")) == 0]
+    baris += [
+        (f"arafah-{i}", "tenda", None, None, None, False, "citra") for i in range(len(arafah))
+    ]
+    tapak = np.concatenate(
+        [tapak, np.array([shapely.geometry.polygon.orient(t, 1) for t in arafah])]
+    )
+    pusat = shapely.point_on_surface(tapak)
+    x, z = shapely.get_x(pusat), shapely.get_y(pusat)
+
     benih = benih_dari_id([b[0] for b in baris])
     luas = shapely.area(tapak)
     asli, tanah = baca(KELUARAN / "dem_asli.tif"), baca(KELUARAN / "dem_koreksi.tif")
@@ -122,7 +137,8 @@ def susun() -> tuple[extrude.Gedung, dict]:
 
     mina = mask.ke_dunia(np.array([p for p, n in _fokus_bernama() if n == "mina"]))[0].buffer(150)
     tenda = shapely.contains(mina, shapely.points(x, z)) & (sumber == 2) & (luas < 1200)
-    tinggi[tenda] = 4.6
+    tenda |= np.array([b[1] == "tenda" for b in baris])
+    tinggi[tenda] = DINDING_TENDA_M
     kelas = [b[1] for b in baris]
     polos = (
         tenda | np.isin([k or "" for k in kelas], ["roof", "hangar", "industrial"]) | (luas > 9000)
@@ -157,6 +173,7 @@ def susun() -> tuple[extrude.Gedung, dict]:
         atap,
         np.column_stack([np.clip(dinding, 0, 255), alfa]).astype(np.uint8),
         np.rint(srgb(atap_warna) * 255).astype(np.uint8),
+        tenda,
     )
     return g, jumlah | {
         "bangunan": len(tapak),
@@ -164,6 +181,7 @@ def susun() -> tuple[extrude.Gedung, dict]:
             n: int((sumber == i).sum()) for i, n in enumerate(("data", "lantai", "taksiran"))
         },
         "tenda": int(tenda.sum()),
+        "tenda_arafah": len(arafah),
         "_": {"x": x, "z": z, "tinggi": tinggi, "luas": luas, "rendah": rendah, "sumber": sumber},
     }
 

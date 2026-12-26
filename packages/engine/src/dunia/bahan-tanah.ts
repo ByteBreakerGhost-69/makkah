@@ -1,15 +1,12 @@
 import { type Texture, Vector2 } from 'three'
 import {
-  abs,
   cameraPosition,
+  cameraViewMatrix,
   clamp,
-  dFdx,
-  dFdy,
-  dot,
   Fn,
   length,
-  max,
   mix,
+  normalize,
   normalWorldGeometry,
   positionWorld,
   smoothstep,
@@ -34,10 +31,13 @@ export class SeragamDunia {
   readonly xz = positionWorld.xz.add(this.asal)
 }
 
+/** Koordinat 0 sampai 1 di peta seluruh wilayah: citra dan cahaya jalan. */
+export const uvKota = (s: SeragamDunia) => s.xz.sub(vec2(X0, Z0)).div(SISI)
+
 export function buatBahanTanah(s: SeragamDunia, citra: Texture, lampuKota: Texture | null, derau: Texture, lampu: Node<'float'>) {
   const bahan = new MeshStandardNodeMaterial({ roughness: 1, metalness: 0 })
   bahan.name = 'tanah'
-  const uv = s.xz.sub(vec2(X0, Z0)).div(SISI)
+  const uv = uvKota(s)
   const jarak = length(positionWorld.sub(cameraPosition)).toVar('jarakTanah')
   // Derau dibaca di koordinat lokal modulo 256 m supaya presisinya tetap bagus jauh dari Ka'bah.
   const p = s.xz.mod(1024)
@@ -61,23 +61,23 @@ export function buatBahanTanah(s: SeragamDunia, citra: Texture, lampuKota: Textu
   })()
 
   bahan.normalNode = Fn(() => {
-    // Tonjolan dari turunan layar; hanya di dekat kamera, supaya tidak berkerlip di kejauhan.
-    const kuat = smoothstep(160, 8, jarak).mul(smoothstep(0.96, 0.7, normalWorldGeometry.y).mul(0.9).add(0.12))
-    const h = texture(derau, p.div(11)).g.mul(0.9).add(texture(derau, p.div(3)).b.mul(0.28)).mul(kuat)
-    const [px, py] = [dFdx(positionWorld), dFdy(positionWorld)]
-    const n = normalWorldGeometry
-    const [r1, r2] = [py.cross(n), n.cross(px)]
-    const det = dot(px, r1)
-    const gradien = det.sign().mul(dFdx(h).mul(r1).add(dFdy(h).mul(r2)))
-    return max(abs(det), 1e-9).mul(n).sub(gradien).normalize().transformDirection(cameraViewMatrixNode)
+    // Tonjolan kecil dari selisih derau di tiga titik. Turunan layar (dFdx) membuat bintik 2 x 2 piksel.
+    const kuat = smoothstep(120, 6, jarak).mul(smoothstep(0.96, 0.7, normalWorldGeometry.y).mul(0.42).add(0.09))
+    const tinggi = (q: Node<'vec2'>) => {
+      const d = texture(derau, q)
+      return d.g.mul(0.9).add(d.b.mul(0.35))
+    }
+    const LANGKAH = 0.011
+    const q = p.div(9)
+    const h = tinggi(q)
+    const miring = vec2(tinggi(q.add(vec2(LANGKAH, 0))).sub(h), tinggi(q.add(vec2(0, LANGKAH))).sub(h)).div(LANGKAH * 9).mul(kuat)
+    return normalize(normalWorldGeometry.sub(vec3(miring.x, 0, miring.y))).transformDirection(cameraViewMatrix)
   })()
 
   if (lampuKota) {
     // Pantulan lampu jalan di aspal dan dinding gang pada malam hari.
     const pendar = texture(lampuKota, uv).r
-    bahan.emissiveNode = vec3(1, 0.66, 0.34).mul(pendar.mul(pendar)).mul(0.2).mul(lampu)
+    bahan.emissiveNode = vec3(1, 0.66, 0.34).mul(pendar.mul(pendar)).mul(0.2).mul(lampu).mul(mix(0.3, 1, smoothstep(120, 1100, jarak)))
   }
   return bahan
 }
-
-import { cameraViewMatrix as cameraViewMatrixNode } from 'three/tsl'
