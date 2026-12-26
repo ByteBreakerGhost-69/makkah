@@ -1,4 +1,4 @@
-import type { TingkatKualitas } from '@makkah/engine'
+import type { Kerumunan, TingkatKualitas } from '@makkah/engine'
 import { useEffect, useRef, useState } from 'react'
 import { baca, simpan } from './ingatan.ts'
 import { pasangEngine, useDunia } from './keadaan.ts'
@@ -42,6 +42,7 @@ export function Dunia() {
         harness,
         kurangiGerak: kurangiGerak.matches || ingatan.kurangiGerak === true,
         paksaWebGL: q.has('webgl'),
+        jamaah: (q.get('jamaah') as Kerumunan | null) ?? ingatan.jamaah ?? 'lengang',
         ...(tingkat ? { tingkat } : {}),
       })
       if (batal.signal.aborted) return e.dispose()

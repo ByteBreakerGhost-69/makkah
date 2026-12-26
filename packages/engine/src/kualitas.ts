@@ -12,13 +12,15 @@ export interface Kualitas {
   readonly galatPetak: number
   readonly cacheMB: number
   readonly citra: 'citra2k' | 'citra4k'
+  /** Banyaknya jamaah saat lengang dan saat ramai. */
+  readonly jamaah: readonly [number, number]
 }
 
 export const KUALITAS: Record<TingkatKualitas, Kualitas> = {
-  rendah: { piksel: 0.8, msaa: false, kaskade: [110], petaBayangan: 1024, bloom: false, galatPetak: 24, cacheMB: 200, citra: 'citra2k' },
-  sedang: { piksel: 1.25, msaa: true, kaskade: [60, 420], petaBayangan: 1024, bloom: false, galatPetak: 16, cacheMB: 300, citra: 'citra2k' },
-  tinggi: { piksel: 1.5, msaa: true, kaskade: [55, 420], petaBayangan: 2048, bloom: false, galatPetak: 12, cacheMB: 700, citra: 'citra4k' },
-  ultra: { piksel: 2, msaa: true, kaskade: [40, 190, 1100], petaBayangan: 2048, bloom: true, galatPetak: 8, cacheMB: 1024, citra: 'citra4k' },
+  rendah: { piksel: 0.8, msaa: false, kaskade: [110], petaBayangan: 1024, bloom: false, galatPetak: 24, cacheMB: 200, citra: 'citra2k', jamaah: [150, 400] },
+  sedang: { piksel: 1.25, msaa: true, kaskade: [60, 420], petaBayangan: 1024, bloom: false, galatPetak: 16, cacheMB: 300, citra: 'citra2k', jamaah: [450, 900] },
+  tinggi: { piksel: 1.5, msaa: true, kaskade: [55, 420], petaBayangan: 2048, bloom: false, galatPetak: 12, cacheMB: 700, citra: 'citra4k', jamaah: [1100, 4000] },
+  ultra: { piksel: 2, msaa: true, kaskade: [40, 190, 1100], petaBayangan: 2048, bloom: true, galatPetak: 8, cacheMB: 1024, citra: 'citra4k', jamaah: [2600, 9000] },
 }
 
 const URUTAN: TingkatKualitas[] = ['rendah', 'sedang', 'tinggi', 'ultra']

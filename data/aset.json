@@ -33,5 +33,13 @@
     "overture-buildings",
     "overture-transportation",
     "sentinel-2"
+  ],
+  "apps/web/public/dunia/aset/jamaah-*.glb": [
+    "proyek"
+  ],
+  "apps/web/public/dunia/aset/pejal_*.bin": [
+    "osm",
+    "overture-buildings",
+    "sentinel-2"
   ]
 }

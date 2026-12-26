@@ -7,3 +7,17 @@
 {"tanggal":"2026-12-26T00:03","rute":"udara","kualitas":"sedang","ukuran":"1920x1080","renderer":"webgpu","siap_ms":8263,"p50":40.1,"p95":55.5,"maks":71.5,"segitiga":2520572,"drawCall":401,"cacheMB":21}
 {"tanggal":"2026-12-26T00:10","rute":"udara","kualitas":"tinggi","ukuran":"1920x1080","renderer":"webgpu","siap_ms":9659,"p50":10.5,"p95":52.4,"maks":69.5,"segitiga":2802110,"drawCall":410,"cacheMB":22}
 {"tanggal":"2026-12-26T00:10","rute":"mataf","kualitas":"tinggi","ukuran":"1920x1080","renderer":"webgpu","siap_ms":7912,"p50":8.9,"p95":17.5,"maks":32.3,"segitiga":1970997,"drawCall":270,"cacheMB":20}
+{"tanggal":"2026-12-26T01:30","rute":"mataf","kualitas":"tinggi","ukuran":"1920x1080","renderer":"webgpu","siap_ms":4449,"p50":18.7,"p95":65.9,"maks":114.7,"segitiga":2365983,"drawCall":341,"cacheMB":23}
+{"tanggal":"2026-12-26T01:30","rute":"mataf","kualitas":"tinggi","ukuran":"1920x1080","renderer":"webgpu","siap_ms":4372,"p50":19.8,"p95":62.6,"maks":81.5,"segitiga":2365983,"drawCall":342,"cacheMB":23}
+{"tanggal":"2026-12-26T01:30","rute":"mataf","kualitas":"tinggi","ukuran":"1920x1080","renderer":"webgpu","siap_ms":3864,"p50":8.5,"p95":27.6,"maks":50,"segitiga":2078415,"drawCall":315,"cacheMB":23}
+{"tanggal":"2026-12-26T01:30","rute":"mataf","kualitas":"tinggi","ukuran":"1920x1080","renderer":"webgpu","siap_ms":3820,"p50":23.8,"p95":64.7,"maks":80.7,"segitiga":2365983,"drawCall":342,"cacheMB":23}
+{"tanggal":"2026-12-26T01:31","rute":"mataf","kualitas":"tinggi","ukuran":"1920x1080","renderer":"webgpu","siap_ms":4163,"p50":35.6,"p95":86.2,"maks":213.7,"segitiga":3114043,"drawCall":345,"cacheMB":23}
+{"tanggal":"2026-12-26T01:32","rute":"mataf","kualitas":"tinggi","ukuran":"1920x1080","renderer":"webgpu","siap_ms":3936,"p50":38.2,"p95":94.9,"maks":183.2,"segitiga":3114043,"drawCall":346,"cacheMB":23}
+{"tanggal":"2026-12-26T01:32","rute":"mataf","kualitas":"tinggi","ukuran":"1920x1080","renderer":"webgpu","siap_ms":4693,"p50":30.9,"p95":87.8,"maks":179.6,"segitiga":2596229,"drawCall":330,"cacheMB":23}
+{"tanggal":"2026-12-26T01:32","rute":"mataf","kualitas":"tinggi","ukuran":"1920x1080","renderer":"webgpu","siap_ms":3783,"p50":8.4,"p95":27.5,"maks":69.9,"segitiga":2078415,"drawCall":316,"cacheMB":23}
+{"tanggal":"2026-12-26T01:32","rute":"mataf","kualitas":"tinggi","ukuran":"1920x1080","renderer":"webgpu","siap_ms":4056,"p50":34.6,"p95":96.6,"maks":216.7,"segitiga":3114043,"drawCall":345,"cacheMB":23}
+{"tanggal":"2026-12-26T01:33","rute":"mataf","kualitas":"tinggi","ukuran":"1920x1080","renderer":"webgpu","siap_ms":3965,"p50":22.9,"p95":83.2,"maks":176.8,"segitiga":2646601,"drawCall":353,"cacheMB":23}
+{"tanggal":"2026-12-26T01:33","rute":"mataf","kualitas":"tinggi","ukuran":"1920x1080","renderer":"webgpu","siap_ms":4378,"p50":10.8,"p95":55.2,"maks":95.1,"segitiga":2237225,"drawCall":350,"cacheMB":23}
+{"tanggal":"2026-12-26T01:34","rute":"mataf","kualitas":"tinggi","ukuran":"1920x1080","renderer":"webgpu","siap_ms":4132,"p50":8.2,"p95":13.9,"maks":17.3,"segitiga":2078415,"drawCall":316,"cacheMB":23}
+{"tanggal":"2026-12-26T01:34","rute":"mataf","kualitas":"tinggi","ukuran":"1920x1080","renderer":"webgpu","siap_ms":4220,"p50":11.6,"p95":58.8,"maks":86.5,"segitiga":2237225,"drawCall":348,"cacheMB":23}
+{"tanggal":"2026-12-26T01:35","rute":"mataf","kualitas":"tinggi","ukuran":"1920x1080","renderer":"webgpu","siap_ms":4342,"p50":14.3,"p95":68.1,"maks":136.8,"segitiga":2646601,"drawCall":353,"cacheMB":23}

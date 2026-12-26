@@ -33,7 +33,7 @@ export class Pencahayaan {
   /** Radiansi yang dipantulkan lantai marmer di sekitar Ka'bah ke bidang tegak. */
   readonly pantulLantai = uniform(new Vector3())
   readonly #matahari = new DirectionalLight()
-  readonly #sekitar = new HemisphereLight()
+  readonly sekitar = new HemisphereLight()
   #bayangan!: KaskadeBayangan
   readonly #induk: Object3D
   readonly #scene: Scene
@@ -50,7 +50,7 @@ export class Pencahayaan {
     renderer.shadowMap.enabled = true
     renderer.shadowMap.type = PCFShadowMap
     this.#matahari.castShadow = true
-    induk.add(this.#matahari, this.#matahari.target, this.#sekitar)
+    induk.add(this.#matahari, this.#matahari.target, this.sekitar)
     this.setKualitas(kualitas)
     scene.backgroundNode = this.langit.latar()
     scene.fogNode = this.langit.kabut()
@@ -104,11 +104,11 @@ export class Pencahayaan {
     const dasar = 0.02 * malam
     const [ar, ag, ab] = [lr + dasar * 0.75, lg + dasar * 0.85, lb + dasar * 1.25]
     // HemisphereLight dibagi pi di BRDF, sama seperti irradiansi biasa.
-    this.#sekitar.color.setRGB(ar, ag, ab)
-    this.#sekitar.intensity = 1
+    this.sekitar.color.setRGB(ar, ag, ab)
+    this.sekitar.intensity = 1
     // Pantulan dari tanah berwarna pasir, ikut diterangi matahari.
     const pantul = 0.3 * (Math.max(0, this.#arah.y) * KUAT * siang * 0.55)
-    this.#sekitar.groundColor.setRGB(
+    this.sekitar.groundColor.setRGB(
       0.42 * (pantul * langsung[0] + ar * 0.5),
       0.36 * (pantul * langsung[1] + ag * 0.5),
       0.29 * (pantul * langsung[2] + ab * 0.5),
@@ -143,7 +143,7 @@ export class Pencahayaan {
   dispose() {
     this.#bayangan.dispose()
     this.#matahari.dispose()
-    this.#sekitar.dispose()
+    this.sekitar.dispose()
     this.langit.dispose()
     this.#scene.backgroundNode = null
     this.#scene.fogNode = null

@@ -1,8 +1,10 @@
+import type { Kerumunan } from './jamaah/jamaah.ts'
 import type { Mode, Pose } from './kamera/pose.ts'
 import type { TingkatKualitas } from './kualitas.ts'
 
 export type { Mode, Pose } from './kamera/pose.ts'
 export type { TingkatKualitas } from './kualitas.ts'
+export type { Kerumunan } from './jamaah/jamaah.ts'
 
 /** Perintah dari UI ke engine. */
 export type PerintahEngine =
@@ -19,6 +21,7 @@ export type PerintahEngine =
   /** Joystick atau tombol layar. -1 sampai 1. */
   | { jenis: 'gerak'; maju: number; samping: number }
   | { jenis: 'jalanKe'; x: number; z: number }
+  | { jenis: 'jamaah'; ramai: Kerumunan }
   /** Hanya berlaku di harness: melepas perangkat GPU untuk menguji pemulihan. */
   | { jenis: 'ujiHilang' }
 
@@ -49,6 +52,7 @@ export interface Statistik {
   readonly geometri: number
   readonly tekstur: number
   readonly petakTertunda: number
+  readonly jamaah: number
   readonly cacheMB: number
   readonly tingkat: TingkatKualitas
   readonly msFrame: number

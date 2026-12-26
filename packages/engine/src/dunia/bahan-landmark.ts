@@ -1,8 +1,9 @@
-import { type Texture, Vector3 } from 'three'
+import { type HemisphereLight, type Texture, Vector3 } from 'three'
 import {
   abs,
   atan,
   cameraPosition,
+  cameraViewMatrix,
   clamp,
   cos,
   dot,
@@ -12,6 +13,7 @@ import {
   Fn,
   fract,
   length,
+  lights,
   max,
   min,
   mix,
@@ -51,6 +53,9 @@ export class BahanLandmark {
   /** Jam Makkah dalam pecahan hari, untuk jarum menara jam. */
   readonly jam = uniform(0)
 
+  /** Mengalikan albedo dengan lampu sorot malam dan pantulan lantai di siang hari. */
+  readonly terangi: (albedo: Node<'vec3'>) => Node<'vec3'>
+
   constructor(s: SeragamDunia, langit: Langit, derau: Texture, lampu: Node<'float'>, pantulLantai: Node<'vec3'>) {
     const arahPandang = normalize(positionWorld.sub(cameraPosition))
     const pantul = reflect(arahPandang, normalWorld)
@@ -79,6 +84,7 @@ export class BahanLandmark {
     // Siang hari lantai marmer memantulkan matahari ke dinding, langit-langit, dan sisi yang teduh.
     const balik = clamp(float(0.62).sub(normalWorldGeometry.y.mul(0.5)), 0, 1).mul(smoothstep(520, 140, jauh)).mul(smoothstep(70, 4, positionWorld.y))
     const terangi = (albedo: Node<'vec3'>) => albedo.mul(vec3(1, 0.965, 0.9).mul(sorot).add(pantulLantai.mul(balik)))
+    this.terangi = terangi
 
     const buat = (nama: string, albedo: Node<'vec3'>, kasar: number | Node<'float'>, opsi: { logam?: number; pijar?: Node<'vec3'> } = {}) => {
       const m = new MeshStandardNodeMaterial({ metalness: opsi.logam ?? 0 })
@@ -398,6 +404,22 @@ export class BahanLandmark {
     const b = this.#peta.get(nama.replace(/\.\d+$/, ''))
     if (!b) throw new Error(`bahan "${nama}" tidak dikenal engine`)
     return b
+  }
+
+  /**
+   * Lantai Mataf tanpa sinar matahari langsung. Siluet orang yang digambar dengan bahan ini tepat di
+   * atas lantai terlihat sama dengan bayangan sungguhan, dan tidak terlihat di tempat yang sudah teduh.
+   */
+  lantaiTeduh(sekitar: HemisphereLight): MeshStandardNodeMaterial {
+    const asli = this.ambil('lantai-mataf')
+    const m = new MeshStandardNodeMaterial({ metalness: 0 })
+    m.name = 'lantai-teduh'
+    m.colorNode = asli.colorNode
+    m.roughnessNode = asli.roughnessNode
+    m.emissiveNode = asli.emissiveNode
+    m.normalNode = vec3(0, 1, 0).transformDirection(cameraViewMatrix)
+    m.lightsNode = lights([sekitar])
+    return m
   }
 
   get semua() {

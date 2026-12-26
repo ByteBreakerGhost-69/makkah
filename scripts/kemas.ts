@@ -3,7 +3,7 @@
 //   node scripts/kemas.ts kota       satu tileset
 // Nama folder adalah hash isinya, jadi boleh di-cache selamanya. dunia/rilis.json menunjuk versi terkini.
 import { createHash } from 'node:crypto'
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { NodeIO } from '@gltf-transform/core'
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
@@ -68,15 +68,16 @@ async function kemasTileset(nama: string) {
   return `${nama}/${versi}/tileset.json`
 }
 
-function kemasBerkas(nama: string) {
-  const isi = readFileSync(join(SUMBER, 'aset', nama))
+async function kemasBerkas(nama: string) {
+  const mentah = readFileSync(join(SUMBER, 'aset', nama))
+  const isi = nama.endsWith('.glb') ? await kompres(mentah, 14) : mentah
   const versi = createHash('sha256').update(isi).digest('hex').slice(0, 12)
   const [batang, akhiran] = nama.split('.') as [string, string]
   for (const lama of readdirSync(join(TUJUAN, 'aset'))) {
     if (lama.startsWith(`${batang}-`)) rmSync(join(TUJUAN, 'aset', lama))
   }
   const tujuan = `aset/${batang}-${versi}.${akhiran}`
-  cpSync(join(SUMBER, 'aset', nama), join(TUJUAN, tujuan))
+  writeFileSync(join(TUJUAN, tujuan), isi)
   return tujuan
 }
 
@@ -90,7 +91,7 @@ if (import.meta.main) {
     if (existsSync(join(SUMBER, nama, 'tileset.json'))) rilis[nama] = await kemasTileset(nama)
   }
   if (existsSync(join(SUMBER, 'aset')) && (pilihan.length === 0 || pilihan.includes('aset'))) {
-    for (const nama of readdirSync(join(SUMBER, 'aset'))) rilis[nama.split('.')[0]!] = kemasBerkas(nama)
+    for (const nama of readdirSync(join(SUMBER, 'aset'))) rilis[nama.split('.')[0]!] = await kemasBerkas(nama)
   }
   writeFileSync(berkasRilis, `${JSON.stringify(rilis, null, 2)}\n`)
 }

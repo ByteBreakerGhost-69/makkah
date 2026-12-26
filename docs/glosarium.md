@@ -30,6 +30,7 @@ Aturan ID:
 | `wadi_muhassir` | Lembah Muhassir | وادي محسر | Wadi Muhassir | muhasir | Lembah peralihan antara Muzdalifah dan Mina |
 | `arafah` | Arafah | عرفة | Arafat | Arafat, Arofah | Padang tempat wukuf |
 | `jabal_rahmah` | Jabal ar-Rahmah | جبل الرحمة | Mount of Mercy | jabal rahmah | Bukit granit di Arafah dengan tugu di puncaknya |
+| `kereta` | Kereta Masyair | قطار المشاعر | Mashaer Metro | kereta masyair, metro mashaer | Rel layang yang menghubungkan Arafah, Muzdalifah, dan Mina pada musim haji |
 | `namirah` | Masjid Namirah | مسجد نمرة | Namirah Mosque | namira | Masjid besar di Arafah |
 
 ## Ka'bah

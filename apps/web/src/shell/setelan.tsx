@@ -1,4 +1,4 @@
-import type { TingkatKualitas } from '@makkah/engine'
+import type { Kerumunan, TingkatKualitas } from '@makkah/engine'
 import { useState } from 'react'
 import { baca, simpan } from '../dunia/ingatan.ts'
 import { ambilEngine, aturKualitas, useDunia } from '../dunia/keadaan.ts'
@@ -12,11 +12,18 @@ const KUALITAS: [TingkatKualitas | 'otomatis', string, string][] = [
   ['ultra', 'Tertinggi', 'Untuk kartu grafis khusus'],
 ]
 
+const JAMAAH: [Kerumunan, string][] = [
+  ['kosong', 'Kosong'],
+  ['lengang', 'Lengang'],
+  ['ramai', 'Ramai'],
+]
+
 export function PanelSetelan() {
   const kualitas = useDunia((s) => s.kualitas)
   const otomatis = useDunia((s) => s.kualitasOtomatis)
   const [hemat, setHemat] = useState(() => baca().kurangiGerak ?? window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [debu, setDebu] = useState(0.2)
+  const [ramai, setRamai] = useState<Kerumunan>(() => baca().jamaah ?? 'lengang')
   const terpilih = otomatis ? 'otomatis' : kualitas
 
   return (
@@ -40,6 +47,26 @@ export function PanelSetelan() {
             </span>
           </label>
         ))}
+      </fieldset>
+      <fieldset>
+        <legend>Jamaah di Mataf</legend>
+        <div className="sebaris">
+          {JAMAAH.map(([nilai, nama]) => (
+            <label key={nilai} className="pilihan">
+              <input
+                type="radio"
+                name="jamaah"
+                checked={ramai === nilai}
+                onChange={() => {
+                  setRamai(nilai)
+                  simpan({ jamaah: nilai })
+                  ambilEngine()?.perintah({ jenis: 'jamaah', ramai: nilai })
+                }}
+              />
+              <span>{nama}</span>
+            </label>
+          ))}
+        </div>
       </fieldset>
       <fieldset>
         <legend>Gerak</legend>

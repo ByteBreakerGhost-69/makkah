@@ -1,6 +1,6 @@
 // Membuka dunia di browser sungguhan dan menyimpan tangkapan layar.
 //   node scripts/lihat.ts <folder keluaran> nama='x,y,z,arah,sudut,mode[;waktu]' ...
-//   Pilihan lingkungan: PW_CHANNEL, KUALITAS, UKURAN=390x844, WEBGL=1, UI=1 supaya antarmuka ikut terpotret
+//   Pilihan lingkungan: PW_CHANNEL, KUALITAS, UKURAN=390x844, WEBGL=1, JAMAAH=kosong|lengang|ramai, UI=1 supaya antarmuka ikut terpotret
 import { mkdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { chromium } from '@playwright/test'
@@ -32,6 +32,7 @@ try {
   })
   const q = new URLSearchParams({ harness: '1', kualitas: process.env.KUALITAS ?? 'tinggi', waktu: daftar[0]!.waktu })
   if (process.env.WEBGL) q.set('webgl', '1')
+  if (process.env.JAMAAH) q.set('jamaah', process.env.JAMAAH)
   await page.goto(`${alamat}?${q}#${keUrl(daftar[0]!.pose)}`)
   if (!process.env.UI) await page.addStyleTag({ content: 'main, .muat, .kredit { display: none !important }' })
   for (const d of daftar) {

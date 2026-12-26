@@ -1,4 +1,4 @@
-import type { TingkatKualitas } from '@makkah/engine'
+import type { Kerumunan, TingkatKualitas } from '@makkah/engine'
 
 /** Hanya tersimpan di perangkat pengguna, tidak pernah dikirim. */
 interface Ingatan {
@@ -6,6 +6,7 @@ interface Ingatan {
   pernahDatang?: boolean
   kualitas?: TingkatKualitas | null
   kurangiGerak?: boolean
+  jamaah?: Kerumunan
 }
 
 const KUNCI = 'makkah'

@@ -11,7 +11,7 @@ import {
   Vector3,
 } from 'three'
 import { WebGPURenderer } from 'three/webgpu'
-import { FloatingOrigin, jamMakkah, worldPosition } from '@makkah/geo'
+import { FloatingOrigin, jamMakkah, waktuSalat, worldPosition } from '@makkah/geo'
 import type { EngineBridge, EventEngine, PerintahEngine, Statistik } from './bridge.ts'
 import { Bus } from './bus.ts'
 import { terhalangKaabah } from './dunia/kaabah.ts'
@@ -27,6 +27,7 @@ import { Petak, type SumberPetak } from './dunia/petak.ts'
 import { Tanah } from './dunia/tanah.ts'
 import { Kendali, type Medan } from './kamera/kendali.ts'
 import { keUrl, type Pose, putar, selisihArah, TINGGI_MATA } from './kamera/pose.ts'
+import { Jamaah, type Kerumunan } from './jamaah/jamaah.ts'
 import { KUALITAS, lebihRendah, PenjagaFrame, type TingkatKualitas } from './kualitas.ts'
 import { PendengarMasukan } from './masukan.ts'
 
@@ -40,6 +41,7 @@ export interface OpsiEngine {
   /** Waktu beku, tanpa penurunan kualitas, dan tanpa gerak sendiri, untuk tangkapan layar yang berulang. */
   readonly harness?: boolean
   readonly paksaWebGL?: boolean
+  readonly jamaah?: Kerumunan
 }
 
 interface Rilis {
@@ -47,6 +49,7 @@ interface Rilis {
   kota: string
   landmark: string
   jalan?: string
+  jamaah?: string
   citra2k: string
   citra4k: string
   lampu?: string
@@ -91,6 +94,15 @@ async function isiTekstur(t: Texture, url: string) {
   ;(t.image as ImageBitmap).close()
   t.image = gambar
   t.needsUpdate = true
+}
+
+/** Saf mulai dirapikan sepuluh menit setelah masuk waktu dan salat berlangsung kira-kira dua belas menit. */
+function saatSaf(waktu: Date): boolean {
+  const w = waktuSalat(waktu)
+  return (['subuh', 'zuhur', 'asar', 'magrib', 'isya'] as const).some((n) => {
+    const menit = (waktu.getTime() - w[n].getTime()) / 60_000
+    return menit >= 10 && menit < 22
+  })
 }
 
 /** Melempar galat bila perangkat tidak punya WebGPU maupun WebGL 2. */
@@ -154,6 +166,8 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
 
   const petak = new Petak(sumber, kamera, kualitas)
   dunia.add(petak.grup)
+  const jamaah = new Jamaah(bahanLandmark, cahaya.sekitar)
+  dunia.add(jamaah.grup)
   const [halangan] = await Promise.all([janjiHalangan, pemanasan, janjiCitra, janjiLampu])
   performance.mark('makkah:hangat')
 
@@ -199,6 +213,9 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
   let kameraLalu = 0
   let kameraKotor = true
   let diam = 0
+  let kerumunan: Kerumunan = opsi.jamaah ?? 'lengang'
+  let sedangSaf = false
+  let jamaahKotor = true
   const penjaga = new PenjagaFrame(ANGGARAN_MS)
   const minta = () => {
     kotor = true
@@ -248,6 +265,7 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
     petak.setKualitas(kualitas)
     // Lampu berganti simpul bayangan, jadi shader yang memakainya harus dibangun ulang.
     for (const b of [bahanTanah, bahanKota, bahanJalan, ...bahanLandmark.semua]) b.needsUpdate = true
+    jamaahKotor = true
     terapkanUkuran()
     bus.kirim({ jenis: 'kualitas', tingkat, otomatis })
   }
@@ -282,6 +300,20 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
     })
   }
 
+  /** Tawaf berhenti selama salat berjamaah; di luar itu Mataf terus bergerak. */
+  function perbaruiJamaah(sekarang: number): boolean {
+    if (!jamaah.siap) return false
+    if (jamaahKotor) {
+      jamaahKotor = false
+      jamaah.atur(kerumunan === 'kosong' ? 0 : kualitas.jamaah[kerumunan === 'ramai' || sedangSaf ? 1 : 0], sedangSaf)
+      minta()
+    }
+    const tegak = Math.tan((kamera.fov * rad) / 2)
+    const cosTepi = 1 / Math.hypot(1, tegak * 1.15, tegak * kamera.aspect * 1.08)
+    const beku = opsi.harness === true || kendali.kurangiGerak
+    return jamaah.perbarui(beku ? 0 : sekarang / 1000, kendali.pose, pandang, cosTepi, cahaya.arahUtama, cahaya.tinggiMatahari > 1.5) && !beku
+  }
+
   function perbaruiWaktu(sekarang: number) {
     if (waktuHidup) waktuDunia += sekarang - jamLalu
     jamLalu = sekarang
@@ -289,6 +321,11 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
     if (Math.abs(waktuDunia - langitLalu) < 15_000) return
     langitLalu = waktuDunia
     const waktu = new Date(waktuDunia)
+    const saf = saatSaf(waktu)
+    if (saf !== sedangSaf) {
+      sedangSaf = saf
+      jamaahKotor = true
+    }
     cahaya.setWaktu(waktu)
     bahanLandmark.jam.value = jamMakkah(waktu) / 24
     renderer.toneMappingExposure = cahaya.eksposur
@@ -297,6 +334,7 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
   }
 
   let lalu = performance.now()
+  let gambarLalu = 0
   function putaran(sekarang: number) {
     if (hilang) return
     const selang = sekarang - lalu
@@ -313,9 +351,12 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
     const tertunda = petak.tertunda
     if (!siap) bus.kirim({ jenis: 'kemajuan', byte: petak.byteCache, petakTertunda: tertunda })
 
+    const hidup = perbaruiJamaah(sekarang)
     // Setelah semua berhenti, beberapa frame terakhir tetap digambar supaya bayangan dan petak rapi.
     diam = bergerak || kotor ? 0 : diam + 1
-    if (diam > 3) return
+    // Bila hanya jamaah yang bergerak, 30 frame per detik sudah halus dan jauh lebih hemat baterai.
+    if (diam > 3 && !(hidup && sekarang - gambarLalu > 30)) return
+    gambarLalu = sekarang
     kotor = false
     if (cahaya.perbaruiBayangan(kamera.position, pandang, kendali.pose.mode === 'jalan' ? 1.6 : kendali.tinggiDiAtasTanah, diam > 0 || !siap)) diam = 0
     renderer.render(scene, kamera)
@@ -336,6 +377,18 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
     }
   }
   renderer.setAnimationLoop(putaran)
+
+  // Bukan bagian dari muatan awal: Mataf sudah bisa dilihat sebelum jamaahnya datang.
+  let jamaahDimuat = rilis.jamaah === undefined
+  if (rilis.jamaah) {
+    jamaah
+      .muat(opsi.dunia + rilis.jamaah)
+      .catch((galat: unknown) => console.warn('jamaah', galat))
+      .finally(() => {
+        jamaahDimuat = true
+        minta()
+      })
+  }
 
   masukan.onSentuh = minta
   masukan.onKetuk = (x, y) => {
@@ -401,6 +454,10 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
       case 'gerak':
         masukan.layar = { maju: p.maju, samping: p.samping }
         break
+      case 'jamaah':
+        kerumunan = p.ramai
+        jamaahKotor = true
+        break
       case 'jalanKe':
         kendali.jalanKe(p.x, p.z)
         break
@@ -431,7 +488,8 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
         segitiga: r.triangles,
         geometri: renderer.info.memory.geometries,
         tekstur: renderer.info.memory.textures,
-        petakTertunda: petak.tertunda,
+        petakTertunda: petak.tertunda + (jamaahDimuat ? 0 : 1),
+        jamaah: jamaah.jumlah,
         cacheMB: petak.byteCache / 1e6,
         tingkat,
         msFrame,
@@ -443,6 +501,7 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
       pengamat.disconnect()
       masukan.dispose()
       petak.dispose()
+      jamaah.dispose()
       cahaya.dispose()
       bahanTanah.dispose()
       bahanKota.dispose()

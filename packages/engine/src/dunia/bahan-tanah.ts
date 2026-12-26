@@ -34,6 +34,11 @@ export class SeragamDunia {
 /** Koordinat 0 sampai 1 di peta seluruh wilayah: citra dan cahaya jalan. */
 export const uvKota = (s: SeragamDunia) => s.xz.sub(vec2(X0, Z0)).div(SISI)
 
+const tinggiBintik = (derau: Texture, q: Node<'vec2'>) => {
+  const d = texture(derau, q)
+  return d.g.mul(0.9).add(d.b.mul(0.35))
+}
+
 export function buatBahanTanah(s: SeragamDunia, citra: Texture, lampuKota: Texture | null, derau: Texture, lampu: Node<'float'>) {
   const bahan = new MeshStandardNodeMaterial({ roughness: 1, metalness: 0 })
   bahan.name = 'tanah'
@@ -63,14 +68,10 @@ export function buatBahanTanah(s: SeragamDunia, citra: Texture, lampuKota: Textu
   bahan.normalNode = Fn(() => {
     // Tonjolan kecil dari selisih derau di tiga titik. Turunan layar (dFdx) membuat bintik 2 x 2 piksel.
     const kuat = smoothstep(120, 6, jarak).mul(smoothstep(0.96, 0.7, normalWorldGeometry.y).mul(0.42).add(0.09))
-    const tinggi = (q: Node<'vec2'>) => {
-      const d = texture(derau, q)
-      return d.g.mul(0.9).add(d.b.mul(0.35))
-    }
     const LANGKAH = 0.011
     const q = p.div(9)
-    const h = tinggi(q)
-    const miring = vec2(tinggi(q.add(vec2(LANGKAH, 0))).sub(h), tinggi(q.add(vec2(0, LANGKAH))).sub(h)).div(LANGKAH * 9).mul(kuat)
+    const h = tinggiBintik(derau, q)
+    const miring = vec2(tinggiBintik(derau, q.add(vec2(LANGKAH, 0))).sub(h), tinggiBintik(derau, q.add(vec2(0, LANGKAH))).sub(h)).div(LANGKAH * 9).mul(kuat)
     return normalize(normalWorldGeometry.sub(vec3(miring.x, 0, miring.y))).transformDirection(cameraViewMatrix)
   })()
 

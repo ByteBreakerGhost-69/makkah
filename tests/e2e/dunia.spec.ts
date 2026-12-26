@@ -152,6 +152,8 @@ test.describe('aksesibilitas WCAG 2.2 AA (AC-39.5)', () => {
 
   test('dunia dan semua panelnya', async ({ page }) => {
     await masuk(page)
+    // Layar muat memudar dulu; warnanya di tengah jalan bukan warna akhirnya.
+    await expect(page.locator('.muat')).toHaveCount(0)
     await periksa(page)
     for (const nama of ['Tempat', /Waktu di Makkah/, 'Setelan']) {
       await page.getByRole('button', { name: nama, exact: typeof nama === 'string' }).click()

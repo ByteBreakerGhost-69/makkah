@@ -1,4 +1,4 @@
-import { type BufferGeometry, type Mesh, type Object3D, Vector3 } from 'three'
+import { Box3, type BufferGeometry, type Mesh, type Object3D, Vector3 } from 'three'
 import type { WorldPosition } from '@makkah/geo'
 
 const SEL = 48
@@ -109,9 +109,15 @@ export class KisiTinggi {
   }
 }
 
-/** Tinggi tanah dari petak yang sedang tampil. Kisi tiap petak baru dibuat saat pertama kali ditanya. */
+interface Calon {
+  readonly mesh: Mesh
+  readonly kotak: Box3
+  kisi?: KisiTinggi
+}
+
+/** Tinggi tanah dari petak yang sedang tampil. Kisi sebuah mesh baru dibuat saat ada yang menanyakan titik di dalamnya. */
 export class Tanah {
-  readonly #tampak = new Map<Object3D, KisiTinggi[] | undefined>()
+  readonly #tampak = new Map<Object3D, Calon[] | undefined>()
   readonly #asal: () => WorldPosition
   readonly #pilih: (mesh: Mesh) => boolean
 
@@ -127,18 +133,28 @@ export class Tanah {
 
   tinggi(x: number, z: number, batas = Infinity): number | undefined {
     let hasil: number | undefined
+    const asal = this.#asal()
     for (const [petak, ada] of this.#tampak) {
-      let kisi = ada
-      if (!kisi) {
-        kisi = []
+      let calon = ada
+      if (!calon) {
+        calon = []
         petak.updateWorldMatrix(true, true)
         petak.traverse((o) => {
-          if ((o as Mesh).isMesh && this.#pilih(o as Mesh)) kisi!.push(new KisiTinggi(o as Mesh, this.#asal()))
+          if (!(o as Mesh).isMesh || !this.#pilih(o as Mesh)) return
+          const kotak = new Box3().setFromObject(o)
+          kotak.translate(new Vector3(asal.x, asal.y, asal.z))
+          calon!.push({ mesh: o as Mesh, kotak })
         })
-        this.#tampak.set(petak, kisi)
+        this.#tampak.set(petak, calon)
       }
-      for (const k of kisi) {
-        const y = k.tinggi(x, z, batas)
+      for (const c of calon) {
+        const { min, max } = c.kotak
+        if (x < min.x || x > max.x || z < min.z || z > max.z) continue
+        if (!c.kisi) {
+          c.mesh.updateWorldMatrix(true, false)
+          c.kisi = new KisiTinggi(c.mesh, asal)
+        }
+        const y = c.kisi.tinggi(x, z, batas)
         if (y !== undefined && (hasil === undefined || y > hasil)) hasil = y
       }
     }
