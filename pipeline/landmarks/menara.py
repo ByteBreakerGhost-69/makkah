@@ -34,8 +34,8 @@ def ceruk(s: Susunan, r: float, z: float, tinggi: float, lebar: float) -> None:
 def lama(skala_z: float, skala_r: float) -> Susunan:
     """Menara gerbang lama: alas persegi delapan, dua balkon, leher, kubah, bulan sabit."""
     s = Susunan()
-    z = lambda h: (h - LAMA["alas"]) * skala_z  # noqa: E731
-    r = lambda v: v * skala_r  # noqa: E731
+    z = lambda h: (h - LAMA["alas"]) * skala_z
+    r = lambda v: v * skala_r
     s.kotak(-r(4.6), -r(4.6), -21, r(4.6), r(4.6), z(24.5), "marmer-abu", bawah=False)
     s.putar([(r(4.75), z(24.5)), (r(4.75), z(25.2)), (r(3.7), z(26.6))], 8, "marmer", halus=False, putaran=DELAPAN)
     s.putar([(r(3.7), z(26.6)), (r(3.7), z(39)), (r(3.9), z(39)), (r(3.9), z(39.8)), (r(3.7), z(40.2))], 8, "marmer-abu", halus=False, putaran=DELAPAN)
@@ -60,7 +60,7 @@ def lama(skala_z: float, skala_r: float) -> Susunan:
 def baru(skala_z: float) -> Susunan:
     """Menara perluasan ketiga: badan ramping dengan dua ruang lentera berkolom."""
     s = Susunan()
-    z = lambda h: (h - BARU["alas"]) * skala_z  # noqa: E731
+    z = lambda h: (h - BARU["alas"]) * skala_z
     s.kotak(-5.6, -5.6, -35.5, 5.6, 5.6, z(38), "marmer-abu", bawah=False)
     s.putar([(5.9, z(38)), (5.9, z(39)), (5.0, z(41))], 8, "marmer", halus=False, putaran=DELAPAN)
     s.putar([(5.0, z(41)), (5.0, z(54.6)), (5.3, z(54.8)), (5.3, z(56.1)), (5.0, z(56.4))], 8, "marmer-abu", halus=False, putaran=DELAPAN)

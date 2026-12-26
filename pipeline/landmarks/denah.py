@@ -10,9 +10,9 @@ import math
 import numpy as np
 import shapely
 
+from fetch import AKAR
 from osm.bagian import angka, ke_dunia, poligon, semua
 from terrain.fetch import KELUARAN
-from fetch import AKAR
 from ukuran import ukuran
 
 RIWAQ = "way/925367096"

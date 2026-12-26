@@ -11,7 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from landmarks import dasar  # noqa: E402
+from landmarks import dasar
 
 BAGIAN = {
     "kaaba": "landmarks.kaaba",
@@ -19,6 +19,7 @@ BAGIAN = {
     "menara": "landmarks.menara",
     "abraj": "landmarks.abraj",
     "massa": "landmarks.massa",
+    "pemanas": "landmarks.pemanas",
 }
 
 pilihan = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []

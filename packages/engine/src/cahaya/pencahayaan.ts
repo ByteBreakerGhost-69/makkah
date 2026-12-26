@@ -27,6 +27,8 @@ export class Pencahayaan {
   readonly langit = new Langit(DEBU_BAWAAN)
   /** 0 siang, 1 malam. Dipakai jendela, lampu masjid, dan muka jam. */
   readonly lampu = uniform(0)
+  /** Radiansi yang dipantulkan lantai marmer di sekitar Ka'bah ke bidang tegak. */
+  readonly pantulLantai = uniform(new Vector3())
   readonly #matahari = new DirectionalLight()
   readonly #sekitar = new HemisphereLight()
   #bayangan!: KaskadeBayangan
@@ -60,6 +62,10 @@ export class Pencahayaan {
 
   tandaiBayanganKotor() {
     this.#bayangan.tandaiKotor()
+  }
+
+  tandaiBayanganUsang() {
+    this.#bayangan.tandaiUsang()
   }
 
   setWaktu(waktu: Date) {
@@ -105,6 +111,10 @@ export class Pencahayaan {
       0.29 * (pantul * langsung[2] + ab * 0.5),
     )
 
+    // Dibagi pi karena dikalikan albedo langsung di emissive, tanpa lewat BRDF.
+    const lantai = (Math.max(0, this.#arah.y) * KUAT * siang * 0.72) / Math.PI
+    this.pantulLantai.value.set(lantai * langsung[0] * 0.8, lantai * langsung[1] * 0.78, lantai * langsung[2] * 0.75).multiplyScalar(0.75)
+
     this.eksposur = this.#hitungEksposur(langit, langsung, siang)
   }
 
@@ -118,10 +128,10 @@ export class Pencahayaan {
   }
 
   /** Mengembalikan true bila peta bayangan perlu digambar di frame ini. */
-  perbaruiBayangan(kamera: Vector3, pandang: Vector3, sekaligus: boolean): boolean {
+  perbaruiBayangan(kamera: Vector3, pandang: Vector3, tinggi: number, sekaligus: boolean): boolean {
     this.#matahari.target.position.copy(kamera)
     this.#matahari.position.copy(kamera).addScaledVector(this.arahUtama, 1000)
-    return this.#bayangan.perbarui(kamera, pandang, this.arahUtama, sekaligus)
+    return this.#bayangan.perbarui(kamera, pandang, this.arahUtama, tinggi, sekaligus)
   }
 
   get warnaMatahari() {

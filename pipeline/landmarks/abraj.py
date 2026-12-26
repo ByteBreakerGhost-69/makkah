@@ -85,7 +85,7 @@ def menara_jam(s: Susunan, bagian: list[dict]) -> None:
         s.putar([(3.4, 420), (3.4, 474), (4.0, 475), (4.0, 478), (2.8, 479)], 8, "plester", pusat=(x, y), halus=False)
         s.putar([(rr, 479 + h) for rr, h in unsur.profil_kubah(2.8, 5.5, 6, 0.9)], 12, "emas", pusat=(x, y))
     # Mahkota di atas jam: dua trap, lentera kaca, lalu pucuk.
-    segi = lambda r, z0, z1, bahan, n=8: s.putar([(r, z0), (r, z1), (0, z1)], n, bahan, pusat=JAM, halus=False, putaran=arah + math.pi / n)  # noqa: E731
+    segi = lambda r, z0, z1, bahan, n=8: s.putar([(r, z0), (r, z1), (0, z1)], n, bahan, pusat=JAM, halus=False, putaran=arah + math.pi / n)
     segi(27, 469, 474, "plester", 4)
     segi(23.5, 474, 493, "batu-krem", 4)
     segi(24.6, 493, 495, "emas", 4)

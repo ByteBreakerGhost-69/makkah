@@ -5,11 +5,9 @@ import {
   LinearFilter,
   LinearMipmapLinearFilter,
   PerspectiveCamera,
-  Raycaster,
   Scene,
   SRGBColorSpace,
   Texture,
-  Vector2,
   Vector3,
 } from 'three'
 import { WebGPURenderer } from 'three/webgpu'
@@ -21,9 +19,12 @@ import { BahanLandmark } from './dunia/bahan-landmark.ts'
 import { buatBahanKota } from './dunia/bahan-kota.ts'
 import { buatBahanTanah, SeragamDunia } from './dunia/bahan-tanah.ts'
 import { buatDerau } from './dunia/noise.ts'
-import { Petak } from './dunia/petak.ts'
+import { Halangan } from './dunia/halangan.ts'
+import { panaskan } from './dunia/pemanas.ts'
+import { Petak, type SumberPetak } from './dunia/petak.ts'
+import { Tanah } from './dunia/tanah.ts'
 import { Kendali, type Medan } from './kamera/kendali.ts'
-import { keUrl, type Pose, putar, selisihArah } from './kamera/pose.ts'
+import { keUrl, type Pose, putar, selisihArah, TINGGI_MATA } from './kamera/pose.ts'
 import { KUALITAS, lebihRendah, PenjagaFrame, type TingkatKualitas } from './kualitas.ts'
 import { PendengarMasukan } from './masukan.ts'
 
@@ -46,6 +47,7 @@ interface Rilis {
   citra2k: string
   citra4k: string
   lampu?: string
+  halangan: string
 }
 
 const FOV = 60
@@ -55,11 +57,14 @@ const DEKAT = 0.1
 const JAUH = 60_000
 const ANGGARAN_MS = 38
 const rad = Math.PI / 180
+/** Jari-jari badan pejalan. */
+const BADAN = 0.28
 
-async function muatTekstur(url: string): Promise<Texture> {
-  const pemuat = new ImageBitmapLoader()
-  pemuat.setOptions({ imageOrientation: 'none', premultiplyAlpha: 'none', colorSpaceConversion: 'none' })
-  const t = new Texture(await pemuat.loadAsync(url))
+/** Tekstur satu piksel supaya shader bisa dikompilasi sebelum gambarnya selesai diunduh. */
+function teksturKosong(): Texture {
+  const kanvas = new OffscreenCanvas(2, 2)
+  kanvas.getContext('2d')!.fillRect(0, 0, 2, 2)
+  const t = new Texture(kanvas.transferToImageBitmap())
   t.colorSpace = SRGBColorSpace
   t.flipY = false
   t.minFilter = LinearMipmapLinearFilter
@@ -70,12 +75,24 @@ async function muatTekstur(url: string): Promise<Texture> {
   return t
 }
 
+async function isiTekstur(t: Texture, url: string) {
+  const pemuat = new ImageBitmapLoader()
+  pemuat.setOptions({ imageOrientation: 'none', premultiplyAlpha: 'none', colorSpaceConversion: 'none' })
+  const gambar = await pemuat.loadAsync(url)
+  // Ukurannya berganti, jadi tekstur GPU yang lama harus dibuang dulu.
+  t.dispose()
+  ;(t.image as ImageBitmap).close()
+  t.image = gambar
+  t.needsUpdate = true
+}
+
 /** Melempar galat bila perangkat tidak punya WebGPU maupun WebGL 2. */
 export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<EngineBridge> {
   const bus = new Bus<EventEngine>()
-  const jawaban = await fetch(`${opsi.dunia}rilis.json`)
-  if (!jawaban.ok) throw new Error(`rilis.json: HTTP ${jawaban.status}`)
-  const rilis = (await jawaban.json()) as Rilis
+  const janjiRilis = fetch(`${opsi.dunia}rilis.json`).then((r) => {
+    if (!r.ok) throw new Error(`rilis.json: HTTP ${r.status}`)
+    return r.json() as Promise<Rilis>
+  })
 
   let tingkat: TingkatKualitas = opsi.tingkat ?? 'sedang'
   let otomatis = opsi.tingkat === undefined
@@ -86,7 +103,8 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
     reversedDepthBuffer: true,
     forceWebGL: opsi.paksaWebGL ?? false,
   })
-  await renderer.init()
+  const [rilis] = await Promise.all([janjiRilis, renderer.init()])
+  performance.mark('makkah:renderer')
   renderer.toneMapping = ACESFilmicToneMapping
   const kanvas = renderer.domElement
   kanvas.style.cssText = 'display:block;width:100%;height:100%;touch-action:none;outline:none'
@@ -101,43 +119,37 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
 
   const cahaya = new Pencahayaan(scene, scene, renderer, kualitas)
   const derau = buatDerau()
-  const citra = await muatTekstur(opsi.dunia + rilis[kualitas.citra])
-  const lampuKota = rilis.lampu ? await muatTekstur(opsi.dunia + rilis.lampu) : null
+  const citra = teksturKosong()
+  const janjiCitra = isiTekstur(citra, opsi.dunia + rilis.citra2k)
+  const lampuKota = rilis.lampu ? teksturKosong() : null
+  const janjiLampu = lampuKota && rilis.lampu ? isiTekstur(lampuKota, opsi.dunia + rilis.lampu) : undefined
   const bahanTanah = buatBahanTanah(seragam, citra, lampuKota, derau, cahaya.lampu)
   const bahanKota = buatBahanKota(seragam, derau, cahaya.lampu)
-  const bahanLandmark = new BahanLandmark(seragam, cahaya.langit, derau, cahaya.lampu)
-  const petak = new Petak(
-    [
-      { nama: 'terrain', url: opsi.dunia + rilis.terrain, bahan: bahanTanah, membayangi: true, longgar: 0.7 },
-      { nama: 'kota', url: opsi.dunia + rilis.kota, bahan: bahanKota, membayangi: true, longgar: 1 },
-      { nama: 'landmark', url: opsi.dunia + rilis.landmark, bahan: (nama) => bahanLandmark.ambil(nama), membayangi: true, longgar: 1 },
-    ],
-    kamera,
-    kualitas,
-  )
-  dunia.add(petak.grup)
+  const bahanLandmark = new BahanLandmark(seragam, cahaya.langit, derau, cahaya.lampu, cahaya.pantulLantai)
+  const janjiHalangan = Halangan.muat(opsi.dunia + rilis.halangan)
+  const sumber: SumberPetak[] = [
+    { nama: 'terrain', url: opsi.dunia + rilis.terrain, bahan: bahanTanah, membayangi: true, berlubang: true, longgar: 0.7 },
+    { nama: 'kota', url: opsi.dunia + rilis.kota, bahan: bahanKota, membayangi: true, berlubang: false, longgar: 1 },
+    { nama: 'landmark', url: opsi.dunia + rilis.landmark, bahan: (nama) => bahanLandmark.ambil(nama), membayangi: true, berlubang: false, longgar: 1 },
+  ]
+  const pemanasan = panaskan(renderer, scene, kamera, sumber).catch((galat: unknown) => console.warn('pemanasan shader', galat))
 
-  const sinar = new Raycaster()
-  const [titikA, titikB, turun] = [new Vector3(), new Vector3(), new Vector3(0, -1, 0)]
+  const petak = new Petak(sumber, kamera, kualitas)
+  dunia.add(petak.grup)
+  const [halangan] = await Promise.all([janjiHalangan, pemanasan, janjiCitra, janjiLampu])
+  performance.mark('makkah:hangat')
+
+  const tanah = new Tanah(() => asal.origin)
+  /** Marmer pelataran, Mataf, dan aula. Terrain di bawahnya sengaja lebih rendah. */
+  const marmer = new Tanah(() => asal.origin, (mesh) => (mesh.material as { name: string }).name.startsWith('lantai'))
+  petak.onTampak = (nama, isi, tampak) => {
+    if (nama === 'terrain') tanah.atur(isi, tampak)
+    else if (nama === 'landmark') marmer.atur(isi, tampak)
+  }
   const medan: Medan = {
-    lantai(x, z, dari) {
-      const lokal = asal.toLocal(worldPosition(x, Math.min(dari + 0.6, 4000), z))
-      sinar.set(titikA.set(lokal.x, lokal.y, lokal.z), turun)
-      sinar.near = 0
-      sinar.far = 6000
-      if (Math.hypot(x, z) < 700) {
-        const [marmer] = petak.sinar('landmark', sinar)
-        if (marmer && marmer.point.y + asal.origin.y < dari + 0.6) return marmer.point.y + asal.origin.y
-      }
-      let [kena] = petak.sinar('terrain', sinar)
-      if (!kena) {
-        // Kaki sudah di bawah tanah, misalnya saat petak yang lebih halus baru datang.
-        sinar.ray.origin.y = 3000
-        ;[kena] = petak.sinar('terrain', sinar)
-      }
-      return kena ? kena.point.y + asal.origin.y : undefined
-    },
-    geser: (_ax, _az, bx, bz) => ({ x: bx, z: bz }),
+    // Atap masjid juga berubin, jadi saat berjalan hanya lantai setinggi kaki yang dihitung.
+    lantai: (x, z, dari) => marmer.tinggi(x, z, Math.min(dari + 0.6, 2)) ?? tanah.tinggi(x, z),
+    geser: (ax, az, bx, bz) => halangan.geser(ax, az, bx, bz, BADAN),
   }
   const kendali = new Kendali(medan, opsi.pose)
   kendali.kurangiGerak = opsi.kurangiGerak ?? false
@@ -163,7 +175,11 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
   }
   petak.onBerubah = () => {
     kotor = true
-    cahaya.tandaiBayanganKotor()
+    cahaya.tandaiBayanganUsang()
+  }
+  petak.siapkanShader = async (isi) => {
+    if (hilang) return
+    await renderer.compileAsync(isi, kamera, scene)
   }
   petak.onJaringan = (() => {
     let lalu = false
@@ -206,7 +222,7 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
     bus.kirim({ jenis: 'kualitas', tingkat, otomatis })
   }
 
-  const pandang = new Vector3()
+  const [pandang, titikA, titikB] = [new Vector3(), new Vector3(), new Vector3()]
   function letakkanKamera() {
     const p = kendali.pose
     const di = worldPosition(p.x, p.y, p.z)
@@ -270,13 +286,14 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
     diam = bergerak || kotor ? 0 : diam + 1
     if (diam > 3) return
     kotor = false
-    if (cahaya.perbaruiBayangan(kamera.position, pandang, diam > 0 || !siap)) diam = 0
+    if (cahaya.perbaruiBayangan(kamera.position, pandang, kendali.pose.mode === 'jalan' ? 1.6 : kendali.tinggiDiAtasTanah, diam > 0 || !siap)) diam = 0
     renderer.render(scene, kamera)
     digambar++
     msFrame += (selang - msFrame) * 0.1
 
     if (!siap && tertunda === 0 && petak.versi > 0) {
       siap = true
+      performance.mark('makkah:siap')
       const { drawCalls = 0, triangles } = renderer.info.render as { drawCalls?: number; triangles: number }
       bus.kirim({ jenis: 'siap', drawCall: drawCalls, segitiga: triangles })
       // Tanah baru diketahui sekarang, jadi kamera diletakkan ulang di atasnya.
@@ -291,15 +308,20 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
 
   masukan.onSentuh = minta
   masukan.onKetuk = (x, y) => {
+    if (kendali.pose.mode !== 'jalan') return
     const kotak = kanvas.getBoundingClientRect()
-    const ndc = new Vector2(((x - kotak.left) / kotak.width) * 2 - 1, 1 - ((y - kotak.top) / kotak.height) * 2)
-    sinar.near = 0
-    sinar.far = 400
-    sinar.setFromCamera(ndc, kamera)
-    const [kena] = petak.sinar('terrain', sinar)
-    if (kena && kendali.pose.mode === 'jalan') {
-      const p = asal.toWorld(kena.point)
-      kendali.jalanKe(p.x, p.z)
+    titikA.set(((x - kotak.left) / kotak.width) * 2 - 1, 1 - ((y - kotak.top) / kotak.height) * 2, 0.5).unproject(kamera).sub(kamera.position).normalize()
+    // Menyusuri sinar sampai menyentuh lantai atau terhalang dinding.
+    const p = kendali.pose
+    const kaki = p.y - TINGGI_MATA
+    for (let j = 0.8; j < 160; j += j < 12 ? 0.2 : 0.5) {
+      const [tx, ty, tz] = [p.x + titikA.x * j, p.y + titikA.y * j, p.z + titikA.z * j]
+      const lantai = medan.lantai(tx, tz, kaki)
+      const terhalang = halangan.terisi(tx, tz) && ty < kaki + 2.4
+      if (!terhalang && (lantai === undefined || ty > lantai)) continue
+      const k = Math.max(0, j - (terhalang ? 0.6 : 0))
+      kendali.jalanKe(p.x + titikA.x * k, p.z + titikA.z * k)
+      return
     }
   }
 

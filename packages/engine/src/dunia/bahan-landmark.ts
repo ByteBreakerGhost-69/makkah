@@ -1,4 +1,4 @@
-import type { Texture } from 'three'
+import { type Texture, Vector3 } from 'three'
 import {
   abs,
   atan,
@@ -40,7 +40,8 @@ import { garis, garisUlang, isi, kotakBulat } from './pola.ts'
 
 /** Ekspor glTF dari Blender membalik v, jadi dikembalikan supaya v naik ke atas dalam meter. */
 const uvMeter = vec2(uv().x, float(1).sub(uv().y))
-const EMAS = vec3(0.93, 0.66, 0.27)
+type RGB = [number, number, number]
+const EMAS: RGB = [0.93, 0.66, 0.27]
 const TAU = Math.PI * 2
 
 /** Semua bahan landmark. Namanya sama dengan nama bahan di pipeline/kit/mesh.py. */
@@ -49,7 +50,7 @@ export class BahanLandmark {
   /** Jam Makkah dalam pecahan hari, untuk jarum menara jam. */
   readonly jam = uniform(0)
 
-  constructor(s: SeragamDunia, langit: Langit, derau: Texture, lampu: Node<'float'>) {
+  constructor(s: SeragamDunia, langit: Langit, derau: Texture, lampu: Node<'float'>, pantulLantai: Node<'vec3'>) {
     const arahPandang = normalize(positionWorld.sub(cameraPosition))
     const pantul = reflect(arahPandang, normalWorld)
     /** Pantulan langit; di bawah cakrawala diganti warna tanah yang ikut terang. */
@@ -72,7 +73,9 @@ export class BahanLandmark {
       .mul(smoothstep(900, 420, jauh))
       .mul(lampu)
       .mul(0.62)
-    const terangi = (albedo: Node<'vec3'>) => albedo.mul(vec3(1, 0.965, 0.9)).mul(sorot)
+    // Siang hari lantai marmer memantulkan matahari ke dinding, langit-langit, dan sisi yang teduh.
+    const balik = clamp(float(0.62).sub(normalWorldGeometry.y.mul(0.5)), 0, 1).mul(smoothstep(520, 140, jauh)).mul(smoothstep(70, 4, positionWorld.y))
+    const terangi = (albedo: Node<'vec3'>) => albedo.mul(vec3(1, 0.965, 0.9).mul(sorot).add(pantulLantai.mul(balik)))
 
     const buat = (nama: string, albedo: Node<'vec3'>, kasar: number | Node<'float'>, opsi: { logam?: number; pijar?: Node<'vec3'> } = {}) => {
       const m = new MeshStandardNodeMaterial({ metalness: opsi.logam ?? 0 })
@@ -95,30 +98,48 @@ export class BahanLandmark {
     const urat = derauBidang(9)
     const bercak = derauBidang(41)
 
-    buat('marmer', vec3(0.79, 0.775, 0.745).mul(mix(0.9, 1.05, urat.r)).mul(mix(0.94, 1.03, bercak.r)), 0.42)
-    // Dinding luar masjid: lajur batu abu muda dan krem berselang-seling, dengan nat tipis.
-    const lajur = positionWorld.y.div(0.92)
-    const nada = step(0.5, fract(lajur.div(2)))
+    /*
+     * Semua batu memakai shader yang sama persis; yang berbeda hanya nilai seragamnya. GPU cukup
+     * mengompilasi satu pipeline untuk sembilan bahan, dan itu memangkas beberapa detik waktu muat.
+     */
+    const lajur = step(0.5, fract(positionWorld.y.div(0.92 * 2)))
     const nat = garisUlang(positionWorld.y, float(0.92), float(0.02))
-    buat(
-      'marmer-abu',
-      mix(vec3(0.6, 0.575, 0.535), vec3(0.545, 0.53, 0.505), nada).mul(mix(0.88, 1.07, urat.r)).mul(mix(1, 0.8, nat)).mul(mix(0.93, 1.04, bercak.r)),
-      0.55,
-    )
-    buat('batu-krem', vec3(0.66, 0.565, 0.44).mul(mix(0.84, 1.1, urat.r)).mul(mix(0.92, 1.05, bercak.g)), 0.78)
-    buat('batu-tua', vec3(0.36, 0.29, 0.225).mul(mix(0.85, 1.12, urat.r)), 0.8)
-    buat('plester', vec3(0.76, 0.735, 0.69).mul(mix(0.9, 1.05, bercak.r)), 0.85)
-    buat('perak', vec3(0.68, 0.68, 0.66), 0.3, { logam: 0.9, pijar: lingkungan().mul(vec3(0.72, 0.72, 0.7)).mul(0.6) })
-    buat('emas', EMAS, 0.24, { logam: 1, pijar: lingkungan().mul(EMAS).mul(0.72) })
-    buat('gelap', vec3(0.028, 0.026, 0.024), 0.95)
-    buat('batu-hitam', vec3(0.016, 0.0155, 0.0155), 0.8)
-    buat('kaca', vec3(0.02, 0.035, 0.036), 0.12, {
-      pijar: lingkungan().mul(fresnel(0.09)).add(vec3(0.9, 0.95, 0.85).mul(lampu).mul(0.12)),
-    })
-    buat('karpet', vec3(0.27, 0.035, 0.04).mul(mix(0.85, 1.1, urat.b)), 1)
+    const batu = (nama: string, a: RGB, b: RGB, { kasar = 0.8, urat: u = 0.1, noda = 0.05, berlajur = 0 } = {}) => {
+      const [wa, wb] = [uniform(new Vector3(...a)), uniform(new Vector3(...b))]
+      const [ku, kn, kl, kk] = [uniform(u), uniform(noda), uniform(berlajur), uniform(kasar)]
+      const warna = mix(wa, wb, lajur.mul(kl))
+        .mul(urat.r.sub(0.55).mul(ku).mul(2).add(1))
+        .mul(bercak.r.sub(0.55).mul(kn).mul(2).add(1))
+        .mul(float(1).sub(nat.mul(kl).mul(0.2)))
+      buat(nama, warna, kk)
+    }
+    batu('marmer', [0.785, 0.77, 0.74], [0.785, 0.77, 0.74], { kasar: 0.42, urat: 0.08 })
+    // Dinding luar masjid: lajur batu abu muda dan krem berselang-seling, dengan nat tipis.
+    batu('marmer-abu', [0.6, 0.575, 0.535], [0.545, 0.53, 0.505], { kasar: 0.55, urat: 0.1, berlajur: 1 })
+    batu('batu-krem', [0.64, 0.548, 0.427], [0.64, 0.548, 0.427], { kasar: 0.78, urat: 0.13 })
+    batu('batu-tua', [0.355, 0.287, 0.222], [0.355, 0.287, 0.222], { urat: 0.13 })
+    batu('plester', [0.755, 0.73, 0.685], [0.755, 0.73, 0.685], { kasar: 0.85, urat: 0.05, noda: 0.07 })
+    batu('gelap', [0.028, 0.026, 0.024], [0.028, 0.026, 0.024], { kasar: 0.95 })
+    batu('batu-hitam', [0.016, 0.0155, 0.0155], [0.016, 0.0155, 0.0155])
+    batu('karpet', [0.26, 0.034, 0.039], [0.26, 0.034, 0.039], { kasar: 1 })
+
+    // Logam, kaca, dan lampu juga berbagi satu shader.
     const pijarLampu = mix(0.5, 2.6, lampu)
-    buat('lampu', vec3(0.9, 0.85, 0.75), 0.6, { pijar: vec3(1, 0.86, 0.62).mul(pijarLampu) })
-    buat('lampu-hijau', vec3(0.3, 0.8, 0.45), 0.6, { pijar: vec3(0.12, 1, 0.38).mul(pijarLampu) })
+    const pantulan = lingkungan()
+    const fresnelKaca = fresnel(0.09)
+    const kilap = (nama: string, w: RGB, { kasar = 0.3, logam = 0, pantul: kp = 0, kaca = 0, pijar = [0, 0, 0] as RGB, malam = 0 } = {}) => {
+      const [ww, wp] = [uniform(new Vector3(...w)), uniform(new Vector3(...pijar))]
+      const [kr, kl, kpu, kk, km] = [uniform(kasar), uniform(logam), uniform(kp), uniform(kaca), uniform(malam)]
+      const m = buat(nama, ww, kr, {
+        pijar: pantulan.mul(mix(ww.mul(kpu), vec3(fresnelKaca), kk)).add(wp.mul(pijarLampu)).add(vec3(0.9, 0.95, 0.85).mul(lampu).mul(km)),
+      })
+      m.metalnessNode = kl
+    }
+    kilap('perak', [0.7, 0.7, 0.68], { logam: 0.9, pantul: 0.62 })
+    kilap('emas', EMAS, { kasar: 0.24, logam: 1, pantul: 0.72 })
+    kilap('kaca', [0.02, 0.035, 0.036], { kasar: 0.12, kaca: 1, malam: 0.12 })
+    kilap('lampu', [0.9, 0.85, 0.75], { kasar: 0.6, pijar: [1, 0.86, 0.62] })
+    kilap('lampu-hijau', [0.3, 0.8, 0.45], { kasar: 0.6, pijar: [0.12, 1, 0.38] })
 
     this.#kerawang(buat, lampu)
     this.#kiswah(buat, lingkungan)

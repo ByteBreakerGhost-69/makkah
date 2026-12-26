@@ -1,4 +1,4 @@
-import { Group, type Material, Mesh, type Object3D, type PerspectiveCamera, type Raycaster } from 'three'
+import { Group, type Material, Mesh, type Object3D, type PerspectiveCamera } from 'three'
 import { TilesRenderer } from '3d-tiles-renderer/three'
 import { GLTFExtensionsPlugin } from '3d-tiles-renderer/three/plugins'
 import { MeshoptDecoder } from 'meshoptimizer/decoder'
@@ -10,6 +10,8 @@ export interface SumberPetak {
   /** Satu bahan untuk semua, atau pencari bahan menurut nama di berkas GLB. */
   readonly bahan: Material | ((nama: string) => Material)
   readonly membayangi: boolean
+  /** Petak halus menggantikan yang kasar, jadi yang kasar harus ada selama menunggu. */
+  readonly berlubang: boolean
   /** Pengali galat layar: lebih dari 1 berarti petak halus diminta lebih lambat. */
   readonly longgar: number
 }
@@ -26,7 +28,10 @@ export class Petak {
   #jeda = 1000
   #cobaLagi: ReturnType<typeof setTimeout> | undefined
   onJaringan: (putus: boolean) => void = () => {}
+  /** Menyiapkan shader sebuah petak sebelum ditampilkan, supaya tidak ada frame yang macet. */
+  siapkanShader: (petak: Object3D) => Promise<void> = async () => {}
   onBerubah: () => void = () => {}
+  onTampak: (nama: string, isi: Object3D, tampak: boolean) => void = () => {}
 
   constructor(sumber: SumberPetak[], kamera: PerspectiveCamera, kualitas: Kualitas) {
     this.grup.name = 'petak'
@@ -40,15 +45,23 @@ export class Petak {
         tiles.parseQueue = utama.parseQueue
       } else {
         tiles.downloadQueue.maxJobsPerOrigin = 8
-        tiles.parseQueue.maxJobs = 2
+        tiles.parseQueue.maxJobs = 8
       }
+      // Tingkat kasar hanya dimuat bila petak halusnya mungkin terlambat dan meninggalkan lubang.
+      tiles.loadAncestors = s.berlubang
       // 3D Tiles memakai z ke atas.
       tiles.group.rotation.x = -Math.PI / 2
       tiles.setCamera(kamera)
-      tiles.addEventListener('load-model', ({ scene }) => this.#siapkan(scene, s))
+      tiles.registerPlugin({
+        processTileModel: async (scene: Object3D) => {
+          this.#siapkan(scene, s)
+          await this.siapkanShader(scene)
+        },
+      })
       tiles.addEventListener('load-error', () => this.#gagal())
-      tiles.addEventListener('tile-visibility-change', () => {
+      tiles.addEventListener('tile-visibility-change', ({ scene, visible }) => {
         this.versi++
+        if (scene) this.onTampak(s.nama, scene, visible)
         this.onBerubah()
       })
       this.grup.add(tiles.group)
@@ -115,16 +128,6 @@ export class Petak {
 
   get byteCache() {
     return this.#daftar[0]?.tiles.lruCache.cachedBytes ?? 0
-  }
-
-  /** Grup satu tileset, misalnya untuk mencari tinggi tanah. */
-  grupDari(nama: string): Object3D | undefined {
-    return this.#daftar.find((d) => d.sumber.nama === nama)?.tiles.group
-  }
-
-  sinar(nama: string, sinar: Raycaster) {
-    const g = this.grupDari(nama)
-    return g ? sinar.intersectObject(g, true) : []
   }
 
   dispose() {

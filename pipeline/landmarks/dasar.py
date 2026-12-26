@@ -10,7 +10,7 @@ import bpy
 PIPA = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PIPA))
 
-from kit.mesh import Susunan  # noqa: E402
+from kit.mesh import Susunan
 
 DENAH = json.loads((PIPA / "out" / "denah.json").read_text(encoding="utf-8"))
 KELUAR = PIPA / "out" / "landmark"

@@ -1,45 +1,49 @@
 import { DataTexture, LinearFilter, LinearMipmapLinearFilter, RepeatWrapping, RGBAFormat } from 'three'
 
 const N = 256
+/** [sel kisi pertama, banyak oktaf] untuk R kasar, G sedang, B halus, A butiran. */
+const SALURAN = [
+  [4, 5],
+  [8, 4],
+  [32, 3],
+  [128, 1],
+] as const
 
-/** Tekstur derau yang bisa disambung ke segala arah: R kasar, G sedang, B halus, A butiran. */
+/** Tekstur derau yang bisa disambung ke segala arah. Selalu sama karena benihnya tetap. */
 export function buatDerau(): DataTexture {
   let benih = 7
   const acak = () => {
-    benih = (benih * 1_664_525 + 1_013_904_223) >>> 0
+    benih = (Math.imul(benih, 1_664_525) + 1_013_904_223) >>> 0
     return benih / 2 ** 32
   }
-  const nilai = (sel: number) => {
-    const kisi = Float32Array.from({ length: sel * sel }, acak)
-    const g = N / sel
-    return (x: number, y: number) => {
-      const [fx, fy] = [x / g, y / g]
-      const [i, j] = [Math.floor(fx), Math.floor(fy)]
-      const [u, v] = [fx - i, fy - j].map((t) => t * t * (3 - 2 * t)) as [number, number]
-      const k = (a: number, b: number) => kisi[(b % sel) * sel + (a % sel)]!
-      const atas = k(i, j) + (k(i + 1, j) - k(i, j)) * u
-      const bawah = k(i, j + 1) + (k(i + 1, j + 1) - k(i, j + 1)) * u
-      return atas + (bawah - atas) * v
-    }
-  }
-  const oktaf = (mulai: number, banyak: number) => {
-    const lapis = Array.from({ length: banyak }, (_, i) => nilai(mulai * 2 ** i))
-    return (x: number, y: number) => {
-      let [h, a, total] = [0, 1, 0]
-      for (const l of lapis) {
-        h += l(x, y) * a
-        total += a
-        a *= 0.55
-      }
-      return h / total
-    }
-  }
-  const saluran = [oktaf(4, 5), oktaf(8, 4), oktaf(32, 3), oktaf(128, 1)]
   const isi = new Uint8Array(N * N * 4)
-  for (let y = 0; y < N; y++) {
-    for (let x = 0; x < N; x++) {
-      for (const [c, f] of saluran.entries()) isi[(y * N + x) * 4 + c] = Math.round(f(x, y) * 255)
+  const jumlah = new Float32Array(N * N)
+  for (const [c, [mulai, banyak]] of SALURAN.entries()) {
+    jumlah.fill(0)
+    let total = 0
+    for (let o = 0, kuat = 1; o < banyak; o++, kuat *= 0.55) {
+      const sel = mulai * 2 ** o
+      const g = N / sel
+      const kisi = new Float32Array(sel * sel)
+      for (let i = 0; i < kisi.length; i++) kisi[i] = acak()
+      total += kuat
+      for (let y = 0; y < N; y++) {
+        const fy = y / g
+        const j = Math.floor(fy)
+        const v = (fy - j) ** 2 * (3 - 2 * (fy - j))
+        const [a, b] = [(j % sel) * sel, ((j + 1) % sel) * sel]
+        for (let x = 0; x < N; x++) {
+          const fx = x / g
+          const i = Math.floor(fx)
+          const u = (fx - i) * (fx - i) * (3 - 2 * (fx - i))
+          const k = (i + 1) % sel
+          const atas = kisi[a + i]! + (kisi[a + k]! - kisi[a + i]!) * u
+          const bawah = kisi[b + i]! + (kisi[b + k]! - kisi[b + i]!) * u
+          jumlah[y * N + x]! += (atas + (bawah - atas) * v) * kuat
+        }
+      }
     }
+    for (let i = 0; i < jumlah.length; i++) isi[i * 4 + c] = Math.round((jumlah[i]! / total) * 255)
   }
   const t = new DataTexture(isi, N, N, RGBAFormat)
   t.wrapS = t.wrapT = RepeatWrapping

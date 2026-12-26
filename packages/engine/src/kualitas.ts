@@ -4,7 +4,7 @@ export interface Kualitas {
   /** Batas atas rasio piksel layar. */
   readonly piksel: number
   readonly msaa: boolean
-  /** Setengah lebar tiap kaskade bayangan dalam meter, dari yang terdekat. */
+  /** Setengah lebar tiap kaskade bayangan di ketinggian mata, dari yang terdekat. Melebar saat terbang. */
   readonly kaskade: readonly number[]
   readonly petaBayangan: number
   readonly bloom: boolean
@@ -15,10 +15,10 @@ export interface Kualitas {
 }
 
 export const KUALITAS: Record<TingkatKualitas, Kualitas> = {
-  rendah: { piksel: 0.8, msaa: false, kaskade: [90], petaBayangan: 1024, bloom: false, galatPetak: 24, cacheMB: 200, citra: 'citra2k' },
+  rendah: { piksel: 0.8, msaa: false, kaskade: [110], petaBayangan: 1024, bloom: false, galatPetak: 24, cacheMB: 200, citra: 'citra2k' },
   sedang: { piksel: 1.25, msaa: true, kaskade: [60, 420], petaBayangan: 1024, bloom: false, galatPetak: 16, cacheMB: 300, citra: 'citra2k' },
-  tinggi: { piksel: 1.5, msaa: true, kaskade: [45, 260, 1800], petaBayangan: 2048, bloom: false, galatPetak: 12, cacheMB: 700, citra: 'citra4k' },
-  ultra: { piksel: 2, msaa: true, kaskade: [35, 170, 900, 5000], petaBayangan: 2048, bloom: true, galatPetak: 8, cacheMB: 1024, citra: 'citra4k' },
+  tinggi: { piksel: 1.5, msaa: true, kaskade: [55, 420], petaBayangan: 2048, bloom: false, galatPetak: 12, cacheMB: 700, citra: 'citra4k' },
+  ultra: { piksel: 2, msaa: true, kaskade: [40, 190, 1100], petaBayangan: 2048, bloom: true, galatPetak: 8, cacheMB: 1024, citra: 'citra4k' },
 }
 
 const URUTAN: TingkatKualitas[] = ['rendah', 'sedang', 'tinggi', 'ultra']

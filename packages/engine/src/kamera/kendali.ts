@@ -49,12 +49,17 @@ export class Kendali {
   #lintasan: Lintasan | undefined
   #tujuan: { x: number; z: number } | undefined
   #macet = 0
+  #tanahLalu = 0
   orbit = { x: 0, y: 6, z: 0, jarak: 60, min: 12, maks: 400 }
 
   constructor(medan: Medan, awal: Pose) {
     this.#medan = medan
     this.pose = { ...awal }
     this.#tegakkan(this.pose)
+  }
+
+  get tinggiDiAtasTanah() {
+    return Math.max(0, this.pose.y - this.#tanahLalu)
   }
 
   get sedangPindah() {
@@ -175,6 +180,7 @@ export class Kendali {
       return
     }
     const tanah = this.#medan.lantai(p.x, p.z, 1e4) ?? 0
+    this.#tanahLalu = tanah
     p.y = jepit(p.y, tanah + BAWAH_TERBANG, tanah + ATAS_TERBANG)
     patuhi('terbang', p)
   }

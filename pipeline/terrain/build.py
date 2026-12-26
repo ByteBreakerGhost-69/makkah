@@ -13,7 +13,6 @@ from terrain.fetch import KELUARAN, Dem, dem_asli
 from terrain.koreksi import koreksi
 from terrain.wilayah import SPASI_M, X0, Z0
 
-
 BAWAH_LANTAI_M = 0.45
 """Terrain diturunkan sekian di bawah marmer supaya kedua permukaan tidak berkedip."""
 PERALIHAN_M = 90
