@@ -34,8 +34,9 @@ export const skemaHotspot = z.intersection(
     istilah_arab: teks,
     /** Meter dunia: x timur, y atas, z selatan. */
     posisi: z.tuple([z.number(), z.number(), z.number()]),
-    /** Titik di dunia hanya tampil dalam jarak ini. */
+    /** Titik di dunia hanya tampil di antara kedua jarak ini. */
     tampak_dari_m: z.number().positive(),
+    tampak_mulai_m: z.number().nonnegative().default(0),
     ringkas: kataMaks(40),
     isi: kataMaks(180),
     fakta: z.array(z.strictObject({ label: teks, ukuran: teks })),

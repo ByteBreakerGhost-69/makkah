@@ -27,6 +27,7 @@ export class Petak {
   #galat = 0
   #jeda = 1000
   #cobaLagi: ReturnType<typeof setTimeout> | undefined
+  readonly #rusak: { tiles: TilesRenderer; tile: object }[] = []
   onJaringan: (putus: boolean) => void = () => {}
   /** Menyiapkan shader sebuah petak sebelum ditampilkan, supaya tidak ada frame yang macet. */
   siapkanShader: (petak: Object3D) => Promise<void> = async () => {}
@@ -58,7 +59,10 @@ export class Petak {
           await this.siapkanShader(scene)
         },
       })
-      tiles.addEventListener('load-error', () => this.#gagal())
+      tiles.addEventListener('load-error', ({ tile }) => {
+        if (tile) this.#rusak.push({ tiles, tile })
+        this.#gagal()
+      })
       tiles.addEventListener('tile-visibility-change', ({ scene, visible }) => {
         this.versi++
         if (scene) this.onTampak(s.nama, scene, visible)
@@ -68,6 +72,7 @@ export class Petak {
       this.#daftar.push({ sumber: s, tiles })
     }
     this.setKualitas(kualitas)
+    window.addEventListener('online', this.#daring)
   }
 
   setKualitas(k: Kualitas) {
@@ -97,12 +102,23 @@ export class Petak {
     this.#galat++
     this.onJaringan(true)
     if (this.#cobaLagi) return
-    this.#cobaLagi = setTimeout(() => {
-      this.#cobaLagi = undefined
-      this.#jeda = Math.min(this.#jeda * 2, 30_000)
-      for (const { tiles } of this.#daftar) tiles.resetFailedTiles()
-      this.onBerubah()
-    }, this.#jeda)
+    this.#cobaLagi = setTimeout(this.#ulangi, this.#jeda)
+    this.#jeda = Math.min(this.#jeda * 2, 15_000)
+  }
+
+  readonly #ulangi = () => {
+    clearTimeout(this.#cobaLagi)
+    this.#cobaLagi = undefined
+    // `resetFailedTiles` membiarkan petak gagal di cache, dan cache menolak petak yang sudah ada di
+    // dalamnya. Tanpa dikeluarkan dulu, petak itu tidak pernah diminta lagi (3d-tiles-renderer 0.5.5).
+    for (const { tiles, tile } of this.#rusak.splice(0)) tiles.lruCache.remove(tile)
+    for (const { tiles } of this.#daftar) tiles.resetFailedTiles()
+    this.onBerubah()
+  }
+
+  /** Dipanggil saat perangkat kembali daring, supaya tidak menunggu giliran coba berikutnya. */
+  readonly #daring = () => {
+    if (this.#galat > 0) this.#ulangi()
   }
 
   perbarui(kamera: PerspectiveCamera, lebar: number, tinggi: number) {
@@ -132,6 +148,7 @@ export class Petak {
 
   dispose() {
     clearTimeout(this.#cobaLagi)
+    window.removeEventListener('online', this.#daring)
     for (const { tiles } of this.#daftar) tiles.dispose()
     this.grup.removeFromParent()
   }

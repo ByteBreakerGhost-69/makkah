@@ -43,10 +43,15 @@ function Posisi() {
       <ArahKaabah />
       <span>
         <strong>{tempat}</strong>
-        <span className="lirih">{jarak} dari Ka'bah</span>
+        <span className="lirih">{jarak} ke Ka'bah</span>
       </span>
     </p>
   )
+}
+
+function kembali() {
+  const m = titikMuncul(innerWidth, innerHeight)
+  void pergiKe(m.mata, m.pandang, 'jalan')
 }
 
 export function Bilah() {
@@ -56,11 +61,6 @@ export function Bilah() {
   const jauh = useDunia((s) => (s.kamera?.jarakKaabah ?? 0) > 90 || s.kamera?.pose.mode === 'terbang')
   const alih = (p: 'tempat' | 'waktu' | 'setelan') => () => bukaPanel(panel === p ? null : p)
   const terbang = mode !== 'jalan'
-
-  function kembali() {
-    const m = titikMuncul(innerWidth, innerHeight)
-    void pergiKe(m.mata, m.pandang, 'jalan')
-  }
 
   return (
     <nav className="bilah" data-ui aria-label="Kendali dunia">

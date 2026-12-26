@@ -10,8 +10,24 @@ from kit.mesh import Susunan
 from landmarks.dasar import DENAH, bersihkan, dinding, ekspor, mundur, pelat
 from ukuran import ukuran
 
-BAHAN = {"#3d696b": "kaca", "#ffcc00": "emas", "white": "plester", "#5e454b": "batu-tua", "#9e7c62": "batu-krem", "#544c37": "batu-tua", "#786c57": "batu-tua", "#787d79": "batu-krem"}
-MENARA = {"ZamZam": "abraj.zamzam", "Hajar": "abraj.hajar", "Qibla": "abraj.qibla", "Maqam": "abraj.maqam", "Safa Tower": "abraj.safa", "Marwah": "abraj.marwah"}
+BAHAN = {
+    "#3d696b": "kaca",
+    "#ffcc00": "emas",
+    "white": "plester",
+    "#5e454b": "batu-tua",
+    "#9e7c62": "batu-krem",
+    "#544c37": "batu-tua",
+    "#786c57": "batu-tua",
+    "#787d79": "batu-krem",
+}
+MENARA = {
+    "ZamZam": "abraj.zamzam",
+    "Hajar": "abraj.hajar",
+    "Qibla": "abraj.qibla",
+    "Maqam": "abraj.maqam",
+    "Safa Tower": "abraj.safa",
+    "Marwah": "abraj.marwah",
+}
 JAM = (-66.55, -486.4)
 MUKA_JAM = (426.0, 469.0)
 
@@ -44,7 +60,11 @@ def muka_jam(s: Susunan, sudut: float, jarak: float, z: float, sisi: float) -> N
         r = jarak + maju
         return (JAM[0] + c * r - d * x, JAM[1] + d * r + c * x, zz)
 
-    s.poligon([t(-h, z - h, 0.5), t(h, z - h, 0.5), t(h, z + h, 0.5), t(-h, z + h, 0.5)], "jam", [(0, 0), (1, 0), (1, 1), (0, 1)])
+    s.poligon(
+        [t(-h, z - h, 0.5), t(h, z - h, 0.5), t(h, z + h, 0.5), t(-h, z + h, 0.5)],
+        "jam",
+        [(0, 0), (1, 0), (1, 1), (0, 1)],
+    )
     # Bingkai emas berpenampang trapesium.
     w = 1.7
     luar = [(-h - w, z - h - w), (h + w, z - h - w), (h + w, z + h + w), (-h - w, z + h + w)]
@@ -63,7 +83,11 @@ def menara_jam(s: Susunan, bagian: list[dict]) -> None:
         c = rata(b["luar"])
         if math.hypot(c[0] - JAM[0], c[1] - JAM[1]) > 30 or b["atas"] <= 81 or b["bawah"] >= 426:
             continue
-        bahan = "hotel" if b["atas"] - b["bawah"] > 10 and b["warna"] == "#aca392" else BAHAN.get(b["warna"], "batu-krem")
+        bahan = (
+            "hotel"
+            if b["atas"] - b["bawah"] > 10 and b["warna"] == "#aca392"
+            else BAHAN.get(b["warna"], "batu-krem")
+        )
         blok(s, b, b["bawah"], b["atas"], bahan)
     # Arah muka jam mengikuti ruas terpanjang blok putih di belakangnya.
     putih = next(b for b in bagian if b["bawah"] == 426 and b["atas"] == 469)
@@ -82,21 +106,57 @@ def menara_jam(s: Susunan, bagian: list[dict]) -> None:
         m = n + math.pi / 4
         r = math.hypot(jauh, jauh) * 0.93
         x, y = JAM[0] + r * math.cos(m), JAM[1] + r * math.sin(m)
-        s.putar([(3.4, 420), (3.4, 474), (4.0, 475), (4.0, 478), (2.8, 479)], 8, "plester", pusat=(x, y), halus=False)
-        s.putar([(rr, 479 + h) for rr, h in unsur.profil_kubah(2.8, 5.5, 6, 0.9)], 12, "emas", pusat=(x, y))
+        s.putar(
+            [(3.4, 420), (3.4, 474), (4.0, 475), (4.0, 478), (2.8, 479)],
+            8,
+            "plester",
+            pusat=(x, y),
+            halus=False,
+        )
+        s.putar(
+            [(rr, 479 + h) for rr, h in unsur.profil_kubah(2.8, 5.5, 6, 0.9)],
+            12,
+            "emas",
+            pusat=(x, y),
+        )
     # Mahkota di atas jam: dua trap, lentera kaca, lalu pucuk.
-    segi = lambda r, z0, z1, bahan, n=8: s.putar([(r, z0), (r, z1), (0, z1)], n, bahan, pusat=JAM, halus=False, putaran=arah + math.pi / n)
+    segi = lambda r, z0, z1, bahan, n=8: s.putar(
+        [(r, z0), (r, z1), (0, z1)], n, bahan, pusat=JAM, halus=False, putaran=arah + math.pi / n
+    )
     segi(27, 469, 474, "plester", 4)
     segi(23.5, 474, 493, "batu-krem", 4)
     segi(24.6, 493, 495, "emas", 4)
     segi(16.5, 495, 500, "plester")
     for r, z0, z1 in ((12.2, 500, 503.5), (13.4, 503.5, 508), (14.4, 508, 512.5)):
         segi(r, z0, z1, "kaca")
-    s.putar([(14.8, 512.5), (14.8, 514), (11, 520), (7.4, 528), (7.8, 529), (7.8, 532)], 16, "emas", pusat=JAM, halus=False)
+    s.putar(
+        [(14.8, 512.5), (14.8, 514), (11, 520), (7.4, 528), (7.8, 529), (7.8, 532)],
+        16,
+        "emas",
+        pusat=JAM,
+        halus=False,
+    )
     # Pucuk mengecil dari 532 m, lalu ruang permata, lalu sabit yang puncaknya tepat 601 m.
-    s.putar([(6.4, 532), (5.2, 540), (3.6, 556), (2.6, 570), (4.6, 573), (6.2, 575.5), (4.6, 578), (1.6, 580), (1.2, 584)], 20, "emas", pusat=JAM)
+    s.putar(
+        [
+            (6.4, 532),
+            (5.2, 540),
+            (3.6, 556),
+            (2.6, 570),
+            (4.6, 573),
+            (6.2, 575.5),
+            (4.6, 578),
+            (1.6, 580),
+            (1.2, 584),
+        ],
+        20,
+        "emas",
+        pusat=JAM,
+    )
     jari = (puncak - 583) / 2.05
-    unsur.bulan_sabit(s, (JAM[0], JAM[1], puncak - jari), jari, 1.15, 28)
+    # Ujung sabit berada 52 derajat di atas pusatnya.
+    pusat_z = puncak - jari * math.sin(math.radians(52))
+    unsur.bulan_sabit(s, (JAM[0], JAM[1], pusat_z), jari, 1.15, 28)
 
 
 def bangun() -> dict:
@@ -114,7 +174,13 @@ def bangun() -> dict:
             blok(s, b, b["bawah"], atas - 1.6, "hotel")
             mahkota(s, b, atas - 1.6)
         elif b["bawah"] < 100 and b["atas"] <= 81:
-            blok(s, b, 0 if b["bawah"] < 1 else b["bawah"], b["atas"], "hotel" if b["atas"] > 30 else "batu-krem")
+            blok(
+                s,
+                b,
+                0 if b["bawah"] < 1 else b["bawah"],
+                b["atas"],
+                "hotel" if b["atas"] > 30 else "batu-krem",
+            )
         # Cincin di puncak menara Qibla dan Maqam sudah digantikan mahkota.
     # Podium menghadap masjid: deretan lengkungan tinggi.
     s.objek("abraj")

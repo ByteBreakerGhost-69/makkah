@@ -89,6 +89,9 @@ test('mengurangi gerak membuat perpindahan seketika', () => {
   k.pindahKe({ ...AWAL, x: 500 })
   expect(k.pose.x).toBe(500)
   expect(k.sedangPindah).toBe(false)
+  // Perubahannya tetap dilaporkan, supaya jarak dan alamat di layar tidak basi.
+  expect(k.langkah(1 / 60)).toBe(true)
+  expect(k.langkah(1 / 60)).toBe(false)
 })
 
 test('zona mendorong keluar ke sisi terdekat', () => {

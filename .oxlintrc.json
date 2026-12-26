@@ -17,6 +17,12 @@
       }
     },
     {
+      "files": ["scripts/**", "tests/**"],
+      "rules": {
+        "unicorn/consistent-function-scoping": "off"
+      }
+    },
+    {
       "files": ["apps/web/**"],
       "plugins": ["typescript", "unicorn", "oxc", "import", "react"],
       "rules": {

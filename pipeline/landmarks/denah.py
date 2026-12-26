@@ -125,7 +125,9 @@ def menara() -> list[dict]:
             fahd_safa = (x < -190 and y < -100) or x > 90
             m["jenis"] = "fahd-safa" if fahd_safa else "gerbang-utama"
             m["tinggi"] = ukuran(
-                "haram.menara_tinggi_fahd_safa" if fahd_safa else "haram.menara_tinggi_gerbang_utama"
+                "haram.menara_tinggi_fahd_safa"
+                if fahd_safa
+                else "haram.menara_tinggi_gerbang_utama"
             )
     return hasil
 
@@ -185,20 +187,29 @@ def pelataran(u: dict) -> shapely.Geometry:
 def kawasan_datar() -> shapely.Geometry:
     """Pelataran beserta seluruh masjid, di koordinat dunia (x, z)."""
     u = semua()
-    return shapely.union_all([pelataran(u), *(poligon(u[i]).buffer(2) for i in (MATAF, MASAA, PERLUASAN))])
+    return shapely.union_all(
+        [pelataran(u), *(poligon(u[i]).buffer(2) for i in (MATAF, MASAA, PERLUASAN))]
+    )
 
 
 def main() -> None:
     u = semua()
     pintu = xy(ke_dunia([u["node/4900636561"]["titik"]]))[0]
-    abdulaziz = next(e for e in u.values() if e["tag"].get("name:en", "").startswith("King Abdul Aziz"))
-    haram = shapely.union_all([poligon(u[i]) for i in (MATAF, MASAA, PERLUASAN, "relation/1472531")])
+    abdulaziz = next(
+        e for e in u.values() if e["tag"].get("name:en", "").startswith("King Abdul Aziz")
+    )
+    haram = shapely.union_all(
+        [poligon(u[i]) for i in (MATAF, MASAA, PERLUASAN, "relation/1472531")]
+    )
     abraj = poligon(u["relation/12896421"]).buffer(30)
     kecil = {b["id"] for b in bagian() if b["luas"] < 400}
     data = {
         "kaaba": kaaba(),
         "hijr": cincin(poligon(u["way/315911894"])),
-        "maqam": [round(float(v), 3) for v in np.mean(xy(ke_dunia(u["way/473301379"]["luar"][0])[:-1]), axis=0)],
+        "maqam": [
+            round(float(v), 3)
+            for v in np.mean(xy(ke_dunia(u["way/473301379"]["luar"][0])[:-1]), axis=0)
+        ],
         "maqam_tinggi": angka(u["way/473301379"]["tag"]["height"]),
         "pintu": pintu,
         "riwaq": riwaq(),
@@ -208,7 +219,11 @@ def main() -> None:
             for q in shapely.get_parts(
                 pelataran(u).difference(
                     shapely.union_all(
-                        [shapely.Polygon(poligon(u[MATAF]).exterior), poligon(u[MASAA]), poligon(u[PERLUASAN])]
+                        [
+                            shapely.Polygon(poligon(u[MATAF]).exterior),
+                            poligon(u[MASAA]),
+                            poligon(u[PERLUASAN]),
+                        ]
                     )
                 )
             )
@@ -218,11 +233,16 @@ def main() -> None:
         "masaa": cincin(poligon(u[MASAA])),
         "perluasan": cincin(poligon(u[PERLUASAN])),
         "menara": menara(),
-        "bagian_haram": [b for b in bagian(wilayah=haram.buffer(12)) if b["id"] not in kecil or b["luas"] > 120],
+        "bagian_haram": [
+            b for b in bagian(wilayah=haram.buffer(12)) if b["id"] not in kecil or b["luas"] > 120
+        ],
         "bagian_abraj": bagian(wilayah=abraj),
         "abraj": cincin(poligon(u["relation/12896421"])),
         "gerbang": [
-            {"nama": e["tag"].get("name:en") or e["tag"]["name"], "titik": xy(ke_dunia([e["titik"]]))[0]}
+            {
+                "nama": e["tag"].get("name:en") or e["tag"]["name"],
+                "titik": xy(ke_dunia([e["titik"]]))[0],
+            }
             for e in u.values()
             if "titik" in e
         ],

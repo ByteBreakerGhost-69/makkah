@@ -3,16 +3,16 @@ import { useMemo } from 'react'
 import { aturWaktu, useDunia } from '../dunia/keadaan.ts'
 
 const HARI = 86_400_000
-const [L, T] = [720, 84]
-const CAKRAWALA = 56
+const [L, T] = [720, 100]
+const CAKRAWALA = 58
 const NAMA: Record<NamaSalat, string> = { subuh: 'Subuh', terbit: 'Terbit', zuhur: 'Zuhur', asar: 'Asar', magrib: 'Magrib', isya: 'Isya' }
 
 const jam = new Intl.DateTimeFormat('id-ID', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Riyadh' })
 const tanggal = new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Asia/Riyadh' })
 
 export const formatJam = (waktu: number) => jam.format(waktu)
-/** Matahari 90 derajat menyentuh tepi atas, dan malam yang dalam mendatar di bawah. */
-const keY = (derajat: number) => (derajat >= 0 ? CAKRAWALA - (derajat / 90) * (CAKRAWALA - 6) : Math.min(T - 4, CAKRAWALA - derajat * 0.55))
+/** 90 derajat menyentuh tepi atas, -90 tepi bawah. Siang diberi ruang lebih banyak daripada malam. */
+const keY = (derajat: number) => CAKRAWALA - (derajat / 90) * (derajat >= 0 ? CAKRAWALA - 6 : T - CAKRAWALA - 2)
 
 /**
  * Lengkung matahari di Makkah pada hari itu, dengan waktu salat sebagai tandanya.
@@ -59,6 +59,10 @@ export function GarisHari() {
           </clipPath>
           <path d={`M0,${CAKRAWALA}H${L}`} className="cakrawala" vectorEffect="non-scaling-stroke" />
           <path d={lengkung} className="lintasan" vectorEffect="non-scaling-stroke" />
+          {salat.map(([nama, w]) => {
+            const t = (jamMakkah(w) / 24) * L
+            return <path key={nama} d={`M${t},${CAKRAWALA - 5}v10`} className="tanda" vectorEffect="non-scaling-stroke" />
+          })}
         </svg>
         <span className="matahari" style={{ left: `${(x / L) * 100}%`, top: `${(y / T) * 100}%` }} />
         <input
@@ -74,10 +78,10 @@ export function GarisHari() {
       </div>
       <ul className="salat">
         {salat.map(([nama, w]) => (
-          <li key={nama} style={{ left: `${(jamMakkah(w) / 24) * 100}%` }}>
+          <li key={nama}>
             <button type="button" onClick={() => aturWaktu(w.getTime())}>
-              {NAMA[nama]}
-              <span>{formatJam(w.getTime())}</span>
+              <span className="lirih">{NAMA[nama]}</span>
+              {formatJam(w.getTime())}
             </button>
           </li>
         ))}

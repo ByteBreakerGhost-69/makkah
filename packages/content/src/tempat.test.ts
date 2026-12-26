@@ -21,9 +21,9 @@ test('AC-40.1: ejaan dan salah ketik menemukan tempatnya di tiga teratas', () =>
 })
 
 test('pencarian cepat, tidak menebak kueri asing, dan kosong berarti semua', () => {
-  const mulai = performance.now()
+  const mulai = Date.now()
   for (const [q] of KUERI) cariTempat(q)
-  expect((performance.now() - mulai) / KUERI.length).toBeLessThan(5)
+  expect((Date.now() - mulai) / KUERI.length).toBeLessThan(5)
   expect(cariTempat('surabaya')).toEqual([])
   expect(cariTempat('  ')).toHaveLength(TEMPAT.length)
 })

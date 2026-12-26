@@ -19,7 +19,9 @@ def kotak(k: list[float]) -> list[float]:
 def main() -> None:
     catatan = json.loads((FOLDER / "catatan.json").read_text(encoding="utf-8"))
     semua = [catatan["massa"]["kotak"], *(catatan[n]["kotak"] for n in RINCI)]
-    batas = [min(k[i] for k in semua) for i in range(3)] + [max(k[i] for k in semua) for i in range(3, 6)]
+    batas = [min(k[i] for k in semua) for i in range(3)] + [
+        max(k[i] for k in semua) for i in range(3, 6)
+    ]
     tileset = {
         "asset": {"version": "1.1", "extras": {"sumber": ["osm"], "lisensi": "ODbL-1.0"}},
         "geometricError": 400,

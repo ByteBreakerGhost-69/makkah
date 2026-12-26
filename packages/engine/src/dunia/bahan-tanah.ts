@@ -75,7 +75,7 @@ export function buatBahanTanah(s: SeragamDunia, citra: Texture, lampuKota: Textu
   if (lampuKota) {
     // Pantulan lampu jalan di aspal dan dinding gang pada malam hari.
     const pendar = texture(lampuKota, uv).r
-    bahan.emissiveNode = vec3(1, 0.72, 0.42).mul(pendar.mul(pendar)).mul(0.16).mul(lampu)
+    bahan.emissiveNode = vec3(1, 0.66, 0.34).mul(pendar.mul(pendar)).mul(0.2).mul(lampu)
   }
   return bahan
 }

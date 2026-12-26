@@ -12,16 +12,18 @@ test('bus berhenti mengirim setelah pendengar dilepas', () => {
   expect(pendengar.mock.calls).toEqual([[1]])
 })
 
-test('kualitas turun hanya bila p95 melewati anggaran selama tiga detik', () => {
-  const jalankan = (selang: (i: number) => number) => {
-    const p = new PenjagaFrame(38)
-    let t = 0
-    for (let i = 0; i < 400; i++) {
-      t += selang(i)
-      if (p.catat(selang(i), t)) return t
-    }
-    return undefined
+/** Waktu saat penjaga meminta kualitas diturunkan. */
+function jalankan(selang: (i: number) => number) {
+  const p = new PenjagaFrame(38)
+  let t = 0
+  for (let i = 0; i < 400; i++) {
+    t += selang(i)
+    if (p.catat(selang(i), t)) return t
   }
+  return undefined
+}
+
+test('kualitas turun hanya bila p95 melewati anggaran selama tiga detik', () => {
   expect(jalankan(() => 16)).toBeUndefined()
   // Satu frame berat per detik bukan alasan menurunkan kualitas.
   expect(jalankan((i) => (i % 60 === 0 ? 120 : 16))).toBeUndefined()

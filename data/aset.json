@@ -1,1 +1,37 @@
-{}
+{
+  "apps/web/public/dunia/aset/citra2k-*.webp": [
+    "sentinel-2"
+  ],
+  "apps/web/public/dunia/aset/citra4k-*.webp": [
+    "sentinel-2"
+  ],
+  "apps/web/public/dunia/aset/lampu-*.webp": [
+    "overture-transportation",
+    "osm"
+  ],
+  "apps/web/public/dunia/aset/halangan-*.bin": [
+    "osm",
+    "overture-buildings",
+    "sentinel-2"
+  ],
+  "apps/web/public/dunia/rilis.json": [
+    "proyek"
+  ],
+  "apps/web/public/ikon.svg": [
+    "proyek"
+  ],
+  "apps/web/public/poster-*.webp": [
+    "copdem-glo30",
+    "osm",
+    "overture-buildings",
+    "overture-transportation",
+    "sentinel-2"
+  ],
+  "apps/web/public/tur/*.webp": [
+    "copdem-glo30",
+    "osm",
+    "overture-buildings",
+    "overture-transportation",
+    "sentinel-2"
+  ]
+}

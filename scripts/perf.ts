@@ -37,7 +37,7 @@ try {
     await page.waitForFunction(() => (window as unknown as { dunia?: { getState(): { tahap: string } } }).dunia?.getState().tahap === 'siap', null, { timeout: 60_000 })
     const siap = Date.now() - mulai
     const hasil = await page.evaluate(
-      async ({ pose, frame }) => {
+      async ({ jalur, frame }) => {
         const e = (window as unknown as { engine: EngineBridge }).engine
         const rAF = () => new Promise<number>((r) => requestAnimationFrame(r))
         const tunggu = async () => {
@@ -47,7 +47,7 @@ try {
           }
         }
         // Putaran pertama hanya memanaskan cache petak dan shader.
-        for (const p of pose) {
+        for (const p of jalur) {
           e.perintah({ jenis: 'pindah', pose: p, seketika: true })
           await tunggu()
         }
@@ -55,10 +55,10 @@ try {
         let [segitiga, drawCall] = [0, 0]
         let lalu = await rAF()
         for (let i = 0; i < frame; i++) {
-          const u = (i / frame) * (pose.length - 1)
-          const [a, b] = [pose[Math.floor(u)]!, pose[Math.floor(u) + 1]!]
+          const u = (i / frame) * (jalur.length - 1)
+          const [a, b] = [jalur[Math.floor(u)]!, jalur[Math.floor(u) + 1]!]
           const t = u % 1
-          const m = (p: number, q: number) => p + (q - p) * t
+          const m = (dari: number, ke: number) => dari + (ke - dari) * t
           const putar = ((b.arah - a.arah + 540) % 360) - 180
           e.perintah({ jenis: 'pindah', seketika: true, pose: { x: m(a.x, b.x), y: m(a.y, b.y), z: m(a.z, b.z), arah: a.arah + putar * t, sudut: m(a.sudut, b.sudut), mode: a.mode } })
           const kini = await rAF()
@@ -72,7 +72,7 @@ try {
         const p = (k: number) => Number(waktu[Math.floor(waktu.length * k)]!.toFixed(1))
         return { p50: p(0.5), p95: p(0.95), maks: p(0.999), segitiga, drawCall, cacheMB: Math.round(e.statistik().cacheMB) }
       },
-      { pose: titik.map(pose), frame: FRAME },
+      { jalur: titik.map(pose), frame: FRAME },
     )
     const catatan = { tanggal: new Date().toISOString().slice(0, 16), rute: nama, kualitas, ukuran: `${lebar}x${tinggi}`, renderer: process.env.WEBGL ? 'webgl' : 'webgpu', siap_ms: siap, ...hasil }
     console.log(JSON.stringify(catatan))

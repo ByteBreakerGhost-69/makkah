@@ -5,9 +5,9 @@ import { ambilEngine, bukaPanel, useDunia } from '../dunia/keadaan.ts'
 import { formatAngka } from './jarak.ts'
 import { Lembar } from './lembar.tsx'
 
-const MAKS_TAMPAK = 6
+const MAKS_TAMPAK = innerWidth < 800 ? 4 : 6
 /** Titik yang berdekatan di layar tidak ditumpuk. */
-const SELA = 64
+const SELA = innerWidth < 800 ? 84 : 72
 
 const ARTI = {
   A: 'Terukur. Mengikuti ukuran yang bersumber.',
@@ -32,7 +32,7 @@ export function TitikDunia() {
       const tampak: { h: Hotspot; x: number; y: number; jarak: number }[] = []
       const calon = HOTSPOT.flatMap((h) => {
         const l = engine.keLayar(...h.posisi)
-        return l && l.jarak < h.tampak_dari_m * (terbang ? 1.6 : 1) ? [{ h, ...l }] : []
+        return l && l.jarak > (h.tampak_mulai_m ?? 0) && l.jarak < h.tampak_dari_m * (terbang ? 1.6 : 1) ? [{ h, ...l }] : []
       }).toSorted((a, b) => a.jarak - b.jarak)
       for (const c of calon) {
         if (tampak.length >= MAKS_TAMPAK) break
@@ -44,7 +44,10 @@ export function TitikDunia() {
       for (const li of el.children as HTMLCollectionOf<HTMLElement>) {
         const t = tampak.find((v) => v.h.id === li.dataset.id)
         li.hidden = !t
-        if (t) li.style.translate = `${t.x.toFixed(1)}px ${t.y.toFixed(1)}px`
+        if (!t) continue
+        li.style.translate = `${t.x.toFixed(1)}px ${t.y.toFixed(1)}px`
+        // Label berpindah ke kiri titik bila tidak muat di kanan layar.
+        li.dataset.sisi = t.x > innerWidth - 150 ? 'kiri' : 'kanan'
       }
     }
     id = requestAnimationFrame(gambar)

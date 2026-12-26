@@ -23,11 +23,17 @@
     "test:e2e": "playwright test",
     "test:pipeline": "uv run --directory pipeline pytest",
     "size": "node scripts/cek-ukuran.ts",
+    "visual": "node scripts/visual.ts",
+    "perf": "node scripts/perf.ts",
+    "qa:akurasi": "node scripts/qa-akurasi.ts",
+    "kemas": "node scripts/kemas.ts",
+    "poster": "node scripts/buat-poster.ts",
     "tinjau": "node scripts/tinjau.ts",
     "lisensi": "node scripts/lisensi-data.ts",
     "data": "uv run --directory pipeline python data.py"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@gltf-transform/core": "4.5.1",
     "@gltf-transform/extensions": "4.5.1",
     "@gltf-transform/functions": "4.5.1",

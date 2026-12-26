@@ -55,7 +55,11 @@ def segitiga(nama: str):
 
     def jalan(i: int, induk: np.ndarray):
         n = dok["nodes"][i]
-        m = induk @ matriks(n.get("translation", (0, 0, 0)), n.get("rotation", (0, 0, 0, 1)), n.get("scale", (1, 1, 1)))
+        m = induk @ matriks(
+            n.get("translation", (0, 0, 0)),
+            n.get("rotation", (0, 0, 0, 1)),
+            n.get("scale", (1, 1, 1)),
+        )
         if "mesh" in n:
             salinan = [m]
             ada = n.get("extensions", {}).get("EXT_mesh_gpu_instancing")
@@ -132,7 +136,9 @@ def main() -> None:
         poligon(u["relation/12790673"]),
         poligon(u["relation/13020659"]),
     ]
-    peta = rasterize([*masjid, *kota, *padat], (n, n), transform=transform, all_touched=True, dtype="uint8")
+    peta = rasterize(
+        [*masjid, *kota, *padat], (n, n), transform=transform, all_touched=True, dtype="uint8"
+    )
     kepala = struct.pack("<IIfff", 0x474C4148, n, SEL_M, -SETENGAH_M, -SETENGAH_M)
     biner = kepala + np.packbits(peta.ravel(), bitorder="little").tobytes()
     tujuan = KELUARAN / "aset" / "halangan.bin"
@@ -143,7 +149,9 @@ def main() -> None:
 
 def _dekat(tapak: np.ndarray) -> np.ndarray:
     p = mask.ke_dunia(shapely.centroid(tapak))
-    return (np.abs(shapely.get_x(p)) < SETENGAH_M + 60) & (np.abs(shapely.get_y(p)) < SETENGAH_M + 60)
+    return (np.abs(shapely.get_x(p)) < SETENGAH_M + 60) & (
+        np.abs(shapely.get_y(p)) < SETENGAH_M + 60
+    )
 
 
 if __name__ == "__main__":

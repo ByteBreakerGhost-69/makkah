@@ -2,7 +2,8 @@ import type { EngineBridge, KeadaanKamera, Mode, TingkatKualitas } from '@makkah
 import { create } from 'zustand'
 
 export type Panel = 'tempat' | 'waktu' | 'setelan' | { hotspot: string } | null
-export type Tahap = 'memuat' | 'siap' | 'gagal'
+/** `terputus`: unduhan awal gagal. `gagal`: perangkat tidak bisa menampilkan 3D. */
+export type Tahap = 'memuat' | 'siap' | 'terputus' | 'gagal'
 
 interface Keadaan {
   tahap: Tahap

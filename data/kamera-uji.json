@@ -1,0 +1,19 @@
+{
+  "keterangan": "Pose tetap untuk regresi visual (PRD-21). Posisi [x, y, z] meter dunia, arah dan sudut dalam derajat. Waktunya beku, jadi gambarnya selalu sama.",
+  "ukuran": [960, 540],
+  "kualitas": "tinggi",
+  "pose": [
+    { "id": "spawn-utama", "posisi": [23.6, 1.6, -29.8], "arah": 218.3, "sudut": 8.5, "mode": "jalan", "waktu": "2026-12-20T15:30:00+03:00" },
+    { "id": "kaaba-dekat", "posisi": [11.5, 1.6, 4.6], "arah": 262, "sudut": 14, "mode": "jalan", "waktu": "2026-12-20T10:00:00+03:00" },
+    { "id": "kaaba-pintu", "posisi": [11.5, 1.6, -3.6], "arah": 241, "sudut": 19, "mode": "jalan", "waktu": "2026-12-20T10:00:00+03:00" },
+    { "id": "kaaba-hijr", "posisi": [-15.5, 1.6, -21], "arah": 148, "sudut": 7, "mode": "jalan", "waktu": "2026-12-20T15:30:00+03:00" },
+    { "id": "kaaba-udara", "posisi": [34, 46, 34], "arah": 315, "sudut": -42, "mode": "terbang", "waktu": "2026-12-20T12:00:00+03:00" },
+    { "id": "riwaq", "posisi": [-46, 1.6, -64], "arah": 144, "sudut": 4, "mode": "jalan", "waktu": "2026-12-20T15:30:00+03:00" },
+    { "id": "gerbang-abdulaziz", "posisi": [-46, 1.6, 214], "arah": 14, "sudut": 9, "mode": "jalan", "waktu": "2026-12-20T15:30:00+03:00" },
+    { "id": "masjid-udara", "posisi": [66, 172, 258], "arah": 340, "sudut": -26, "mode": "terbang", "waktu": "2026-12-20T15:30:00+03:00" },
+    { "id": "menara-jam-siang", "posisi": [170, 260, 40], "arah": 208, "sudut": 8, "mode": "terbang", "waktu": "2026-12-20T09:00:00+03:00" },
+    { "id": "menara-jam-malam", "posisi": [120, 60, 60], "arah": 204, "sudut": 26, "mode": "terbang", "waktu": "2026-12-20T18:05:00+03:00" },
+    { "id": "mataf-malam", "posisi": [23.6, 1.6, -29.8], "arah": 218.3, "sudut": 8.5, "mode": "jalan", "waktu": "2026-12-20T20:00:00+03:00" },
+    { "id": "kota-udara", "posisi": [-900, 700, 1500], "arah": 35, "sudut": -24, "mode": "terbang", "waktu": "2026-12-20T15:30:00+03:00" }
+  ]
+}

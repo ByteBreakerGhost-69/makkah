@@ -1,0 +1,370 @@
+{
+  "kerangka": {
+    "lon_0": 39.8261822,
+    "lat_0": 21.422517
+  },
+  "landmark": [
+    {
+      "id": "kaaba.sisi_hajar_aswad_iraqi",
+      "nama": "Ka'bah, sisi pintu",
+      "tingkat": "A",
+      "registri": 11.68,
+      "terukur": 11.68,
+      "toleransi": 0.1168,
+      "lulus": true
+    },
+    {
+      "id": "kaaba.sisi_iraqi_syami",
+      "nama": "Ka'bah, sisi Hijr",
+      "tingkat": "A",
+      "registri": 9.9,
+      "terukur": 9.899,
+      "toleransi": 0.099,
+      "lulus": true
+    },
+    {
+      "id": "kaaba.sisi_syami_yamani",
+      "nama": "Ka'bah, sisi barat daya",
+      "tingkat": "A",
+      "registri": 12.04,
+      "terukur": 12.04,
+      "toleransi": 0.1204,
+      "lulus": true
+    },
+    {
+      "id": "kaaba.sisi_yamani_hajar_aswad",
+      "nama": "Ka'bah, sisi tenggara",
+      "tingkat": "A",
+      "registri": 10.18,
+      "terukur": 10.18,
+      "toleransi": 0.1018,
+      "lulus": true
+    },
+    {
+      "id": "kaaba.tinggi",
+      "nama": "Ka'bah, tinggi",
+      "tingkat": "A",
+      "registri": 13.1,
+      "terukur": 13.1,
+      "toleransi": 0.131,
+      "lulus": true
+    },
+    {
+      "id": "kaaba.pintu_tinggi",
+      "nama": "Pintu, tinggi",
+      "tingkat": "A",
+      "registri": 3.1,
+      "terukur": 3.1,
+      "toleransi": 0.05,
+      "lulus": true
+    },
+    {
+      "id": "kaaba.pintu_lebar",
+      "nama": "Pintu, lebar",
+      "tingkat": "A",
+      "registri": 1.9,
+      "terukur": 1.9,
+      "toleransi": 0.05,
+      "lulus": true
+    },
+    {
+      "id": "kaaba.lantai_dalam_di_atas_mataf",
+      "nama": "Pintu, ambang",
+      "tingkat": "A",
+      "registri": 2.2,
+      "terukur": 2.2,
+      "toleransi": 0.05,
+      "lulus": true
+    },
+    {
+      "id": "kaaba.hajar_aswad_tinggi",
+      "nama": "Hajar Aswad, tinggi",
+      "tingkat": "A",
+      "registri": 1.5,
+      "terukur": 1.5,
+      "toleransi": 0.05,
+      "lulus": true
+    },
+    {
+      "id": "hijr.dinding_tinggi",
+      "nama": "Hijr, tinggi dinding",
+      "tingkat": "A",
+      "registri": 1.32,
+      "terukur": 1.32,
+      "toleransi": 0.05,
+      "lulus": true
+    },
+    {
+      "id": "hijr.jari_jari_dalam",
+      "nama": "Hijr, jari-jari dalam",
+      "tingkat": "B",
+      "registri": 4.63,
+      "terukur": 4.63,
+      "toleransi": 1.5,
+      "lulus": true
+    },
+    {
+      "id": "hijr.dinding_tebal",
+      "nama": "Hijr, tebal dinding",
+      "tingkat": "A",
+      "registri": 1.5,
+      "terukur": 1.5,
+      "toleransi": 0.05,
+      "lulus": true
+    },
+    {
+      "id": "hijr.celah_timur",
+      "nama": "Hijr, celah timur",
+      "tingkat": "A",
+      "registri": 2.3,
+      "terukur": 2.3,
+      "toleransi": 0.05,
+      "lulus": true
+    },
+    {
+      "id": "hijr.celah_barat",
+      "nama": "Hijr, celah barat",
+      "tingkat": "A",
+      "registri": 2.23,
+      "terukur": 2.23,
+      "toleransi": 0.05,
+      "lulus": true
+    },
+    {
+      "id": "maqam.jarak_ke_kaaba",
+      "nama": "Maqam Ibrahim, jarak ke Ka'bah",
+      "tingkat": "B",
+      "registri": 9.34,
+      "terukur": 9.393,
+      "toleransi": 1.5,
+      "lulus": true
+    },
+    {
+      "id": "haram.menara_tinggi_gerbang_utama",
+      "nama": "Menara gerbang utama",
+      "tingkat": "A",
+      "registri": 137,
+      "terukur": 137,
+      "toleransi": 1.37,
+      "lulus": true
+    },
+    {
+      "id": "haram.menara_tinggi_fahd_safa",
+      "nama": "Menara gerbang Fahd dan Safa",
+      "tingkat": "A",
+      "registri": 98,
+      "terukur": 98,
+      "toleransi": 0.98,
+      "lulus": true
+    },
+    {
+      "id": "haram.menara_tinggi_perluasan_ketiga",
+      "nama": "Menara perluasan ketiga",
+      "tingkat": "A",
+      "registri": 135,
+      "terukur": 135,
+      "toleransi": 1.35,
+      "lulus": true
+    },
+    {
+      "id": "abraj.jam",
+      "nama": "Menara jam",
+      "tingkat": "A",
+      "registri": 601,
+      "terukur": 601,
+      "toleransi": 6.01,
+      "lulus": true
+    },
+    {
+      "id": "abraj.muka_jam",
+      "nama": "Muka jam, sisi",
+      "tingkat": "A",
+      "registri": 43,
+      "terukur": 43.002,
+      "toleransi": 0.43,
+      "lulus": true
+    },
+    {
+      "id": "abraj.zamzam",
+      "nama": "Menara Zamzam",
+      "tingkat": "A",
+      "registri": 279,
+      "terukur": 279.004,
+      "toleransi": 2.79,
+      "lulus": true
+    },
+    {
+      "id": "abraj.hajar",
+      "nama": "Menara Hajar",
+      "tingkat": "A",
+      "registri": 276,
+      "terukur": 275.996,
+      "toleransi": 2.7600000000000002,
+      "lulus": true
+    },
+    {
+      "id": "abraj.qibla",
+      "nama": "Menara Qibla",
+      "tingkat": "A",
+      "registri": 232,
+      "terukur": 232.003,
+      "toleransi": 2.32,
+      "lulus": true
+    },
+    {
+      "id": "abraj.maqam",
+      "nama": "Menara Maqam",
+      "tingkat": "A",
+      "registri": 232,
+      "terukur": 232.003,
+      "toleransi": 2.32,
+      "lulus": true
+    },
+    {
+      "id": "abraj.safa",
+      "nama": "Menara Safa",
+      "tingkat": "A",
+      "registri": 232,
+      "terukur": 232.003,
+      "toleransi": 2.32,
+      "lulus": true
+    },
+    {
+      "id": "abraj.marwah",
+      "nama": "Menara Marwah",
+      "tingkat": "A",
+      "registri": 232,
+      "terukur": 232.003,
+      "toleransi": 2.32,
+      "lulus": true
+    }
+  ],
+  "jarak": [
+    {
+      "dari": "Pusat Ka'bah",
+      "ke": "Menara jam",
+      "geodesik_m": 490.9,
+      "dunia_m": 490.9,
+      "selisih_persen": 0,
+      "lulus": true
+    },
+    {
+      "dari": "Pusat Ka'bah",
+      "ke": "Jamrah Wustha",
+      "geodesik_m": 4857.8,
+      "dunia_m": 4857.8,
+      "selisih_persen": 0.00001,
+      "lulus": true
+    },
+    {
+      "dari": "Pusat Ka'bah",
+      "ke": "Masjid Namirah",
+      "geodesik_m": 16445.2,
+      "dunia_m": 16445.2,
+      "selisih_persen": 0.00009,
+      "lulus": true
+    },
+    {
+      "dari": "Pusat Ka'bah",
+      "ke": "Puncak Jabal ar-Rahmah",
+      "geodesik_m": 18010.9,
+      "dunia_m": 18010.9,
+      "selisih_persen": 0.00011,
+      "lulus": true
+    },
+    {
+      "dari": "Pusat Ka'bah",
+      "ke": "Puncak Jabal Nur",
+      "geodesik_m": 5229.1,
+      "dunia_m": 5229.1,
+      "selisih_persen": 0,
+      "lulus": true
+    },
+    {
+      "dari": "Menara jam",
+      "ke": "Jamrah Wustha",
+      "geodesik_m": 4929,
+      "dunia_m": 4929,
+      "selisih_persen": 0.00001,
+      "lulus": true
+    },
+    {
+      "dari": "Menara jam",
+      "ke": "Masjid Namirah",
+      "geodesik_m": 16283.1,
+      "dunia_m": 16283.2,
+      "selisih_persen": 0.00009,
+      "lulus": true
+    },
+    {
+      "dari": "Menara jam",
+      "ke": "Puncak Jabal ar-Rahmah",
+      "geodesik_m": 17875.3,
+      "dunia_m": 17875.3,
+      "selisih_persen": 0.00011,
+      "lulus": true
+    },
+    {
+      "dari": "Menara jam",
+      "ke": "Puncak Jabal Nur",
+      "geodesik_m": 5643.2,
+      "dunia_m": 5643.2,
+      "selisih_persen": 0,
+      "lulus": true
+    },
+    {
+      "dari": "Jamrah Wustha",
+      "ke": "Masjid Namirah",
+      "geodesik_m": 12243.7,
+      "dunia_m": 12243.7,
+      "selisih_persen": 0.00013,
+      "lulus": true
+    },
+    {
+      "dari": "Jamrah Wustha",
+      "ke": "Puncak Jabal ar-Rahmah",
+      "geodesik_m": 13639.8,
+      "dunia_m": 13639.8,
+      "selisih_persen": 0.00015,
+      "lulus": true
+    },
+    {
+      "dari": "Jamrah Wustha",
+      "ke": "Puncak Jabal Nur",
+      "geodesik_m": 4326,
+      "dunia_m": 4326,
+      "selisih_persen": 0.00002,
+      "lulus": true
+    },
+    {
+      "dari": "Masjid Namirah",
+      "ke": "Puncak Jabal ar-Rahmah",
+      "geodesik_m": 1853.6,
+      "dunia_m": 1853.6,
+      "selisih_persen": 0.0003,
+      "lulus": true
+    },
+    {
+      "dari": "Masjid Namirah",
+      "ke": "Puncak Jabal Nur",
+      "geodesik_m": 16023,
+      "dunia_m": 16023.1,
+      "selisih_persen": 0.00011,
+      "lulus": true
+    },
+    {
+      "dari": "Puncak Jabal ar-Rahmah",
+      "ke": "Puncak Jabal Nur",
+      "geodesik_m": 17213.7,
+      "dunia_m": 17213.7,
+      "selisih_persen": 0.00014,
+      "lulus": true
+    }
+  ],
+  "kota": {
+    "bangunan": 162784,
+    "dibuang_karena_sudah_rata": 18561,
+    "tingkat_B": 165,
+    "tingkat_C": 162619
+  }
+}

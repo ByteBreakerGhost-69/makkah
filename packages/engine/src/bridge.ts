@@ -19,6 +19,8 @@ export type PerintahEngine =
   /** Joystick atau tombol layar. -1 sampai 1. */
   | { jenis: 'gerak'; maju: number; samping: number }
   | { jenis: 'jalanKe'; x: number; z: number }
+  /** Hanya berlaku di harness: melepas perangkat GPU untuk menguji pemulihan. */
+  | { jenis: 'ujiHilang' }
 
 export interface KeadaanKamera {
   readonly pose: Pose
@@ -37,8 +39,8 @@ export type EventEngine =
   | { jenis: 'waktu'; waktu: number }
   | { jenis: 'kualitas'; tingkat: TingkatKualitas; otomatis: boolean }
   | { jenis: 'jaringan'; putus: boolean }
-  | { jenis: 'pulih' }
-  | { jenis: 'gagal'; alasan: string }
+  /** GPU melepas perangkatnya. Engine ini tidak bisa dipakai lagi dan harus dibuat ulang. */
+  | { jenis: 'hilang' }
 
 export interface Statistik {
   readonly frameDigambar: number
@@ -57,7 +59,7 @@ export interface EngineBridge {
   perintah(perintah: PerintahEngine): void
   /** Mengembalikan fungsi untuk berhenti mendengarkan. */
   pada(pendengar: (event: EventEngine) => void): () => void
-  /** Posisi layar (piksel CSS) dari titik dunia, atau undefined bila di belakang kamera atau terhalang. */
+  /** Posisi layar (piksel CSS) dari titik dunia, atau undefined bila di luar layar atau terhalang Ka'bah. */
   keLayar(x: number, y: number, z: number): { x: number; y: number; jarak: number } | undefined
   statistik(): Statistik
   dispose(): void

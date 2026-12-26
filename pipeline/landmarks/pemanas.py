@@ -7,7 +7,17 @@ Susunan atributnya harus sama dengan landmark asli, jadi berkas ini lewat jalur 
 from kit.mesh import BAHAN, Susunan
 from landmarks.dasar import Instans, bersihkan, ekspor
 
-TANPA_INSTANS = {"kiswah", "lantai", "lantai-mataf", "hotel", "jam", "batu-hitam", "kaca"}
+TANPA_INSTANS = {
+    "kiswah",
+    "lantai",
+    "lantai-mataf",
+    "hotel",
+    "jam",
+    "batu-hitam",
+    "kaca",
+    "pintu",
+    "batu-hajar",
+}
 
 
 def bangun() -> dict:

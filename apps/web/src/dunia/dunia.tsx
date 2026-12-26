@@ -1,5 +1,5 @@
 import type { TingkatKualitas } from '@makkah/engine'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { baca, simpan } from './ingatan.ts'
 import { pasangEngine, useDunia } from './keadaan.ts'
 import { titikMuncul } from './muncul.ts'
@@ -9,6 +9,8 @@ const MENEPI_MS = 4000
 /** Kanvas dan sambungannya ke store. Tidak pernah dirender ulang selama dunia hidup. */
 export function Dunia() {
   const wadah = useRef<HTMLDivElement>(null)
+  /** Naik saat GPU hilang, sehingga engine dibuat ulang di pose dan waktu yang sama. */
+  const [generasi, setGenerasi] = useState(0)
 
   useEffect(() => {
     const batal = new AbortController()
@@ -28,9 +30,11 @@ export function Dunia() {
       const ingatan = baca()
       const { mata, pandang } = titikMuncul(el.clientWidth, el.clientHeight)
       const awal = memandang(worldPosition(mata[0], mata[1], mata[2]), worldPosition(pandang[0], pandang[1], pandang[2]), 'jalan')
-      const pose = dariUrl(location.hash) ?? (ingatan.pose ? dariUrl(ingatan.pose) : undefined) ?? awal
+      const sebelum = useDunia.getState()
+      const pose = (sebelum.kamera && dariUrl(sebelum.kamera.url)) ?? dariUrl(location.hash) ?? (ingatan.pose ? dariUrl(ingatan.pose) : undefined) ?? awal
       const tingkat = (q.get('kualitas') ?? ingatan.kualitas) as TingkatKualitas | null
-      const waktu = q.has('waktu') ? Date.parse(q.get('waktu')!) : Date.now()
+      const waktu = sebelum.kamera ? sebelum.waktu : q.has('waktu') ? Date.parse(q.get('waktu')!) : Date.now()
+      const waktuHidup = sebelum.kamera ? sebelum.waktuHidup : !harness && !q.has('waktu')
       const e = await buatEngine(el, {
         dunia: `${import.meta.env.BASE_URL}dunia/`,
         pose,
@@ -44,8 +48,8 @@ export function Dunia() {
       buang = () => e.dispose()
       pasangEngine(e)
       if (harness) Object.assign(window, { engine: e, dunia: useDunia })
-      useDunia.setState({ waktu, waktuHidup: !harness && !q.has('waktu'), ...(tingkat ? { kualitas: tingkat, kualitasOtomatis: false } : {}) })
-      if (!harness && !q.has('waktu')) e.perintah({ jenis: 'waktu', waktu, hidup: true })
+      useDunia.setState({ waktu, waktuHidup, ...(tingkat ? { kualitas: tingkat, kualitasOtomatis: false } : {}) })
+      if (waktuHidup) e.perintah({ jenis: 'waktu', waktu, hidup: true })
 
       e.pada((event) => {
         switch (event.jenis) {
@@ -67,8 +71,8 @@ export function Dunia() {
           case 'jaringan':
             useDunia.setState({ putus: event.putus })
             break
-          case 'gagal':
-            useDunia.setState({ tahap: 'gagal' })
+          case 'hilang':
+            setGenerasi((n) => n + 1)
             break
         }
       })
@@ -93,8 +97,11 @@ export function Dunia() {
     }
 
     mulai().catch((galat: unknown) => {
+      if (batal.signal.aborted) return
       console.error(galat)
-      if (!batal.signal.aborted) useDunia.setState({ tahap: 'gagal' })
+      // Galat jaringan saat mengunduh modul atau data selalu berupa TypeError dari fetch atau import.
+      const jaringan = !navigator.onLine || (galat instanceof Error && /fetch|import|network|HTTP \d/i.test(galat.message))
+      useDunia.setState({ tahap: jaringan ? 'terputus' : 'gagal' })
     })
 
     let diam: ReturnType<typeof setTimeout>
@@ -116,7 +123,7 @@ export function Dunia() {
       pasangEngine(undefined)
       buang()
     }
-  }, [])
+  }, [generasi])
 
   return <div ref={wadah} className="kanvas" aria-hidden="true" />
 }

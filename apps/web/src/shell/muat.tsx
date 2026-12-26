@@ -29,8 +29,13 @@ export function Muat() {
         <h1>Makkah 1:1</h1>
         <p>Berdirilah di Mataf, dan kenali jalannya sebelum berangkat.</p>
         <p className="muat-angka" role="status">
-          {tahap === 'siap' ? 'Siap' : byte > 0 ? `Memuat, ${mb.format(byte / 1e6)} MB` : 'Menyiapkan'}
+          {tahap === 'terputus' ? 'Unduhan terhenti. Periksa sambungan internet Anda.' : tahap === 'siap' ? 'Siap' : byte > 0 ? `Memuat, ${mb.format(byte / 1e6)} MB` : 'Menyiapkan'}
         </p>
+        {tahap === 'terputus' && (
+          <button type="button" className="tombol" onClick={() => location.reload()}>
+            Coba lagi
+          </button>
+        )}
         {lama && tahap === 'memuat' && (
           <button type="button" className="tombol" onClick={() => aturKualitas('rendah')}>
             Pakai mode ringan

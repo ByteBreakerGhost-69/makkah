@@ -23,6 +23,8 @@ export function periksa(akar: string, { produksi = false } = {}): string[] {
 
   function periksaId(berkas: string, daftar: string[]) {
     for (const id of daftar) {
+      // Dibuat di proyek ini, tanpa bahan pihak ketiga.
+      if (id === 'proyek') continue
       const s = sumber.get(id)
       if (!s) galat.push(`${berkas}: sumber "${id}" tidak ada di data/sumber.json`)
       else if (!s.dipakai) galat.push(`${berkas}: sumber "${id}" dilarang`)
@@ -55,14 +57,20 @@ export function periksa(akar: string, { produksi = false } = {}): string[] {
     ...cari('apps/web/public/**/*'),
     ...cari(`{apps,packages}/*/src/**/*.{${MEDIA}}`),
   ])
+  // Nama berkas dunia memuat hash isinya, jadi di aset.json bagian itu ditulis `*`.
+  const pola = Object.entries(aset)
+    .filter(([k]) => k.includes('*'))
+    .map(([k, s]) => ({ nama: k, sumber: s, cocok: new RegExp(`^${k.replaceAll(/[.+?^${}()|[\]\\]/g, '\\$&').replaceAll('*', '[^/]*')}$`) }))
   for (const berkas of berkasAset) {
     if (folderTile.some((f) => berkas.startsWith(f))) continue
-    const daftar = aset[berkas]
+    const daftar = aset[berkas] ?? pola.find((p) => p.cocok.test(berkas))?.sumber
     if (daftar) periksaId(berkas, daftar)
     else galat.push(`${berkas}: belum terdaftar di data/aset.json`)
   }
   for (const berkas of Object.keys(aset)) {
-    if (!berkasAset.has(berkas)) galat.push(`data/aset.json: ${berkas} tidak ada`)
+    const ada = berkas.includes('*') ? [...berkasAset].some((b) => pola.find((p) => p.nama === berkas)!.cocok.test(b)) : berkasAset.has(berkas)
+    // Dunia tidak selalu ada di mesin yang memeriksa, karena dibuat oleh pipeline.
+    if (!ada && !berkas.includes('/dunia/')) galat.push(`data/aset.json: ${berkas} tidak ada`)
   }
 
   const lisensi = join(akar, 'LISENSI-DATA.md')

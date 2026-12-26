@@ -70,9 +70,11 @@ export class BahanLandmark {
     const sorot = mix(0.34, 1, exp(jauh.div(-150)))
       .mul(mix(0.62, 1, clamp(normalWorldGeometry.y.mul(0.5).add(0.5), 0, 1)))
       .mul(mix(1, 0.45, smoothstep(15, 130, positionWorld.y)))
+      // Atap tidak disorot; yang sampai ke sana hanya pantulan.
+      .mul(mix(1, 0.3, smoothstep(5, 14, positionWorld.y).mul(smoothstep(0.5, 0.95, normalWorldGeometry.y))))
       .mul(smoothstep(900, 420, jauh))
       .mul(lampu)
-      .mul(0.62)
+      .mul(0.36)
     // Siang hari lantai marmer memantulkan matahari ke dinding, langit-langit, dan sisi yang teduh.
     const balik = clamp(float(0.62).sub(normalWorldGeometry.y.mul(0.5)), 0, 1).mul(smoothstep(520, 140, jauh)).mul(smoothstep(70, 4, positionWorld.y))
     const terangi = (albedo: Node<'vec3'>) => albedo.mul(vec3(1, 0.965, 0.9).mul(sorot).add(pantulLantai.mul(balik)))
@@ -135,13 +137,15 @@ export class BahanLandmark {
       })
       m.metalnessNode = kl
     }
-    kilap('perak', [0.7, 0.7, 0.68], { logam: 0.9, pantul: 0.62 })
+    kilap('perak', [0.56, 0.555, 0.54], { kasar: 0.38, logam: 0.85, pantul: 0.4 })
+    kilap('batu-hajar', [0.024, 0.016, 0.013], { kasar: 0.22 })
     kilap('emas', EMAS, { kasar: 0.24, logam: 1, pantul: 0.72 })
     kilap('kaca', [0.02, 0.035, 0.036], { kasar: 0.12, kaca: 1, malam: 0.12 })
     kilap('lampu', [0.9, 0.85, 0.75], { kasar: 0.6, pijar: [1, 0.86, 0.62] })
     kilap('lampu-hijau', [0.3, 0.8, 0.45], { kasar: 0.6, pijar: [0.12, 1, 0.38] })
 
     this.#kerawang(buat, lampu)
+    this.#pintu(buat, lingkungan)
     this.#kiswah(buat, lingkungan)
     this.#lantai(buat, s, langit, derau, fresnel)
     this.#hotel(buat, derau, lampu)
@@ -153,12 +157,32 @@ export class BahanLandmark {
     const m = uvMeter
     const sel = fract(m.div(0.62)).sub(0.5).mul(0.62)
     const kotakA = abs(max(abs(sel.x), abs(sel.y)).sub(0.17))
-    const kotakB = abs(abs(sel.x).add(abs(sel.y)).mul(0.7071).sub(0.17))
+    const kotakB = abs(abs(sel.x).add(abs(sel.y)).mul(Math.SQRT1_2).sub(0.17))
     const kisi = max(garis(min(kotakA, kotakB), float(0.05)), garis(min(abs(sel.x).sub(0.31), abs(sel.y).sub(0.31)).abs(), float(0.045)))
     const rangka = max(garisUlang(m.x, float(1.55), float(0.12)), garisUlang(m.y, float(2.3), float(0.14)))
     const kayu = max(kisi, rangka)
     const warna = mix(vec3(0.022, 0.02, 0.018), vec3(0.16, 0.115, 0.075), kayu)
     buat('perunggu', warna, 0.6, { pijar: vec3(1, 0.66, 0.34).mul(float(1).sub(kayu)).mul(lampu).mul(0.42) })
+  }
+
+  /** Daun pintu emas: tiga panel berbingkai dengan medali bintang, tanpa huruf. */
+  #pintu(buat: Pembuat, lingkungan: () => Node<'vec3'>) {
+    const { x: u, y: v } = uvMeter
+    const [t0, t1] = [3.1 * 0.36, 3.1 * 0.7]
+    const batas = select(v.lessThan(t0), vec2(0.06, t0 - 0.03), select(v.lessThan(t1), vec2(t0 + 0.03, t1 - 0.03), vec2(t1 + 0.03, 3.04)))
+    const p = vec2(u, v.sub(batas.x.add(batas.y).mul(0.5)))
+    const setengah = vec2(float(0.36), batas.y.sub(batas.x).mul(0.5))
+    const tepi = kotakBulat(p, setengah, float(0.03))
+    const r = length(p)
+    const bintang = r.sub(cos(atan(p.y, p.x).mul(8)).mul(0.035).add(0.19))
+    const kisi = max(garisUlang(p.x.add(p.y), float(0.085), float(0.012)), garisUlang(p.x.sub(p.y), float(0.085), float(0.012)))
+    const relung = max(
+      max(garis(tepi, float(0.022)), garis(tepi.add(0.05), float(0.01))),
+      max(max(garis(bintang, float(0.014)), garis(r.sub(0.1), float(0.01))), kisi.mul(isi(tepi.add(0.06))).mul(float(1).sub(isi(bintang.sub(0.02)))).mul(0.6)),
+    )
+    const warna = vec3(0.9, 0.63, 0.25).mul(mix(1, 0.42, relung))
+    const m = buat('pintu', warna, mix(0.3, 0.6, relung), { pijar: lingkungan().mul(warna).mul(0.7) })
+    m.metalnessNode = float(1)
   }
 
   /**
@@ -205,7 +229,7 @@ export class BahanLandmark {
     const hx = fract(u.div(kartus).add(0.5)).sub(0.5).mul(kartus)
     const runcing = kotakBulat(vec2(abs(hx).add(abs(hy).mul(0.42)), hy), vec2(1.12, 0.32), float(0.05))
     const bintang = vec2(abs(hx).sub(kartus / 2), hy)
-    const segi = min(max(abs(bintang.x), abs(bintang.y)), abs(bintang.x).add(abs(bintang.y)).mul(0.7071)).sub(0.085)
+    const segi = min(max(abs(bintang.x), abs(bintang.y)), abs(bintang.x).add(abs(bintang.y)).mul(Math.SQRT1_2)).sub(0.085)
     const tepiHizam = max(garis(abs(hy).sub(0.44), float(0.045)), garis(abs(hy).sub(0.385), float(0.014)))
     const isiKartus = sulur(vec2(hx, hy), float(0.62), float(0.2), float(0.022)).mul(isi(runcing.add(0.05)))
     const pola = max(max(tepiHizam, garis(runcing, float(0.03))), max(isiKartus, max(isi(segi), garis(segi.sub(0.045), float(0.012)))))
@@ -306,7 +330,7 @@ export class BahanLandmark {
     const a = acak2(sel.mod(283))
     const menyala = mix(step(0.66, a).mul(mix(0.35, 1, fract(a.mul(71)))), float(0.23), lebur)
     buat('hotel', mix(batu, vec3(0.085, 0.1, 0.11), kaca), mix(0.75, 0.2, kaca.mul(float(1).sub(lebur))), {
-      pijar: vec3(1, 0.74, 0.44).mul(menyala).mul(kaca).mul(lampu).mul(0.75).add(batu.mul(vec3(1, 0.85, 0.62)).mul(lampu).mul(0.1)),
+      pijar: vec3(1, 0.74, 0.44).mul(menyala).mul(kaca).mul(lampu).mul(0.55).add(batu.mul(vec3(1, 0.85, 0.62)).mul(lampu).mul(0.055)),
     })
   }
 

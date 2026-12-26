@@ -74,7 +74,9 @@ def sepanjang(garis, lebar: float, *, tutup=True, minimal=0.45):
             yield ax + t * math.cos(arah), ay + t * math.sin(arah), arah, w
 
 
-def dinding(s: Susunan, garis, z0: float, z1: float, bahan: str, *, tutup=True, geser_u=True) -> None:
+def dinding(
+    s: Susunan, garis, z0: float, z1: float, bahan: str, *, tutup=True, geser_u=True
+) -> None:
     """Dinding polos menghadap ke kanan arah garis, dengan u menerus sepanjang garis."""
     u = 0.0
     n = len(garis)

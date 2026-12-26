@@ -8,7 +8,9 @@ from pyproj import Geod, Proj
 from geo import crs
 
 VEKTOR = json.loads(
-    (Path(__file__).resolve().parents[2] / "data" / "vektor-uji-crs.json").read_text(encoding="utf-8")
+    (Path(__file__).resolve().parents[2] / "data" / "vektor-uji-crs.json").read_text(
+        encoding="utf-8"
+    )
 )
 
 

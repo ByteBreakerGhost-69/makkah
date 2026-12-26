@@ -28,6 +28,17 @@ export function Atribusi() {
           </p>
         </section>
       ))}
+      <section>
+        <h2>Huruf</h2>
+        <p>
+          <a href="https://www.brailleinstitute.org/freefont/">Atkinson Hyperlegible Next</a> dari Braille Institute dan{' '}
+          <a href="https://software.sil.org/scheherazade/">Scheherazade New</a> dari SIL Global. Keduanya berlisensi{' '}
+          <a href="https://openfontlicense.org/open-font-license-official-text/" lang="en">
+            SIL Open Font License 1.1
+          </a>
+          .
+        </p>
+      </section>
       <p>
         <a href="/">Kembali ke dunia 3D</a>
       </p>

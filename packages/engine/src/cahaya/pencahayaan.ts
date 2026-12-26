@@ -22,6 +22,9 @@ export function arahDari({ tinggi, azimut }: PosisiLangit, hasil: Vector3): Vect
   return hasil.set(Math.sin(a) * Math.cos(t), Math.sin(t), -Math.cos(a) * Math.cos(t))
 }
 
+/** Luminansi relatif Rec. 709. */
+const terangWarna = (w: readonly number[]) => 0.2126 * w[0]! + 0.7152 * w[1]! + 0.0722 * w[2]!
+
 /** Matahari, bulan, langit, dan eksposur untuk satu waktu di Makkah. */
 export class Pencahayaan {
   readonly langit = new Langit(DEBU_BAWAAN)
@@ -120,8 +123,7 @@ export class Pencahayaan {
 
   /** Eksposur dari cahaya yang jatuh, bukan dari isi layar, jadi tidak berdenyut saat menoleh. */
   #hitungEksposur(langit: readonly number[], langsung: readonly number[], siang: number): number {
-    const lum = (w: readonly number[]) => 0.2126 * w[0]! + 0.7152 * w[1]! + 0.0722 * w[2]!
-    const datar = lum(langit) + lum(langsung) * Math.max(0.12, this.#arah.y) * siang
+    const datar = terangWarna(langit) + terangWarna(langsung) * Math.max(0.12, this.#arah.y) * siang
     const terang = datar * KUAT + 0.55 * this.lampu.value + 0.004
     // Mata menyesuaikan diri, tetapi tidak sepenuhnya: senja tetap terasa lebih gelap dari siang.
     return jepit(1.85 / terang ** 0.88, 0.2, 3.4)

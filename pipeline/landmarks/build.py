@@ -1,6 +1,6 @@
 """Membangun landmark di Blender.
 
-    blender --background --factory-startup --python-exit-code 1 --python landmarks/build.py -- [nama ...]
+blender --background --factory-startup --python-exit-code 1 --python landmarks/build.py -- [nama ...]
 """
 
 import importlib

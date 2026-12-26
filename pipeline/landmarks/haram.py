@@ -56,12 +56,18 @@ def riwaq() -> dict:
     kolom_dalam = Susunan()
     unsur.kolom(kolom_dalam, 3.6, 0.23, 7, ringkas=True)
     kubah = Susunan()
-    unsur.kubah(kubah, 1.0, 0.92, tambur=0.28, sisi=12, ruas=4, lancip=0.35, mustaka=0.42, sabit=False)
+    unsur.kubah(
+        kubah, 1.0, 0.92, tambur=0.28, sisi=12, ruas=4, lancip=0.35, mustaka=0.42, sabit=False
+    )
     merlon = Susunan()
     unsur.merlon(merlon, 0.78, 0.95, 0.2, "batu-krem")
     ik, il = Instans("riwaq-kolom", kolom), Instans("riwaq-lengkung", lengkung)
     ikd = Instans("riwaq-kolom-dalam", kolom_dalam)
-    ip, ib, im = Instans("riwaq-lengkung-dalam", lengkung_polos), Instans("riwaq-kubah", kubah), Instans("riwaq-merlon", merlon)
+    ip, ib, im = (
+        Instans("riwaq-lengkung-dalam", lengkung_polos),
+        Instans("riwaq-kubah", kubah),
+        Instans("riwaq-merlon", merlon),
+    )
     s = Susunan()
     for r in range(len(dalam) - 1):
         a, b, c, d = dalam[r], dalam[r + 1], luar[r + 1], luar[r]
@@ -81,20 +87,34 @@ def riwaq() -> dict:
                 arah = math.atan2(q[1] - p[1], q[0] - p[0])
                 # Muka depan modul harus menghadap Mataf di lajur pertama.
                 t = tengah(p, q, 0.5)
-                hadap = arah if (-t[0] * math.sin(arah) + t[1] * math.cos(arah)) > 0 else arah + math.pi
+                hadap = (
+                    arah if (-t[0] * math.sin(arah) + t[1] * math.cos(arah)) > 0 else arah + math.pi
+                )
                 (il if j == 0 else ip).taruh(*t, 3.6, hadap, (w / 4.6, 1, 1))
         for j in range(lajur):
             for i in range(n + 1 if akhir else n):
                 p, q = kisi[j][i], kisi[j + 1][i]
-                ip.taruh(*tengah(p, q, 0.5), 3.6, math.atan2(q[1] - p[1], q[0] - p[0]), (jarak(p, q) / 4.6, 1, 1))
+                ip.taruh(
+                    *tengah(p, q, 0.5),
+                    3.6,
+                    math.atan2(q[1] - p[1], q[0] - p[0]),
+                    (jarak(p, q) / 4.6, 1, 1),
+                )
             for i in range(n):
                 sudut = [kisi[j][i], kisi[j][i + 1], kisi[j + 1][i + 1], kisi[j + 1][i]]
                 c0 = (sum(x for x, _ in sudut) / 4, sum(y for _, y in sudut) / 4)
                 lebar = min(jarak(sudut[0], sudut[1]), jarak(sudut[1], sudut[2])) * 0.40
-                ib.taruh(*c0, ATAP_RIWAQ + 0.12, 0, (lebar, lebar, min(lebar, (PUNCAK_RIWAQ - ATAP_RIWAQ) / 1.62)))
+                ib.taruh(
+                    *c0,
+                    ATAP_RIWAQ + 0.12,
+                    0,
+                    (lebar, lebar, min(lebar, (PUNCAK_RIWAQ - ATAP_RIWAQ) / 1.62)),
+                )
         # Atap dan langit-langit satu ruas.
         ruas = [a, b, c, d]
-        putar = sum(ruas[k][0] * ruas[(k + 1) % 4][1] - ruas[(k + 1) % 4][0] * ruas[k][1] for k in range(4))
+        putar = sum(
+            ruas[k][0] * ruas[(k + 1) % 4][1] - ruas[(k + 1) % 4][0] * ruas[k][1] for k in range(4)
+        )
         ruas = ruas if putar > 0 else ruas[::-1]
         s.poligon([(*p, ATAP_RIWAQ + 0.12) for p in ruas], "plester")
         s.poligon([(*p, ATAP_RIWAQ) for p in reversed(ruas)], "plester")
@@ -115,7 +135,9 @@ def riwaq() -> dict:
     return ekspor("riwaq")
 
 
-def modul_fasad(lebar: float, tinggi: float, *, bukaan: float, pangkal: float, isi="perunggu", runcing=0.7) -> Susunan:
+def modul_fasad(
+    lebar: float, tinggi: float, *, bukaan: float, pangkal: float, isi="perunggu", runcing=0.7
+) -> Susunan:
     """Modul dinding luar: lengkungan dalam, kerawang di belakangnya, dan pelipit."""
     s = Susunan()
     t = 0.7
@@ -136,13 +158,30 @@ def pasang_fasad(garis, lantai, *, tutup=True, nama="fasad", lebar=6.4, buka=())
     """`lantai` berisi (z0, tinggi, bukaan, pangkal, isi). `buka` titik gerbang yang dibiarkan terbuka."""
     hasil = []
     for k, (z0, tinggi, bukaan, pangkal, isi) in enumerate(lantai):
-        ada = Instans(f"{nama}-{k}", modul_fasad(lebar, tinggi, bukaan=bukaan, pangkal=pangkal, isi=isi))
+        ada = Instans(
+            f"{nama}-{k}", modul_fasad(lebar, tinggi, bukaan=bukaan, pangkal=pangkal, isi=isi)
+        )
         for x, y, arah, w in sepanjang(garis, lebar, tutup=tutup):
             if k == 0 and any(math.hypot(x - gx, y - gy) < r for gx, gy, r in buka):
                 continue
             ada.taruh(x, y, z0, arah, (w / lebar, 1, 1))
         hasil.append(ada)
     return hasil
+
+
+def dinding_belakang(s: Susunan, garis, z0: float, z1: float, *, buka=()) -> None:
+    """Dinding polos tepat di belakang modul fasad, menutup celah di sudut-sudut denah."""
+    dalam = mundur(garis, 0.62)
+    n = len(dalam)
+    for i in range(n):
+        a, b = dalam[i], dalam[(i + 1) % n]
+        potong = max(1, int(jarak(a, b) / 3))
+        for k in range(potong):
+            p, q = tengah(a, b, k / potong), tengah(a, b, (k + 1) / potong)
+            t = tengah(p, q, 0.5)
+            if any(math.hypot(t[0] - gx, t[1] - gy) < r for gx, gy, r in buka):
+                continue
+            s.poligon([(*p, z0), (*q, z0), (*q, z1), (*p, z1)], "marmer-abu")
 
 
 def pagar_atap(garis, z: float, *, lebar=1.5, tinggi=1.35, tutup=True, nama="pagar") -> Instans:
@@ -154,11 +193,17 @@ def pagar_atap(garis, z: float, *, lebar=1.5, tinggi=1.35, tutup=True, nama="pag
     return i
 
 
-def gerbang_besar(s: Susunan, x: float, y: float, arah: float, lebar: float, tinggi: float, dalam: float) -> None:
+def gerbang_besar(
+    s: Susunan, x: float, y: float, arah: float, lebar: float, tinggi: float, dalam: float
+) -> None:
     """Portal menonjol berlengkung tiga, dengan bukaan tengah yang bisa dilewati."""
     g = Susunan()
     tepi = lebar * 0.24
-    for geser, w, h in ((-(lebar - tepi) / 2, tepi, 0.8), (0, lebar - 2 * tepi, 1.0), ((lebar - tepi) / 2, tepi, 0.8)):
+    for geser, w, h in (
+        (-(lebar - tepi) / 2, tepi, 0.8),
+        (0, lebar - 2 * tepi, 1.0),
+        ((lebar - tepi) / 2, tepi, 0.8),
+    ):
         m = Susunan()
         t = tinggi * h
         unsur.dinding_lengkung(
@@ -168,7 +213,15 @@ def gerbang_besar(s: Susunan, x: float, y: float, arah: float, lebar: float, tin
         unsur.lis(m, w, t - 0.9, 0.9, 0.35, dalam, "marmer")
         g.gabung(m, (geser, 0, 0))
         d = dalam / 2
-        g.poligon([(geser - w / 2, -d, t), (geser + w / 2, -d, t), (geser + w / 2, d, t), (geser - w / 2, d, t)], "marmer")
+        g.poligon(
+            [
+                (geser - w / 2, -d, t),
+                (geser + w / 2, -d, t),
+                (geser + w / 2, d, t),
+                (geser - w / 2, d, t),
+            ],
+            "marmer",
+        )
         for x0, naik in ((geser - w / 2, True), (geser + w / 2, False)):
             q = [(x0, d, 0), (x0, -d, 0), (x0, -d, t), (x0, d, t)]
             g.poligon(q if naik else q[::-1], "marmer-abu")
@@ -222,11 +275,32 @@ def gedung_mataf() -> dict:
     # Muka yang menghadap Mataf: lantai dasar terbuka, dua lantai di atasnya berkerawang rendah.
     ke_mataf = lubang if _luas(lubang) < 0 else lubang[::-1]
     terbuka = Susunan()
-    unsur.dinding_lengkung(terbuka, lebar=6.6, tinggi=9.6, bukaan=5.2, pangkal=4.6, runcing=0.68, tebal=0.9, ruas=7, bahan="marmer-abu")
+    unsur.dinding_lengkung(
+        terbuka,
+        lebar=6.6,
+        tinggi=9.6,
+        bukaan=5.2,
+        pangkal=4.6,
+        runcing=0.68,
+        tebal=0.9,
+        ruas=7,
+        bahan="marmer-abu",
+    )
     unsur.lis(terbuka, 6.6, 8.9, 0.7, 0.28, 0.9, "marmer")
     i0 = Instans("mataf-lantai-0", terbuka)
     atas = Susunan()
-    unsur.dinding_lengkung(atas, lebar=6.6, tinggi=5.7, bukaan=5.0, pangkal=2.2, runcing=0.62, tebal=0.8, ruas=6, bahan="marmer-abu", belakang=False)
+    unsur.dinding_lengkung(
+        atas,
+        lebar=6.6,
+        tinggi=5.7,
+        bukaan=5.0,
+        pangkal=2.2,
+        runcing=0.62,
+        tebal=0.8,
+        ruas=6,
+        bahan="marmer-abu",
+        belakang=False,
+    )
     unsur.lis(atas, 6.6, 5.2, 0.5, 0.24, 0.8, "marmer")
     atas.kotak(-2.5, -0.12, 0, 2.5, 0.02, 1.15, "marmer", bawah=False)
     atas.poligon([(-3.35, 3.2, 0), (3.35, 3.2, 0), (3.35, 3.2, 5.7), (-3.35, 3.2, 5.7)], "gelap")
@@ -234,25 +308,49 @@ def gedung_mataf() -> dict:
         q = [(x, 0.3, 0), (x, 3.25, 0), (x, 3.25, 5.7), (x, 0.3, 5.7)]
         atas.poligon(q if not naik else q[::-1], "gelap")
     atas.poligon([(-3.3, 0.4, 5.6), (-3.3, 3.2, 5.6), (3.3, 3.2, 5.6), (3.3, 0.4, 5.6)], "plester")
-    atas.poligon([(-3.3, 0.4, 0.02), (3.3, 0.4, 0.02), (3.3, 3.2, 0.02), (-3.3, 3.2, 0.02)], "marmer")
+    atas.poligon(
+        [(-3.3, 0.4, 0.02), (3.3, 0.4, 0.02), (3.3, 3.2, 0.02), (-3.3, 3.2, 0.02)], "marmer"
+    )
     i1 = Instans("mataf-lantai-atas", atas)
     for x, y, arah, w in sepanjang(ke_mataf, 6.6):
         i0.taruh(x, y, 0, arah, (w / 6.6, 1, 1))
         for z in (9.6, 15.3):
             i1.taruh(x, y, z, arah, (w / 6.6, 1, 1))
 
-    fasad = pasang_fasad(luar, [(0, 11.2, 4.4, 4.6, "perunggu"), (11.2, 9.8, 4.2, 4.6, "perunggu")], nama="luar-mataf", lebar=6.8, buka=gerbang)
+    fasad = pasang_fasad(
+        luar,
+        [(0, 11.2, 4.4, 4.6, "perunggu"), (11.2, 9.8, 4.2, 4.6, "perunggu")],
+        nama="luar-mataf",
+        lebar=6.8,
+        buka=gerbang,
+    )
     for g in DENAH["gerbang"]:
         x, y = g["titik"]
         if any(k in g["nama"] for k in ("Abdul Aziz", "Fahd", "Umra", "Fateh")):
             arah = _arah_tepi(luar, (x, y))
             gerbang_besar(s, x, y, arah, 30, 25.5, 4.4)
-    pagar = [pagar_atap(luar, ATAP_MATAF, nama="pagar-luar"), pagar_atap(ke_mataf, ATAP_MATAF, nama="pagar-dalam", lebar=1.2, tinggi=1.15)]
+    dinding_belakang(s, luar, 0, 11.2, buka=gerbang)
+    dinding_belakang(s, luar, 11.2, ATAP_MATAF)
+    dinding(s, mundur(ke_mataf, 3.4), 9.6, ATAP_MATAF, "gelap")
+    pagar = [
+        pagar_atap(luar, ATAP_MATAF, nama="pagar-luar"),
+        pagar_atap(ke_mataf, ATAP_MATAF, nama="pagar-dalam", lebar=1.2, tinggi=1.15),
+    ]
     for b in DENAH["bagian_haram"]:
         if b["atap"] == "dome" and b["bawah"] == 21:
             x, y, r, mus = kubah_bagian(b, 2.6)
             k = Susunan()
-            unsur.kubah(k, r, b["atas"] - 21 - 4.5, tambur=4.5, sisi=28, ruas=10, lancip=0.45, bahan="plester", mustaka=mus)
+            unsur.kubah(
+                k,
+                r,
+                b["atas"] - 21 - 4.5,
+                tambur=4.5,
+                sisi=28,
+                ruas=10,
+                lancip=0.45,
+                bahan="plester",
+                mustaka=mus,
+            )
             s.gabung(k, (x, y, ATAP_MATAF))
     s.objek("gedung-mataf")
     for i in (ik, ig, belakang, i0, i1, *fasad, *pagar):
@@ -285,13 +383,33 @@ def masaa() -> dict:
     luar = DENAH["masaa"]["luar"]
     s = Susunan()
     pelat(s, DENAH["masaa"], ATAP_MASAA, "lantai")
-    fasad = pasang_fasad(luar, [(0, 9.6, 4.2, 4.2, "perunggu"), (9.6, 7, 4.0, 3.0, "perunggu"), (16.6, 6.8, 4.0, 2.9, "perunggu"), (23.4, 6.6, 4.0, 2.8, "perunggu")], nama="masaa", lebar=6.6)
+    fasad = pasang_fasad(
+        luar,
+        [
+            (0, 9.6, 4.2, 4.2, "perunggu"),
+            (9.6, 7, 4.0, 3.0, "perunggu"),
+            (16.6, 6.8, 4.0, 2.9, "perunggu"),
+            (23.4, 6.6, 4.0, 2.8, "perunggu"),
+        ],
+        nama="masaa",
+        lebar=6.6,
+    )
+    dinding_belakang(s, luar, 0, ATAP_MASAA)
     pagar = pagar_atap(luar, ATAP_MASAA, nama="pagar-masaa")
     for b in DENAH["bagian_haram"]:
         if b["bawah"] in (30, 34) and b["atap"] in ("dome", "pyramidal") and b["luas"] > 500:
             x, y, r, _ = kubah_bagian(b, 0)
             k = Susunan()
-            unsur.kubah(k, r * 0.82, b["atas"] - b["bawah"], tambur=max(b["bawah"] - ATAP_MASAA, 1.6), sisi=32, ruas=10, lancip=0.35, mustaka=2.4)
+            unsur.kubah(
+                k,
+                r * 0.82,
+                b["atas"] - b["bawah"],
+                tambur=max(b["bawah"] - ATAP_MASAA, 1.6),
+                sisi=32,
+                ruas=10,
+                lancip=0.35,
+                mustaka=2.4,
+            )
             s.gabung(k, (x, y, ATAP_MASAA))
     s.objek("masaa")
     for i in (*fasad, pagar):
@@ -305,27 +423,52 @@ def perluasan() -> dict:
     p = DENAH["perluasan"]
     s = Susunan()
     pelat(s, p, ATAP_PERLUASAN, "lantai")
-    fasad = pasang_fasad(p["luar"], [(0, 24.5, 6.6, 13.5, "perunggu"), (24.5, 11, 6.2, 4.6, "perunggu")], nama="perluasan", lebar=9.6)
+    fasad = pasang_fasad(
+        p["luar"],
+        [(0, 24.5, 6.6, 13.5, "perunggu"), (24.5, 11, 6.2, 4.6, "perunggu")],
+        nama="perluasan",
+        lebar=9.6,
+    )
+    dinding_belakang(s, p["luar"], 0, ATAP_PERLUASAN)
     pagar = [pagar_atap(p["luar"], ATAP_PERLUASAN, nama="pagar-perluasan", lebar=2.1, tinggi=2.0)]
     for b in DENAH["bagian_haram"]:
         if b["id"] == "way/967545704":
             # Bibir atap bertingkat di belakang fasad.
             dinding(s, b["luar"], ATAP_PERLUASAN, b["atas"], "marmer-abu")
             pelat(s, b, b["atas"], "lantai")
-            pagar.append(pagar_atap(b["luar"], b["atas"], nama="pagar-bibir", lebar=2.1, tinggi=1.7))
+            pagar.append(
+                pagar_atap(b["luar"], b["atas"], nama="pagar-bibir", lebar=2.1, tinggi=1.7)
+            )
         elif b["atap"] == "mansard":
             dinding(s, b["luar"], b["bawah"] - 0.5, b["atas"] - 1, "marmer")
             atas = mundur(b["luar"], 1.6)
             n = len(atas)
             for i in range(n):
                 j = (i + 1) % n
-                s.poligon([(*b["luar"][i], b["atas"] - 1), (*b["luar"][j], b["atas"] - 1), (*atas[j], b["atas"]), (*atas[i], b["atas"])], "kaca")
+                s.poligon(
+                    [
+                        (*b["luar"][i], b["atas"] - 1),
+                        (*b["luar"][j], b["atas"] - 1),
+                        (*atas[j], b["atas"]),
+                        (*atas[i], b["atas"]),
+                    ],
+                    "kaca",
+                )
             s.poligon([(*q, b["atas"]) for q in atas], "kaca")
         elif b["bawah"] in (42, 46) and b["atap"] == "pyramidal":
             x, y, r, _ = kubah_bagian(b, 0)
             besar = b["luas"] > 300
             k = Susunan()
-            unsur.kubah(k, r * 0.9, r * (0.86 if besar else 0.8), tambur=b["atas"] - b["bawah"] - b["tinggi_atap"] + 0.6, sisi=36 if besar else 24, ruas=11 if besar else 8, lancip=0.4, mustaka=4.2 if besar else 2.2)
+            unsur.kubah(
+                k,
+                r * 0.9,
+                r * (0.86 if besar else 0.8),
+                tambur=b["atas"] - b["bawah"] - b["tinggi_atap"] + 0.6,
+                sisi=36 if besar else 24,
+                ruas=11 if besar else 8,
+                lancip=0.4,
+                mustaka=4.2 if besar else 2.2,
+            )
             s.gabung(k, (x, y, b["bawah"] - 0.2))
     for g in DENAH["gerbang"]:
         if "King Abdullah" in g["nama"]:
@@ -342,7 +485,9 @@ def lantai() -> dict:
     bersihkan()
     s = Susunan()
     lubang = DENAH["mataf"]["dalam"][0]
-    pelat(s, {"luar": lubang if _luas(lubang) > 0 else lubang[::-1], "dalam": []}, 0.0, "lantai-mataf")
+    pelat(
+        s, {"luar": lubang if _luas(lubang) > 0 else lubang[::-1], "dalam": []}, 0.0, "lantai-mataf"
+    )
     pelat(s, {"luar": DENAH["aula"]["luar"], "dalam": [lubang]}, 0.0, "lantai")
     for r in DENAH["pelataran"]:
         pelat(s, r, -0.01, "lantai")

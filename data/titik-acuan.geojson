@@ -1,0 +1,12 @@
+{
+  "type": "FeatureCollection",
+  "keterangan": "Titik acuan untuk memeriksa jarak dunia terhadap jarak geodesik WGS84 (PRD-12).",
+  "features": [
+    {"type": "Feature", "properties": {"id": "kaabah", "nama": "Pusat Ka'bah", "sumber": "titik asal, keputusan 0005"}, "geometry": {"type": "Point", "coordinates": [39.8261822, 21.422517]}},
+    {"type": "Feature", "properties": {"id": "menara-jam", "nama": "Menara jam", "sumber": "pusat bagian menara di data/osm-haram.json"}, "geometry": {"type": "Point", "coordinates": [39.8255403, 21.418124]}},
+    {"type": "Feature", "properties": {"id": "jamarat", "nama": "Jamrah Wustha", "sumber": "OSM node 4144223249"}, "geometry": {"type": "Point", "coordinates": [39.8729996, 21.4207404]}},
+    {"type": "Feature", "properties": {"id": "namirah", "nama": "Masjid Namirah", "sumber": "titik berat tapak di Overture 8faf6fc6"}, "geometry": {"type": "Point", "coordinates": [39.9663329, 21.3530144]}},
+    {"type": "Feature", "properties": {"id": "jabal-rahmah", "nama": "Puncak Jabal ar-Rahmah", "sumber": "OSM node 1236463804"}, "geometry": {"type": "Point", "coordinates": [39.9841015, 21.3547998]}},
+    {"type": "Feature", "properties": {"id": "jabal-nur", "nama": "Puncak Jabal Nur", "sumber": "OSM node 1236462393"}, "geometry": {"type": "Point", "coordinates": [39.8597322, 21.4577836]}}
+  ]
+}

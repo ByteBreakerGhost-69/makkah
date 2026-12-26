@@ -16,6 +16,8 @@ BAHAN = {
     "batu-tua": ((0.40, 0.33, 0.26), 0.8, 0),
     "plester": ((0.74, 0.71, 0.66), 0.85, 0),
     "emas": ((0.86, 0.62, 0.24), 0.25, 1),
+    "pintu": ((0.86, 0.62, 0.24), 0.3, 1),
+    "batu-hajar": ((0.02, 0.014, 0.012), 0.25, 0),
     "perak": ((0.72, 0.72, 0.70), 0.3, 1),
     "perunggu": ((0.10, 0.075, 0.05), 0.5, 0),
     "gelap": ((0.03, 0.028, 0.026), 0.9, 0),
@@ -99,7 +101,12 @@ class Susunan:
         for i in range(m - 1):
             for j in range(n if tutup_u else n - 1):
                 jj = (j + 1) % n
-                f = (awal + i * n + j, awal + i * n + jj, awal + (i + 1) * n + jj, awal + (i + 1) * n + j)
+                f = (
+                    awal + i * n + j,
+                    awal + i * n + jj,
+                    awal + (i + 1) * n + jj,
+                    awal + (i + 1) * n + j,
+                )
                 uj = u[j + 1] if j + 1 < n else u[-1] + tepi_u
                 t = [(u[j], v[i]), (uj, v[i]), (uj, v[i + 1]), (u[j], v[i + 1])]
                 # Kutub kubah: sisi yang menyusut menjadi titik dibuang.
@@ -125,7 +132,8 @@ class Susunan:
         """Benda putar dari profil (jari, z) bawah ke atas."""
         s = np.linspace(0, 2 * math.pi, sisi, endpoint=False) + putaran
         kisi = [
-            [(pusat[0] + r * math.cos(a), pusat[1] + r * math.sin(a), z) for a in s] for r, z in profil
+            [(pusat[0] + r * math.cos(a), pusat[1] + r * math.sin(a), z) for a in s]
+            for r, z in profil
         ]
         self.kulit(kisi, nama, tutup_u=True, halus=halus)
 

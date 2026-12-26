@@ -91,7 +91,11 @@ def kaaba(s: Susunan) -> None:
     dalam, _ = cincin_bulat(sudut, -0.35, 0.02)
     for j in range(n):
         k = (j + 1) % n
-        s.poligon([(*atas[j], tinggi), (*atas[k], tinggi), (*dalam[k], tinggi), (*dalam[j], tinggi)], "kiswah", [(0, 0)] * 4)
+        s.poligon(
+            [(*atas[j], tinggi), (*atas[k], tinggi), (*dalam[k], tinggi), (*dalam[j], tinggi)],
+            "kiswah",
+            [(0, 0)] * 4,
+        )
     dasar = tinggi - HIASAN["parapet"]
     for i in range(4):
         a, b = bibir[i], bibir[(i + 1) % 4]
@@ -106,11 +110,31 @@ def kaaba(s: Susunan) -> None:
 
 def syadzarwan(s: Susunan, sudut, tinggi: float, tonjol: float) -> None:
     """Alas marmer miring di kaki dinding, dengan cincin pengikat kain."""
-    bawah, tengah, atas = geser_keluar(sudut, tonjol), geser_keluar(sudut, tonjol * 0.92), geser_keluar(sudut, 0.0)
+    bawah, tengah, atas = (
+        geser_keluar(sudut, tonjol),
+        geser_keluar(sudut, tonjol * 0.92),
+        geser_keluar(sudut, 0.0),
+    )
     for i in range(4):
         k = (i + 1) % 4
-        s.poligon([(*bawah[i], 0), (*bawah[k], 0), (*tengah[k], tinggi * 0.45), (*tengah[i], tinggi * 0.45)], "marmer")
-        s.poligon([(*tengah[i], tinggi * 0.45), (*tengah[k], tinggi * 0.45), (*atas[k], tinggi), (*atas[i], tinggi)], "marmer")
+        s.poligon(
+            [
+                (*bawah[i], 0),
+                (*bawah[k], 0),
+                (*tengah[k], tinggi * 0.45),
+                (*tengah[i], tinggi * 0.45),
+            ],
+            "marmer",
+        )
+        s.poligon(
+            [
+                (*tengah[i], tinggi * 0.45),
+                (*tengah[k], tinggi * 0.45),
+                (*atas[k], tinggi),
+                (*atas[i], tinggi),
+            ],
+            "marmer",
+        )
         e = (bawah[k] - bawah[i]) / np.linalg.norm(bawah[k] - bawah[i])
         luar = np.array([e[1], -e[0]])
         panjang = np.linalg.norm(bawah[k] - bawah[i])
@@ -152,10 +176,18 @@ def pintu(s: Susunan, sudut) -> None:
         panel(x0, x1, z0, z1, m1, bahan)
         p = [a + e * x for x in (x0, x1)]
         i, o = luar * m0, luar * m1
-        s.poligon([(*(p[0] + i), z0), (*(p[0] + o), z0), (*(p[0] + o), z1), (*(p[0] + i), z1)], bahan)
-        s.poligon([(*(p[1] + o), z0), (*(p[1] + i), z0), (*(p[1] + i), z1), (*(p[1] + o), z1)], bahan)
-        s.poligon([(*(p[0] + o), z1), (*(p[1] + o), z1), (*(p[1] + i), z1), (*(p[0] + i), z1)], bahan)
-        s.poligon([(*(p[0] + i), z0), (*(p[1] + i), z0), (*(p[1] + o), z0), (*(p[0] + o), z0)], bahan)
+        s.poligon(
+            [(*(p[0] + i), z0), (*(p[0] + o), z0), (*(p[0] + o), z1), (*(p[0] + i), z1)], bahan
+        )
+        s.poligon(
+            [(*(p[1] + o), z0), (*(p[1] + i), z0), (*(p[1] + i), z1), (*(p[1] + o), z1)], bahan
+        )
+        s.poligon(
+            [(*(p[0] + o), z1), (*(p[1] + o), z1), (*(p[1] + i), z1), (*(p[0] + i), z1)], bahan
+        )
+        s.poligon(
+            [(*(p[0] + i), z0), (*(p[1] + i), z0), (*(p[1] + o), z0), (*(p[0] + o), z0)], bahan
+        )
 
     x0, x1 = tengah - w / 2, tengah + w / 2
     m = HIASAN["kain_menjuntai"]
@@ -165,8 +197,22 @@ def pintu(s: Susunan, sudut) -> None:
         d0 = x0 + k * w / 2 + 0.015
         d1 = d0 + w / 2 - 0.03
         balok(d0, d1, ambang, ambang + h, m + 0.04, m + 0.075, "emas")
-        for z0, z1 in ((0.12, 0.95), (1.05, 1.95), (2.05, h - 0.12)):
-            balok(d0 + 0.09, d1 - 0.09, ambang + z0, ambang + z1, m + 0.07, m + 0.1, "emas")
+        # Panel berukir digambar shader: u dari tengah daun pintu, v dari ambang.
+        c = (d0 + d1) / 2
+        panel(
+            d0 + 0.03,
+            d1 - 0.03,
+            ambang + 0.03,
+            ambang + h - 0.03,
+            m + 0.078,
+            "pintu",
+            [
+                (d0 + 0.03 - c, 0.03),
+                (d1 - 0.03 - c, 0.03),
+                (d1 - 0.03 - c, h - 0.03),
+                (d0 + 0.03 - c, h - 0.03),
+            ],
+        )
     # Sitarah menggantung dari hizam sampai bibir atas pintu dan mengapit kedua sisinya.
     lebih = HIASAN["sitarah_lebar_lebih"] / 2
     sx0, sx1, sz1 = x0 - lebih, x1 + lebih, HIASAN["sitarah_atas"]
@@ -175,7 +221,15 @@ def pintu(s: Susunan, sudut) -> None:
     def kain(xa, xb, za, zb):
         # Nomor sisi 500 menandai pola sitarah di shader.
         c = 500 - tengah
-        panel(xa, xb, za, zb, m + 0.035, "kiswah", [(c + xa, za), (c + xb, za), (c + xb, zb), (c + xa, zb)])
+        panel(
+            xa,
+            xb,
+            za,
+            zb,
+            m + 0.035,
+            "kiswah",
+            [(c + xa, za), (c + xb, za), (c + xb, zb), (c + xa, zb)],
+        )
 
     kain(sx0, sx1, atas_pintu, sz1)
     kain(sx0, x0 - 0.16, ambang - 0.3, atas_pintu)
@@ -201,12 +255,36 @@ def talang(s: Susunan, sudut, tinggi: float) -> None:
         d = x * 0.72
         q = [t(d, 0, z0 + 0.04), t(d, 0, z1), t(d, p, z1 - 0.1), t(d, p, z0 - 0.08)]
         s.poligon(q[::-1] if arah > 0 else q, "emas")
-        s.poligon([t(x, 0, z1), t(d, 0, z1), t(d, p, z1 - 0.1), t(x, p, z1 - 0.1)][:: -arah], "emas")
+        s.poligon([t(x, 0, z1), t(d, 0, z1), t(d, p, z1 - 0.1), t(x, p, z1 - 0.1)][::-arah], "emas")
     s.poligon([t(-w, 0, z0), t(-w, p, z0 - 0.12), t(w, p, z0 - 0.12), t(w, 0, z0)], "emas")
-    s.poligon([t(-w * 0.72, 0, z0 + 0.04), t(w * 0.72, 0, z0 + 0.04), t(w * 0.72, p, z0 - 0.08), t(-w * 0.72, p, z0 - 0.08)], "emas")
+    s.poligon(
+        [
+            t(-w * 0.72, 0, z0 + 0.04),
+            t(w * 0.72, 0, z0 + 0.04),
+            t(w * 0.72, p, z0 - 0.08),
+            t(-w * 0.72, p, z0 - 0.08),
+        ],
+        "emas",
+    )
     # Lidah lebar di ujung.
-    s.poligon([t(-w * 1.5, p, z0 - 0.55), t(w * 1.5, p, z0 - 0.55), t(w * 1.5, p, z0 - 0.08), t(-w * 1.5, p, z0 - 0.08)][::-1], "emas")
-    s.poligon([t(-w * 1.5, p, z0 - 0.55), t(w * 1.5, p, z0 - 0.55), t(w * 1.5, p, z0 - 0.08), t(-w * 1.5, p, z0 - 0.08)], "emas")
+    s.poligon(
+        [
+            t(-w * 1.5, p, z0 - 0.55),
+            t(w * 1.5, p, z0 - 0.55),
+            t(w * 1.5, p, z0 - 0.08),
+            t(-w * 1.5, p, z0 - 0.08),
+        ][::-1],
+        "emas",
+    )
+    s.poligon(
+        [
+            t(-w * 1.5, p, z0 - 0.55),
+            t(w * 1.5, p, z0 - 0.55),
+            t(w * 1.5, p, z0 - 0.08),
+            t(-w * 1.5, p, z0 - 0.08),
+        ],
+        "emas",
+    )
 
 
 def hajar_aswad(s: Susunan, sudut) -> None:
@@ -217,7 +295,16 @@ def hajar_aswad(s: Susunan, sudut) -> None:
     z = ukuran("kaaba.hajar_aswad_tinggi")
     a, b = HIASAN["bingkai_hajar"]
     # Penampang cincin: melebar dari dinding, membulat, lalu masuk ke cekungan.
-    penampang = [(1.05, -0.12), (1.0, 0.04), (0.86, 0.13), (0.68, 0.14), (0.52, 0.09), (0.44, 0.0), (0.42, -0.06)]
+    penampang = [
+        (1.05, -0.12),
+        (1.03, 0.02),
+        (0.95, 0.1),
+        (0.8, 0.135),
+        (0.62, 0.12),
+        (0.5, 0.06),
+        (0.42, -0.02),
+        (0.36, -0.08),
+    ]
     n = 28
     kisi = []
     for k, maju in penampang:
@@ -228,10 +315,20 @@ def hajar_aswad(s: Susunan, sudut) -> None:
             baris.append((q[0], q[1], z + b * k * math.sin(t)))
         kisi.append(baris)
     s.kulit(kisi, "perak", tutup_u=True)
-    s.poligon([kisi[-1][j] for j in range(n)], "gelap")
+    s.poligon([kisi[-1][j] for j in range(n)], "batu-hajar")
     # Lubang di kain di belakang bingkai.
     cakram = [p + e * a * 1.35 * math.cos(j / n * 2 * math.pi) + luar * 0.0 for j in range(n)]
-    s.poligon([(q[0] + luar[0] * 0.02, q[1] + luar[1] * 0.02, z + b * 1.3 * math.sin(j / n * 2 * math.pi)) for j, q in enumerate(cakram)], "batu-tua")
+    s.poligon(
+        [
+            (
+                q[0] + luar[0] * 0.02,
+                q[1] + luar[1] * 0.02,
+                z + b * 1.3 * math.sin(j / n * 2 * math.pi),
+            )
+            for j, q in enumerate(cakram)
+        ],
+        "batu-tua",
+    )
 
 
 def hijr(s: Susunan) -> None:
@@ -240,18 +337,31 @@ def hijr(s: Susunan) -> None:
     iraqi, syami = sudut["iraqi"], sudut["syami"]
     e = (syami - iraqi) / np.linalg.norm(syami - iraqi)
     luar = np.array([e[1], -e[0]])
-    r, tebal, tinggi = ukuran("hijr.jari_jari_dalam"), ukuran("hijr.dinding_tebal"), ukuran("hijr.dinding_tinggi")
+    r, tebal, tinggi = (
+        ukuran("hijr.jari_jari_dalam"),
+        ukuran("hijr.dinding_tebal"),
+        ukuran("hijr.dinding_tinggi"),
+    )
     pusat = (iraqi + syami) / 2 + luar * (ukuran("hijr.kedalaman_dalam") - r)
     ke_dinding = ukuran("hijr.kedalaman_dalam") - r
     luar_r = r + tebal
-    # Ujung dinding berhenti saat jaraknya ke Ka'bah sama dengan lebar celah.
+    # Celah diukur dari sudut dinding yang paling dekat ke Ka'bah, yaitu di sisi luarnya.
     ujung = [
-        math.asin(max(-1.0, min(1.0, (celah - ke_dinding) / (r + tebal / 2))))
+        math.asin(max(-1.0, min(1.0, (celah - ke_dinding) / luar_r)))
         for celah in (ukuran("hijr.celah_timur"), ukuran("hijr.celah_barat"))
     ]
     n = 48
     lengkung = 0.12
-    penampang = [(r, 0), (r, tinggi - lengkung), (r + lengkung * 0.4, tinggi - lengkung * 0.3), (r + lengkung, tinggi), (luar_r - lengkung, tinggi), (luar_r - lengkung * 0.4, tinggi - lengkung * 0.3), (luar_r, tinggi - lengkung), (luar_r, 0)]
+    penampang = [
+        (r, 0),
+        (r, tinggi - lengkung),
+        (r + lengkung * 0.4, tinggi - lengkung * 0.3),
+        (r + lengkung, tinggi),
+        (luar_r - lengkung, tinggi),
+        (luar_r - lengkung * 0.4, tinggi - lengkung * 0.3),
+        (luar_r, tinggi - lengkung),
+        (luar_r, 0),
+    ]
     kisi = []
     for jari, z in penampang:
         baris = []
@@ -276,7 +386,13 @@ def maqam(s: Susunan) -> None:
     x, y = DENAH["maqam"]
     tinggi = DENAH["maqam_tinggi"]
     m = Susunan()
-    m.putar([(0.95, 0), (0.95, 0.28), (0.82, 0.34), (0.82, 0.5)], 8, "marmer", halus=False, putaran=math.pi / 8)
+    m.putar(
+        [(0.95, 0), (0.95, 0.28), (0.82, 0.34), (0.82, 0.5)],
+        8,
+        "marmer",
+        halus=False,
+        putaran=math.pi / 8,
+    )
     m.putar([(0.82, 0.5), (0.0, 0.5)], 8, "marmer", halus=False, putaran=math.pi / 8)
     m.putar([(0.68, 0.5), (0.7, 0.58), (0.7, 0.72)], 8, "emas", halus=False, putaran=math.pi / 8)
     badan = tinggi - 0.95
@@ -284,10 +400,31 @@ def maqam(s: Susunan) -> None:
     for i in range(8):
         a = i * math.pi / 4 + math.pi / 8
         t = Susunan()
-        t.putar([(0.035, 0.7), (0.035, badan)], 6, "emas", pusat=(0.64 * math.cos(a), 0.64 * math.sin(a)))
+        t.putar(
+            [(0.035, 0.7), (0.035, badan)],
+            6,
+            "emas",
+            pusat=(0.64 * math.cos(a), 0.64 * math.sin(a)),
+        )
         m.gabung(t)
-    m.putar([(0.7, badan), (0.76, badan + 0.06), (0.76, badan + 0.2), (0.66, badan + 0.26)], 8, "emas", halus=False, putaran=math.pi / 8)
-    m.putar([(0.6, badan + 0.26), (0.62, badan + 0.4), (0.52, badan + 0.6), (0.3, badan + 0.76), (0.0, badan + 0.84)], 16, "emas")
+    m.putar(
+        [(0.7, badan), (0.76, badan + 0.06), (0.76, badan + 0.2), (0.66, badan + 0.26)],
+        8,
+        "emas",
+        halus=False,
+        putaran=math.pi / 8,
+    )
+    m.putar(
+        [
+            (0.6, badan + 0.26),
+            (0.62, badan + 0.4),
+            (0.52, badan + 0.6),
+            (0.3, badan + 0.76),
+            (0.0, badan + 0.84),
+        ],
+        16,
+        "emas",
+    )
     pucuk(m, badan + 0.82, 0.24, sabit=True)
     # Batu di dalam, sederhana.
     m.kotak(-0.2, -0.2, 0.5, 0.2, 0.2, 0.86, "perak")

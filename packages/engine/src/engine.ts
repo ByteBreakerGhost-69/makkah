@@ -14,6 +14,7 @@ import { WebGPURenderer } from 'three/webgpu'
 import { FloatingOrigin, jamMakkah, worldPosition } from '@makkah/geo'
 import type { EngineBridge, EventEngine, PerintahEngine, Statistik } from './bridge.ts'
 import { Bus } from './bus.ts'
+import { terhalangKaabah } from './dunia/kaabah.ts'
 import { Pencahayaan } from './cahaya/pencahayaan.ts'
 import { BahanLandmark } from './dunia/bahan-landmark.ts'
 import { buatBahanKota } from './dunia/bahan-kota.ts'
@@ -96,6 +97,7 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
 
   let tingkat: TingkatKualitas = opsi.tingkat ?? 'sedang'
   let otomatis = opsi.tingkat === undefined
+  let hilang = false
   let kualitas = KUALITAS[tingkat]
 
   const renderer = new WebGPURenderer({
@@ -106,6 +108,14 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
   const [rilis] = await Promise.all([janjiRilis, renderer.init()])
   performance.mark('makkah:renderer')
   renderer.toneMapping = ACESFilmicToneMapping
+  const laporHilang = () => {
+    if (hilang) return
+    hilang = true
+    bus.kirim({ jenis: 'hilang' })
+  }
+  renderer.onDeviceLost = laporHilang
+  // three mengabaikan perangkat yang hilang karena `destroy`, jadi janjinya didengar langsung.
+  void (renderer.backend as { device?: GPUDevice }).device?.lost.then(laporHilang)
   const kanvas = renderer.domElement
   kanvas.style.cssText = 'display:block;width:100%;height:100%;touch-action:none;outline:none'
   wadah.append(kanvas)
@@ -159,7 +169,6 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
   let kotor = true
   let jeda = false
   let siap = false
-  let hilang = false
   let digambar = 0
   let msFrame = 0
   let waktuDunia = opsi.waktu
@@ -325,6 +334,12 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
     }
   }
 
+  function lepasGpu() {
+    const { device, gl } = renderer.backend as { device?: GPUDevice; gl?: WebGL2RenderingContext }
+    if (device) device.destroy()
+    else gl?.getExtension('WEBGL_lose_context')?.loseContext()
+  }
+
   const perintah = (p: PerintahEngine) => {
     minta()
     switch (p.jenis) {
@@ -367,6 +382,9 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
       case 'jalanKe':
         kendali.jalanKe(p.x, p.z)
         break
+      case 'ujiHilang':
+        if (opsi.harness) lepasGpu()
+        break
     }
   }
 
@@ -380,6 +398,7 @@ export async function buatEngine(wadah: HTMLElement, opsi: OpsiEngine): Promise<
       titikB.project(kamera)
       // Kedalaman terbalik: di belakang kamera z melewati batas dekat.
       if (Math.abs(titikB.x) > 1.05 || Math.abs(titikB.y) > 1.05 || pandang.dot(titikA.set(l.x, l.y, l.z).sub(kamera.position)) <= 0) return undefined
+      if (terhalangKaabah(kendali.pose, { x, y, z })) return undefined
       return { x: ((titikB.x + 1) / 2) * lebar, y: ((1 - titikB.y) / 2) * tinggi, jarak }
     },
     statistik(): Statistik {

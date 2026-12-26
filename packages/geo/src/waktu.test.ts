@@ -10,7 +10,7 @@ test.each(acuan.uji)('AC-17.2: posisi matahari $id', ({ waktu_makkah, tinggi_der
 })
 
 test('AC-17.1: matahari tepat di atas Ka\'bah pada kedua rashdul qiblah', () => {
-  for (const u of acuan.uji.filter((u) => u.id.startsWith('rashdul'))) {
+  for (const u of acuan.uji.filter(({ id }) => id.startsWith('rashdul'))) {
     const { tinggi } = posisiMatahari(new Date(u.waktu_makkah))
     expect(tinggi).toBeGreaterThan(89.5)
     // Bayangan tiang 1 m di bawah 1 cm.

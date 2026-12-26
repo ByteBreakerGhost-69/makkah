@@ -46,6 +46,7 @@ export class Kendali {
   readonly #medan: Medan
   readonly #laju = { x: 0, y: 0, z: 0 }
   readonly #menoleh = { arah: 0, sudut: 0 }
+  readonly #lalu: Pose
   #lintasan: Lintasan | undefined
   #tujuan: { x: number; z: number } | undefined
   #macet = 0
@@ -56,6 +57,7 @@ export class Kendali {
     this.#medan = medan
     this.pose = { ...awal }
     this.#tegakkan(this.pose)
+    this.#lalu = { ...this.pose }
   }
 
   get tinggiDiAtasTanah() {
@@ -188,7 +190,8 @@ export class Kendali {
   /** Maju satu langkah waktu. Mengembalikan true bila kamera berubah. */
   langkah(dt: number): boolean {
     const p = this.pose
-    const lalu = { ...p }
+    // Dibandingkan dengan langkah sebelumnya, supaya perpindahan seketika di antaranya ikut terhitung.
+    const lalu = this.#lalu
     if (this.#lintasan) this.#ikutiLintasan(dt)
     else if (p.mode === 'orbit') this.#mengorbit()
     else this.#bergerak(dt)
@@ -201,11 +204,13 @@ export class Kendali {
       m.arah *= luruh
       m.sudut *= luruh
     }
-    return (
+    const berubah =
+      p.mode !== lalu.mode ||
       Math.abs(p.x - lalu.x) + Math.abs(p.y - lalu.y) + Math.abs(p.z - lalu.z) > 1e-5 ||
       Math.abs(selisihArah(lalu.arah, p.arah)) + Math.abs(p.sudut - lalu.sudut) > 1e-4 ||
       this.#lintasan !== undefined
-    )
+    Object.assign(lalu, p)
+    return berubah
   }
 
   #ikutiLintasan(dt: number) {
