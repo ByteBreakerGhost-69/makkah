@@ -28,6 +28,7 @@
     "qa:akurasi": "node scripts/qa-akurasi.ts",
     "kemas": "node scripts/kemas.ts",
     "poster": "node scripts/buat-poster.ts",
+    "film": "node scripts/film/rekam.ts",
     "tinjau": "node scripts/tinjau.ts",
     "lisensi": "node scripts/lisensi-data.ts",
     "data": "uv run --directory pipeline python data.py"

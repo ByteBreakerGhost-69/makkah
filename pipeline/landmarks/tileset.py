@@ -5,7 +5,17 @@ import json
 from terrain.fetch import KELUARAN
 
 FOLDER = KELUARAN / "landmark"
-HARAM = ["kaaba", "lantai", "riwaq", "gedung-mataf", "masaa", "perluasan", "menara", "abraj"]
+HARAM = [
+    "kaaba",
+    "lantai",
+    "pelataran",
+    "riwaq",
+    "gedung-mataf",
+    "masaa",
+    "perluasan",
+    "menara",
+    "abraj",
+]
 GALAT_KASAR_M = 34.0
 """Bagian rinci diminta saat selisih bentuknya terlihat, kira-kira 2 sampai 3 km."""
 SENDIRI = {

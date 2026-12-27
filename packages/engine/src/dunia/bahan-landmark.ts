@@ -1,9 +1,8 @@
-import { type HemisphereLight, type Texture, Vector3 } from 'three'
+import { type Texture, Vector3 } from 'three'
 import {
   abs,
   atan,
   cameraPosition,
-  cameraViewMatrix,
   clamp,
   cos,
   dot,
@@ -13,7 +12,6 @@ import {
   Fn,
   fract,
   length,
-  lights,
   max,
   min,
   mix,
@@ -53,9 +51,6 @@ export class BahanLandmark {
   /** Jam Makkah dalam pecahan hari, untuk jarum menara jam. */
   readonly jam = uniform(0)
 
-  /** Mengalikan albedo dengan lampu sorot malam dan pantulan lantai di siang hari. */
-  readonly terangi: (albedo: Node<'vec3'>) => Node<'vec3'>
-
   constructor(s: SeragamDunia, langit: Langit, derau: Texture, lampu: Node<'float'>, pantulLantai: Node<'vec3'>) {
     const arahPandang = normalize(positionWorld.sub(cameraPosition))
     const pantul = reflect(arahPandang, normalWorld)
@@ -79,12 +74,13 @@ export class BahanLandmark {
       // Atap tidak disorot; yang sampai ke sana hanya pantulan.
       .mul(mix(1, 0.3, smoothstep(5, 14, positionWorld.y).mul(smoothstep(0.5, 0.95, normalWorldGeometry.y))))
       .mul(smoothstep(900, 420, jauh))
+    // Lantai menerima cahaya dari atas; diredupkan supaya marmernya masih punya urat dan nat.
+    const sorotLantai = mix(1, 0.5, smoothstep(0.7, 0.98, normalWorldGeometry.y))
     // Landmark manasik jauh dari Haram dan punya tiang lampunya sendiri, lebih redup.
-    const sorot = max(sorotHaram, smoothstep(2500, 3200, jauh).mul(0.3)).mul(tegakLurus).mul(lampu).mul(0.36)
+    const sorot = max(sorotHaram.mul(sorotLantai), smoothstep(2500, 3200, jauh).mul(0.3)).mul(tegakLurus).mul(lampu).mul(0.36)
     // Siang hari lantai marmer memantulkan matahari ke dinding, langit-langit, dan sisi yang teduh.
     const balik = clamp(float(0.62).sub(normalWorldGeometry.y.mul(0.5)), 0, 1).mul(smoothstep(520, 140, jauh)).mul(smoothstep(70, 4, positionWorld.y))
     const terangi = (albedo: Node<'vec3'>) => albedo.mul(vec3(1, 0.965, 0.9).mul(sorot).add(pantulLantai.mul(balik)))
-    this.terangi = terangi
 
     const buat = (nama: string, albedo: Node<'vec3'>, kasar: number | Node<'float'>, opsi: { logam?: number; pijar?: Node<'vec3'> } = {}) => {
       const m = new MeshStandardNodeMaterial({ metalness: opsi.logam ?? 0 })
@@ -352,7 +348,15 @@ export class BahanLandmark {
     const sel = vec2(floor(kolom), floor(baris))
     const a = acak2(sel.mod(283))
     const menyala = mix(step(0.66, a).mul(mix(0.35, 1, fract(a.mul(71)))), float(0.23), lebur)
-    buat('hotel', mix(batu, vec3(0.085, 0.1, 0.11), kaca), mix(0.75, 0.2, kaca.mul(float(1).sub(lebur))), {
+    // Kusen, pembagi daun, bayangan ambang, dan langkan balkon di sepertiga bawah jendela.
+    const dekat = float(1).sub(lebur)
+    const kusen = smoothstep(float(0.36).add(w.x), 0.35, abs(fu.sub(0.5))).mul(smoothstep(float(0.4).add(w.y), 0.39, abs(fv.sub(0.53)))).mul(float(1).sub(kaca)).mul(dekat)
+    const dindingHotel = batu.mul(mix(1, 1.2, kusen))
+    const daun = smoothstep(w.x.add(0.012), 0.01, abs(fu.sub(0.5))).max(smoothstep(w.y.add(0.012), 0.01, abs(fv.sub(0.66))))
+    const jeruji = smoothstep(0.3, 0.2, abs(fract(kolom.mul(12)).sub(0.5))).mul(smoothstep(0.05, 0.02, w.x)).max(smoothstep(w.y.add(0.018), 0.014, abs(fv.sub(0.43)))).mul(smoothstep(float(0.44).add(w.y), 0.44, fv))
+    const kacaHotel = mix(vec3(0.085, 0.1, 0.11), vec3(0.035, 0.042, 0.048), smoothstep(0.68, 0.86, fv).mul(dekat))
+    const isiJendela = mix(kacaHotel, vec3(0.36, 0.3, 0.22), daun.mul(0.8).max(jeruji.mul(0.7)).mul(dekat))
+    buat('hotel', mix(dindingHotel, isiJendela, kaca), mix(0.75, 0.2, kaca.mul(float(1).sub(lebur))), {
       pijar: vec3(1, 0.74, 0.44).mul(menyala).mul(kaca).mul(lampu).mul(0.55).add(batu.mul(vec3(1, 0.85, 0.62)).mul(lampu).mul(0.055)),
     })
   }
@@ -404,22 +408,6 @@ export class BahanLandmark {
     const b = this.#peta.get(nama.replace(/\.\d+$/, ''))
     if (!b) throw new Error(`bahan "${nama}" tidak dikenal engine`)
     return b
-  }
-
-  /**
-   * Lantai Mataf tanpa sinar matahari langsung. Siluet orang yang digambar dengan bahan ini tepat di
-   * atas lantai terlihat sama dengan bayangan sungguhan, dan tidak terlihat di tempat yang sudah teduh.
-   */
-  lantaiTeduh(sekitar: HemisphereLight): MeshStandardNodeMaterial {
-    const asli = this.ambil('lantai-mataf')
-    const m = new MeshStandardNodeMaterial({ metalness: 0 })
-    m.name = 'lantai-teduh'
-    m.colorNode = asli.colorNode
-    m.roughnessNode = asli.roughnessNode
-    m.emissiveNode = asli.emissiveNode
-    m.normalNode = vec3(0, 1, 0).transformDirection(cameraViewMatrix)
-    m.lightsNode = lights([sekitar])
-    return m
   }
 
   get semua() {

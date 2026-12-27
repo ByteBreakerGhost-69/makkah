@@ -175,6 +175,7 @@ def kubah(
     bahan_tambur="marmer",
     mustaka=1.0,
     sabit=True,
+    hiasan=False,
 ) -> None:
     """Kubah di atas tambur dengan mustaka emas. Alas di z = 0."""
     if tambur > 0:
@@ -191,6 +192,13 @@ def kubah(
             halus=False,
         )
     s.putar([(r, z + tambur) for r, z in profil_kubah(jari, tinggi, ruas, lancip)], sisi, bahan)
+    if hiasan:
+        from kit import hias
+
+        n = max(8, round(2 * math.pi * jari / 2.6))
+        hias.rusuk(s, jari, tinggi, tambur, banyak=n, ruas=ruas, lancip=lancip)
+        if tambur > 1.4:
+            hias.jendela_tambur(s, jari, tambur, n)
     if mustaka > 0:
         pucuk(s, tambur + tinggi - 0.02 * jari, mustaka, sabit=sabit)
 

@@ -590,11 +590,6 @@ ul {
   cursor: pointer;
 }
 
-.sebaris {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-}
-
 .pilihan:hover {
   background: var(--arang-terang);
 }

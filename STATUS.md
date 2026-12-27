@@ -66,12 +66,13 @@ Diperbarui oleh Claude Code di akhir setiap PRD. Isi kolom: `belum`, `jalan`, `s
 
 Pengerjaan berhenti karena batas pemakaian, bukan karena selesai. Tabel di atas belum diperbarui untuk PRD di bawah ini.
 
-**Sudah berjalan dan diuji otomatis:** 08, 11 sampai 17, 21 sampai 26, 30, 38, 39 (jalur MVP), ditambah 09, 19, 32 sampai 35, dan rel layang dari 37 dalam bentuk awal. Kriteria tiap PRD belum dicentang satu per satu.
+**Sudah berjalan dan diuji otomatis:** 08, 11 sampai 17, 21 sampai 26, 30, 38, 39 (jalur MVP), ditambah 09, 32 sampai 35, dan rel layang dari 37 dalam bentuk awal. Kriteria tiap PRD belum dicentang satu per satu.
 
 **Diketahui belum beres:**
 
-- Jamaah (PRD-19): di laptop N355, p50 naik dari 8,2 ms menjadi 14,3 ms untuk 4.000 orang. AC-19.3 (kurang dari 3 ms) **tidak tercapai**. p95 naik dari 13,9 ms menjadi 68 ms, penyebabnya belum ditemukan.
-- Gambar acuan `tests/visual/acuan` dibuat sebelum jalan, tenda, dan jamaah ada. Periksa dengan `pnpm visual`, lalu `pnpm visual --terima`.
+- Figur orang (PRD-19) dihapus atas permintaan pemilik proyek pada 27 Desember 2026. Kodenya masih ada di riwayat git, commit `728f739`.
+- Bangunan diperinci pada 27 Desember 2026: gerbang, serambi, kubah, menara, atap, dan hotel. Hiasannya rekonstruksi tingkat C; ukuran pokoknya tetap mengikuti registri.
+- Gambar acuan `tests/visual/acuan` dibuat sebelum jalan, tenda, dan hiasan bangunan ada. Periksa dengan `pnpm visual`, lalu `pnpm visual --terima`.
 - `apps/web/public/dunia/` tidak ikut git, jadi klon baru harus membangun pipeline dulu. Tes browser belum dijalankan di CI.
 - Jamarat: tebal dinding jamrah, letak muara ramp, dan tata kolom tidak bersumber (tingkat C). Mode potongan (AC-33.4) belum ada.
 - Namirah: menara keenam, empat gerbang, dan letak kubah adalah perkiraan (tingkat C).
@@ -79,4 +80,4 @@ Pengerjaan berhenti karena batas pemakaian, bukan karena selesai. Tabel di atas 
 
 **Belum dikerjakan:** 10, 18, 20, 27 sampai 29, 31, 36, 40 (peta mini), 41 (tinjauan), 42 sampai 56.
 
-**Menunggu manusia:** peninjau ibadah untuk hotspot dan figur jamaah, uji di HP asli, penguji lansia, persetujuan sumber teks Al-Qur'an, akun hosting, dan pemeriksaan lisensi ODbL serta Copernicus.
+**Menunggu manusia:** peninjau ibadah untuk hotspot, uji di HP asli, penguji lansia, persetujuan sumber teks Al-Qur'an, akun hosting, dan pemeriksaan lisensi ODbL serta Copernicus.

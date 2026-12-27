@@ -1,11 +1,12 @@
 """Peta halangan setinggi badan di sekitar Haram: masjid dari GLB, kota dari tapak bangunan.
 
-Pakai: python -m landmarks.halangan (setelah landmark dan bangunan dibangun).
+Pakai: python -m landmarks.halangan [haram] (setelah landmark dan bangunan dibangun).
 """
 
 import gzip
 import json
 import struct
+import sys
 
 import numpy as np
 import shapely
@@ -21,7 +22,7 @@ from terrain.fetch import KELUARAN
 SEL_M = 0.4
 SETENGAH_M = 1000.0
 BAWAH_M, ATAS_M = 0.35, 1.75
-GLB = ("kaaba", "riwaq", "gedung-mataf", "masaa", "perluasan", "menara", "abraj")
+GLB = ("kaaba", "pelataran", "riwaq", "gedung-mataf", "masaa", "perluasan", "menara", "abraj")
 
 
 def segitiga(nama: str):
@@ -142,7 +143,8 @@ def main() -> None:
     byte = tulis("halangan", peta, SEL_M, -SETENGAH_M, -SETENGAH_M)
     np.save(KELUARAN / "halangan.npy", peta)
     print(len(masjid), "ruas masjid,", len(kota), "gedung,", byte, "byte")
-    masyair()
+    if "haram" not in sys.argv[1:]:
+        masyair()
 
 
 def tulis(nama: str, peta: np.ndarray, sel: float, x0: float, z0: float) -> int:

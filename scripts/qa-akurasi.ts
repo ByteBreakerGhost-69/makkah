@@ -124,24 +124,46 @@ function ukurMenara(b: Bagian[]): Pengukuran[] {
   ]
 }
 
-const HOTEL: Record<string, [string, string, number, number]> = {
-  zamzam: ['abraj.zamzam', 'Menara Zamzam', -136, 450],
-  hajar: ['abraj.hajar', 'Menara Hajar', 9, 463],
-  qibla: ['abraj.qibla', 'Menara Qibla', -206, 451],
-  maqam: ['abraj.maqam', 'Menara Maqam', 79, 457],
-  safa: ['abraj.safa', 'Menara Safa', -133, 350],
-  marwah: ['abraj.marwah', 'Menara Marwah', -12, 357],
+/** Ukuran, nama, dan tapak tiap menara hotel di data/osm-haram.json. */
+const HOTEL = [
+  ['abraj.zamzam', 'Menara Zamzam', 'way/457669758'],
+  ['abraj.hajar', 'Menara Hajar', 'way/457669759'],
+  ['abraj.qibla', 'Menara Qibla', 'way/457669762'],
+  ['abraj.maqam', 'Menara Maqam', 'way/457669764'],
+  ['abraj.safa', 'Menara Safa', 'way/457669754'],
+  ['abraj.marwah', 'Menara Marwah', 'way/457669755'],
+] as const
+
+/** Jarak mendatar titik ke tapak: nol di dalamnya. */
+function keTapak(p: Titik, tapak: readonly (readonly [number, number])[]): number {
+  let [dalam, dekat] = [false, Infinity]
+  for (const [i, [ax, az]] of tapak.entries()) {
+    const [bx, bz] = tapak[(i + 1) % tapak.length]!
+    if (az > p[2] !== bz > p[2] && p[0] < ((bx - ax) * (p[2] - az)) / (bz - az) + ax) dalam = !dalam
+    const [dx, dz] = [bx - ax, bz - az]
+    const t = Math.max(0, Math.min(1, ((p[0] - ax) * dx + (p[2] - az) * dz) / (dx * dx + dz * dz || 1)))
+    dekat = Math.min(dekat, Math.hypot(ax + dx * t - p[0], az + dz * t - p[2]))
+  }
+  return dalam ? 0 : dekat
 }
 
 function ukurAbraj(b: Bagian[]): Pengukuran[] {
   const titik = semua(b)
   const jam = semua(b, 'jam')
   const muka = jam.slice(0, 4)
+  const osm = JSON.parse(readFileSync(join(akar, 'data/osm-haram.json'), 'utf8')) as { unsur: { id: string; luar?: number[][][] }[] }
+  const tapak = HOTEL.map(([, , way]) =>
+    osm.unsur.find((u) => u.id === way)!.luar![0]!.slice(0, -1).map(([lon, lat]) => {
+      const w = lonLatToWorld(degrees(lon!), degrees(lat!))
+      return [w.x, w.z] as const
+    }),
+  )
   return [
     nilai('abraj.jam', 'Menara jam', tertinggi(titik)),
     nilai('abraj.muka_jam', 'Muka jam, sisi', Math.max(...muka.map((p) => p[1])) - Math.min(...muka.map((p) => p[1]))),
-    ...Object.values(HOTEL).map(([id, nama, x, z]) =>
-      nilai(id, nama, tertinggi(titik.filter((p) => Math.hypot(p[0] - x, p[2] - z) < 34 && Math.hypot(p[0] + 66.5, p[2] - 486.4) > 54))),
+    ...HOTEL.map(([id, nama], i) =>
+      // Menara sudut menonjol 2,6 m dari tapaknya; yang menempel ke menara tetangga tidak dihitung.
+      nilai(id, nama, tertinggi(titik.filter((p) => keTapak(p, tapak[i]!) < 3 && tapak.every((t, k) => k === i || keTapak(p, t) > 5) && Math.hypot(p[0] + 66.5, p[2] - 486.4) > 46))),
     ),
   ]
 }
